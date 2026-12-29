@@ -255,13 +255,13 @@ table.res tr.best td .lose { color: var(--good); }
       <div class="asof" id="asof">Данные обновлены: 29.12.2026</div>
     </div>
     <nav class="tabs" aria-label="Разделы">
-      <a href="#obzor" data-view="obzor">Обзор и чат</a>
+      <a href="#obzor" data-view="obzor">Обзор</a>
       <a href="#luchshie" data-view="luchshie">Лучшие варианты</a>
       <a href="#kursy" data-view="kursy">Курсы валют</a>
+      <a href="#dashbordy" data-view="dashbordy">Дашборды</a>
       <a href="#regiony" data-view="regiony">Регионы</a>
       <a href="#kalkulyatory" data-view="kalkulyatory">Клиенту</a>
-      <a href="#dashbordy" data-view="dashbordy">Дашборды</a>
-      <a href="#kalendar" data-view="kalendar">Календарь и тренды</a>
+      <a href="#kalendar" data-view="kalendar">Календарь</a>
     </nav>
   </div>
 </header>
@@ -539,7 +539,7 @@ table.res tr.best td .lose { color: var(--good); }
 </main>
 
 <footer>
-  <div class="wrap">Ответы агента не являются инвестиционной рекомендацией. Данные из открытых источников обновляются каждое утро в 07:45 (Алматы); тарифы и ставки проверяйте на сайтах банков перед решением.</div>
+  <div class="wrap">Не является инвестиционной рекомендацией. Данные из открытых источников, дата обновления указана вверху страницы; тарифы и ставки проверяйте на сайтах банков перед решением.</div>
 </footer>
 
 <script type="text/plain" id="prompt-src"># РОЛЬ
@@ -620,9 +620,9 @@ let DATA = {
     "value": "9,2%"
    },
    {
-    "label": "Курс НБРК, 09.12",
-    "src": "https://airpress.kz/economics/dollar-kase-podorozhal-463-tenge/",
-    "value": "463,09 ₸/$"
+    "label": "Курс НБРК, 29.12",
+    "src": "https://airpress.kz/economics/kurs-valyut-na-29-dekabrya-2026/",
+    "value": "456,13 ₸/$"
    },
    {
     "label": "Средняя ставка КФГД, сберегат. без пополнения 3 мес., ноябрь",
@@ -2811,10 +2811,10 @@ let DATA = {
  "digest": [
   "Базовая ставка 04.12 сохранена на 15,75%; следующее решение — 22.01.2027.",
   "Инфляция в ноябре — 9,2% г/г.",
+  "ВВП за январь–ноябрь вырос на 4,7%.",
   "Активы банков на 01.12 — 80,79 трлн ₸; доли банков в дашбордах — на 01.11.",
-  "Активы банков на 01.12 — 80,79 трлн ₸.",
-  "Продуктовые новости и тарифы банков — по состоянию на 09.12, после этой даты не обновлялись.",
-  "Не обновлялись: продуктовые новости, тарифы и ставки банков, курсы банков, регионы и дашборды — проверяйте дату на вкладках."
+  "Официальный курс НБРК на 29.12: $ — 456,13 ₸, € — 487,28 ₸, ₽ — 5,54 ₸.",
+  "Продуктовые новости и тарифы банков — по состоянию на 09.12."
  ],
  "fx": {
   "city": "Алматы",
@@ -3521,7 +3521,7 @@ let DATA = {
   },
   "usd_kzt": {
    "date": "официальный курс НБРК на 09.12.2026 (по итогам торгов KASE 08.12: средневзвешенный 463,56 ₸, +4,54 ₸; евро 502,64 ₸)",
-   "src": "https://airpress.kz/economics/dollar-kase-podorozhal-463-tenge/",
+   "src": "https://airpress.kz/economics/kurs-valyut-na-29-dekabrya-2026/",
    "value": "463,09 ₸ за $"
   }
  },
@@ -4941,10 +4941,44 @@ const fx=(typeof FX!=='undefined'&&FX)||FX_FALLBACK;
 stamp('kursy',fx.updated,'Курсы банков на');
 stamp('dashbordy','2026-11-01','Сектор и доли банков на');
 }
+const best0=renderBest;
+function groupTiles(){const box=document.getElementById('bestTiles');const tiles=[...box.querySelectorAll('.btile')];if(!tiles.length)return;
+const G=[['Вклады и депозиты',/депозит|вклад|сбереж|накоп/i],['Кэшбэк и бонусы',/к[еэ]шб|бонус/i],['Кредиты',/кредит|ипотек|рефинанс|за[её]м|лизинг|овердрафт|гарант/i],['Расчёты и другое',/./]];
+const lists=G.map(()=>[]);
+tiles.forEach(t=>{const n=t.querySelector('.k').textContent;lists[G.findIndex(g=>g[1].test(n))].push(t);});
+box.innerHTML='';box.style.display='block';
+[0,2,1,3].forEach(i=>{if(!lists[i].length)return;const h=document.createElement('h2');h.className='sec';h.style.marginTop='18px';h.textContent=G[i][0];
+const d=document.createElement('div');d.style.cssText='display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))';d.append(...lists[i]);box.append(h,d);});}
+renderBest=function(){best0();groupTiles();};renderBest();
+const cal0=renderCalendar;
+renderCalendar=function(){cal0();
+const now=new Date(),today=now.toISOString().slice(0,10),ev=(DATA.calendar||[]).slice().sort((a,b)=>a.date.localeCompare(b.date));
+const col={'НБРК':'#0089a8','БНС':'#b58a12','Регулирование':'#7a5cc4','Тарифы':'#2f8a57','Банки':'#b4532a'};
+const mon=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const link=e=>'<a class="small" href="'+safeUrl(e.src)+'" target="_blank" rel="noopener">источник</a>';
+const list=document.getElementById('events');
+list.innerHTML=ev.filter(e=>e.date>=today).slice(0,8).map(e=>{const d=new Date(e.date),n=Math.round((d-new Date(today))/864e5);
+return '<li style="--c:'+(col[e.kind]||'#56686c')+'"><span class="day">'+d.getUTCDate()+'<small>'+mon[d.getUTCMonth()]+' '+d.getUTCFullYear()+'</small></span><span><span class="tag">'+esc(e.kind)+'</span><span class="small muted">'+(n?'через '+n+' дн.':'сегодня')+'</span><br>'+esc(e.title)+' '+link(e)+'</span></li>';}).join('');
+let p=document.getElementById('past');if(!p){p=document.createElement('details');p.id='past';list.after(p);}
+p.innerHTML='<summary>Прошедшие события (последние 10)</summary><ul>'+ev.filter(e=>e.date<today).slice(-10).reverse().map(e=>'<li>'+esc(dShort(e.date))+': '+esc(e.title)+' '+link(e)+'</li>').join('')+'</ul>';
+document.querySelectorAll('#v-kalendar p, #v-kalendar div:not(:has(*:not(a)))').forEach(x=>{if(x.textContent.startsWith('Ряд инфляции'))x.innerHTML='Источники: <a href="'+safeUrl(DATA.trends.src_rate)+'" target="_blank" rel="noopener">НБРК</a>, <a href="'+safeUrl(DATA.trends.src_infl)+'" target="_blank" rel="noopener">БНС (по данным LSM.kz)</a>.';});
+};renderCalendar();
 const base=renderAll;renderAll=function(){base();extra();};extra();
-setTimeout(()=>{if(!(window.claude&&window.claude.use)){const c=q('.chat');if(c)c.style.display='none';}},3500);
+setTimeout(()=>{if(!(window.claude&&window.claude.use)){const c=q('.chat');if(c){c.style.display='none';
+const col=c.parentElement,grid=col.closest('.grid2');if(grid)grid.style.gridTemplateColumns='minmax(0,1fr)';
+col.querySelectorAll('.lead').forEach(p=>p.textContent='Открытые данные НБРК, АРРФР, БНС, KASE и сайтов банков. Дата обновления указана вверху страницы.');}
+const tab=q('[data-view="obzor"]');if(tab)tab.textContent='Обзор';
+const off=document.getElementById('offline');if(off)off.style.display='none';}},3500);
 })();
 </script>
+<style>#bestAsk,#fxAsk,#askRegion,[data-askbank]{display:none!important}</style>
+<style>
+#events{list-style:none;padding:0;display:grid;gap:10px;max-height:none}
+#events li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;align-items:center;padding:12px;border:1px solid var(--line);border-left:5px solid var(--c,var(--accent));border-radius:12px;background:var(--surface);opacity:1}
+#events .day{text-align:center;font:700 24px/1.1 var(--font-display);color:var(--c)}#events .day small{display:block;font:500 12px var(--font-body)}
+#events .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--c);margin-right:8px}
+#past{margin-top:14px}#past summary{cursor:pointer;color:var(--accent);font-weight:600}#past ul{padding-left:18px;font-size:13.5px}
+</style>
 </body>
 </html>
 
