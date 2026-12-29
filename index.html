@@ -602,6 +602,1355 @@ F1. Клиент ЮЛ спрашивает, где и когда развива�
 F2. Клиент ФЛ хочет сохранить сумму (пример: $50 000 на год, часть на депозит, часть в инвестиции). Покажи сценарии: ставки по депозитам в тенге и в валюте (предельные ставки КФГД), курс тенге сейчас (НБРК) и три сценария курса; доход в тенге и в долларах; риски инвестиций и гарантию КФГД. Это расчёт сценариев, а не персональная инвестиционная рекомендация.</script>
 <script>
 let DATA = {
+ "best": {
+  "context": [
+   {
+    "label": "Базовая ставка НБРК (сохранена 04.12.2026)",
+    "src": "https://www.zakon.kz/finansy/6541019-natsbank-kazakhstana-sokhranil-bazovuyu-stavku-na-urovne-1575.html",
+    "value": "15,75%"
+   },
+   {
+    "label": "Средняя ставка по вкладам ФЛ в тенге, октябрь (НБРК)",
+    "src": "https://bizmedia.kz/2026-11-27-banki-snizili-stavki-po-depozitam-kazahstanczev-i-biznesa-v-oktyabre/",
+    "value": "14,5%"
+   },
+   {
+    "label": "Инфляция, ноябрь 2026",
+    "src": "https://lsm.kz/inflyaciya-v-noyabre-2026-goda",
+    "value": "9,2%"
+   },
+   {
+    "label": "Курс НБРК, 09.12",
+    "src": "https://airpress.kz/economics/dollar-kase-podorozhal-463-tenge/",
+    "value": "463,09 ₸/$"
+   },
+   {
+    "label": "Средняя ставка КФГД, сберегат. без пополнения 3 мес., ноябрь",
+    "src": "https://www.zakon.kz/finansy/6541036-skolko-mogut-zarabotat-kazakhstantsy-na-depozitakh-v-dekabre-2026-goda--obzor-rynka.html",
+    "value": "17,85% (окт. 18,08%)"
+   }
+  ],
+  "fl": [
+   {
+    "ask": "Где сейчас лучший депозит на 3 месяца для физлица и какие у него ловушки?",
+    "date": "07.12.2026",
+    "id": "dep3",
+    "lower_better": false,
+    "metric": "ГЭСВ",
+    "note": "Ставка — ГЭСВ на короткий срок. Промо и вклады с особыми условиями помечены и не попадают в плитку «лучшее».",
+    "rows": [
+     {
+      "bank": "Bereke Bank",
+      "detail": "от 10 млн ₸; ≥50% суммы в других продуктах Bereke/N1Broker; в отделении",
+      "flag": "особые условия",
+      "product": "Премиальный пополняемый",
+      "src": "https://finratings.kz/news/17386-banki-kazakhstana-urezali-stavki-po-depozitam-gde-eshche-daiut-20-21-godovykh/",
+      "value": 21
+     },
+     {
+      "bank": "Bereke Bank",
+      "detail": "20% только первый месяц, 2–3 мес. — 19%; для клиентов без депозита Bereke или с остатком ≤15 000 ₸ за прошлый месяц; от 5 000 ₸; в приложении",
+      "flag": "промо",
+      "product": "«Салем»",
+      "src": "https://bizmedia.kz/2026-12-02-kakie-usloviya-po-vkladam-salem-i-salem-u-bereke-bank/",
+      "value": 20
+     },
+     {
+      "bank": "BNK Commercial Bank",
+      "detail": "3–24 мес., от 15 000 ₸; без пополнения и снятия",
+      "flag": "",
+      "product": "Сберегательный",
+      "src": "https://profinance.kz/monitor/products.json",
+      "value": 19.51
+     },
+     {
+      "bank": "KMF Банк",
+      "detail": "3–12 мес., от 1 000 ₸; пополнение есть, снятия нет",
+      "flag": "",
+      "product": "Депозит плюс с пополнением",
+      "src": "https://profinance.kz/monitor/products.json",
+      "value": 19.46
+     },
+     {
+      "bank": "Freedom Bank",
+      "detail": "3 мес.: с 04.12 — 17,45% / ГЭСВ 19,2%; с 08.12 — 17,45% / 19,21%, с 09.12 — 17,44% / 19,20%; от 15 000 ₸; пополнение есть",
+      "flag": "",
+      "product": "«Стратегия»",
+      "src": "https://bankffin.kz/ru/articles/1238-s-9-dekabria-2026-goda-meniaiutsia-stavki-voznagrazdenii-po-vkladam-fiziceskix-lic",
+      "value": 19.2
+     },
+     {
+      "bank": "Home Credit Bank",
+      "detail": "3–12 мес., от 1 000 ₸; пополнение есть",
+      "flag": "",
+      "product": "Сберегательный Хоум+",
+      "src": "https://profinance.kz/monitor/products.json",
+      "value": 19
+     },
+     {
+      "bank": "Bank RBK",
+      "detail": "3–36 мес., от 15 000 ₸; пополнение есть",
+      "flag": "",
+      "product": "RBK Dream",
+      "src": "https://profinance.kz/monitor/products.json",
+      "value": 19
+     },
+     {
+      "bank": "Евразийский банк",
+      "detail": "3 мес. с пополнением: с 29.11 — 17,47% / ГЭСВ 19%; с 30.11 — 17,28% / ГЭСВ 19–19,02%",
+      "flag": "",
+      "product": "TURBO Накопительный",
+      "src": "https://finratings.kz/news/17785-evraziiskii-bank-meniaet-stavki-po-depozitam-chto-izmenitsia-s-29-noiabria-i-1-dekabria/",
+      "value": 19
+     },
+     {
+      "bank": "Нурбанк",
+      "detail": "3–36 мес., от 5 000 ₸",
+      "flag": "",
+      "product": "Нур Алтын с пополнением",
+      "src": "https://profinance.kz/monitor/products.json",
+      "value": 18.98
+     },
+     {
+      "bank": "Евразийский банк",
+      "detail": "3 мес.; досрочно — доход по 50% ставки; пополнение в любое время",
+      "flag": "",
+      "product": "Eurasian Plus",
+      "src": "https://www.zakon.kz/finansy/6539122-kazakhstantsy-smogut-sokhranyat-dokhod-pri-dosrochnom-zakrytii-depozita.html",
+      "value": 18.86
+     },
+     {
+      "bank": "Altyn Bank",
+      "detail": "с 04.12.2026 (КУАП №180 от 03.12): 3 мес. 17,09% / ГЭСВ 18,5% (было 17,66% / 19,16%); пополнение есть; досрочно — проценты теряются",
+      "flag": "",
+      "product": "«Резерв+»",
+      "src": "https://bizmedia.kz/2026-12-04-altyn-bank-izmenil-stavki-po-sberegatelnym-vkladam/",
+      "value": 18.5
+     },
+     {
+      "bank": "ForteBank",
+      "detail": "3–12 мес., от 100 000 ₸",
+      "flag": "",
+      "product": "Сберегательный без пополнения",
+      "src": "https://profinance.kz/monitor/products.json",
+      "value": 18.2
+     },
+     {
+      "bank": "Банк ЦентрКредит",
+      "detail": "3–12 мес., без минимума; пополнение есть",
+      "flag": "",
+      "product": "«Моя цель»",
+      "src": "https://profinance.kz/monitor/products.json",
+      "value": 18.04
+     },
+     {
+      "bank": "Kaspi",
+      "detail": "3 мес., от 100 000 ₸",
+      "flag": "",
+      "product": "Накопительный",
+      "src": "https://profinance.kz/monitor/products.json",
+      "value": 18
+     },
+     {
+      "bank": "Halyk Bank",
+      "detail": "3–12 мес., от 50 000 ₸; пополнение есть",
+      "flag": "",
+      "product": "QORJIN",
+      "src": "https://profinance.kz/monitor/products.json",
+      "value": 17.75
+     }
+    ],
+    "short": "Депозит 3 мес.",
+    "src": "https://profinance.kz/monitor/products.json",
+    "src_name": "Profinance (сверка с сайтами банков 19–20.11)",
+    "title": "Депозит на 3 месяца",
+    "unit": "%"
+   },
+   {
+    "ask": "Какой депозит на 12 месяцев сейчас выгоднее всего и чем рискует вкладчик?",
+    "date": "23.11.2026",
+    "id": "dep12",
+    "lower_better": false,
+    "metric": "ГЭСВ",
+    "note": "На год ставки заметно ниже, чем на 3 месяца: рынок ждёт снижения базовой ставки.",
+    "rows": [
+     {
+      "bank": "Freedom Bank",
+      "detail": "12 мес.: 15,7%; без пополнения и снятия; от 100 000 ₸",
+      "flag": "",
+      "product": "«Капитал»",
+      "src": "https://profinance.kz/deposits",
+      "value": 16.87
+     },
+     {
+      "bank": "Alatau City Bank",
+      "detail": "12 мес.: 15,2%; пополнение есть; от 10 000 ₸",
+      "flag": "",
+      "product": "Jinaq+",
+      "src": "https://profinance.kz/deposits",
+      "value": 16.31
+     },
+     {
+      "bank": "Home Credit Bank",
+      "detail": "12–13 мес.; пополнение и снятие",
+      "flag": "",
+      "product": "«Простой»",
+      "src": "https://finratings.kz/news/17451-gde-vygodnee-derzhat-dengi-v-noiabre-reiting-depozitov-so-sniatiem-i-popolneniem/",
+      "value": 16.3
+     },
+     {
+      "bank": "Банк ЦентрКредит",
+      "detail": "12 мес.: 15%; пополнение есть",
+      "flag": "",
+      "product": "«Моя цель»",
+      "src": "https://profinance.kz/deposits",
+      "value": 16.1
+     },
+     {
+      "bank": "KMF Банк",
+      "detail": "12 мес.: 15%",
+      "flag": "",
+      "product": "Депозит плюс",
+      "src": "https://profinance.kz/deposits",
+      "value": 16.08
+     },
+     {
+      "bank": "Казахстан-Зираат",
+      "detail": "от 250 000 ₸; без пополнения",
+      "flag": "",
+      "product": "Сберегательный",
+      "src": "https://profinance.kz/deposits",
+      "value": 16
+     },
+     {
+      "bank": "Kaspi",
+      "detail": "12 мес.; пополнение и снятие; от 1 000 ₸",
+      "flag": "",
+      "product": "Kaspi Депозит",
+      "src": "https://profinance.kz/monitor/products.json",
+      "value": 15
+     }
+    ],
+    "short": "Депозит 12 мес.",
+    "src": "https://profinance.kz/deposits",
+    "src_name": "Profinance",
+    "title": "Депозит на 12 месяцев",
+    "unit": "%"
+   },
+   {
+    "ask": "Какой вклад с правом снятия выгоднее держать физлицу как подушку безопасности?",
+    "date": "03.12.2026",
+    "id": "flex",
+    "lower_better": false,
+    "metric": "ГЭСВ",
+    "note": "Перед открытием проверьте неснижаемый остаток и пересчёт дохода при снятии.",
+    "rows": [
+     {
+      "bank": "Freedom Bank",
+      "detail": "6–36 мес., от 500 ₸; ГЭСВ растёт со сроком; с 07.12 «Копилка» 6 мес. с ежемесячной выплатой — 15,23% / ГЭСВ 16,31% (bankffin.kz, публ. 02.12; с 06.12 было бы 13,80% / 14,75%); ГЭСВ лидера по сроку 6–36 мес. на агрегаторе не изменена",
+      "flag": "",
+      "product": "«Копилка»",
+      "src": "https://profinance.kz/monitor/products.json",
+      "value": 16.35
+     },
+     {
+      "bank": "Home Credit Bank",
+      "detail": "12–13 мес., от 1 000 ₸",
+      "flag": "",
+      "product": "«Простой»",
+      "src": "https://finratings.kz/news/17451-gde-vygodnee-derzhat-dengi-v-noiabre-reiting-depozitov-so-sniatiem-i-popolneniem/",
+      "value": 16.3
+     },
+     {
+      "bank": "KMF Банк",
+      "detail": "ГЭСВ не зависит от срока; от 1 000 ₸",
+      "flag": "",
+      "product": "KMF-Депозит",
+      "src": "https://finratings.kz/news/17451-gde-vygodnee-derzhat-dengi-v-noiabre-reiting-depozitov-so-sniatiem-i-popolneniem/",
+      "value": 16.08
+     },
+     {
+      "bank": "Евразийский банк",
+      "detail": "6 мес., от 1 000 ₸",
+      "flag": "",
+      "product": "Eurasian Flex",
+      "src": "https://profinance.kz/monitor/products.json",
+      "value": 16.01
+     },
+     {
+      "bank": "Alatau City Bank",
+      "detail": "6–12 мес., от 1 000 ₸",
+      "flag": "",
+      "product": "Baytaq",
+      "src": "https://profinance.kz/monitor/products.json",
+      "value": 15.74
+     },
+     {
+      "bank": "BNK Commercial Bank",
+      "detail": "6–12 мес., от 1 000 ₸",
+      "flag": "",
+      "product": "Гибкий",
+      "src": "https://profinance.kz/monitor/products.json",
+      "value": 15.62
+     },
+     {
+      "bank": "Bank RBK",
+      "detail": "3–36 мес., от 1 000 ₸",
+      "flag": "",
+      "product": "RBK Depositum",
+      "src": "https://profinance.kz/monitor/products.json",
+      "value": 15.5
+     },
+     {
+      "bank": "Halyk Bank",
+      "detail": "6–12 мес., от 1 000 ₸",
+      "flag": "",
+      "product": "Универсальный",
+      "src": "https://profinance.kz/monitor/products.json",
+      "value": 15.3
+     },
+     {
+      "bank": "ForteBank",
+      "detail": "13 мес., от 1 000 ₸; снятие до неснижаемого остатка",
+      "flag": "",
+      "product": "Со снятием",
+      "src": "https://profinance.kz/monitor/products.json",
+      "value": 15.3
+     },
+     {
+      "bank": "Kaspi",
+      "detail": "12 мес., от 1 000 ₸",
+      "flag": "",
+      "product": "Kaspi Депозит",
+      "src": "https://profinance.kz/monitor/products.json",
+      "value": 15
+     }
+    ],
+    "short": "Гибкий вклад",
+    "src": "https://finratings.kz/news/17451-gde-vygodnee-derzhat-dengi-v-noiabre-reiting-depozitov-so-sniatiem-i-popolneniem/",
+    "src_name": "Finratings, Profinance",
+    "title": "Депозит со снятием и пополнением",
+    "unit": "%"
+   },
+   {
+    "ask": "Где выгоднее открыть вклад в долларах и что ограничивает ставку?",
+    "date": "22.11.2026",
+    "id": "usd",
+    "lower_better": false,
+    "metric": "ставка",
+    "note": "Предел КФГД: до 1% на срок до 12 мес.; до 2,5% по сберегательным свыше 12 мес. (с 01.10.2026). Гарантия по валютным вкладам — до 5 млн ₸.",
+    "rows": [
+     {
+      "bank": "Bereke Bank",
+      "detail": "24 мес., от $10; на 13 мес. — 2,2%",
+      "flag": "",
+      "product": "Валютный сберегательный",
+      "src": "https://profinance.kz/guide/deposits/vklady-v-kazahstane",
+      "value": 2.5
+     },
+     {
+      "bank": "Halyk Bank",
+      "detail": "6–24 мес. (максимум на длинном сроке)",
+      "flag": "",
+      "product": "Halyk Максимальный",
+      "src": "https://profinance.kz/guide/deposits/vklady-v-kazahstane",
+      "value": 2.37
+     },
+     {
+      "bank": "Bank RBK",
+      "detail": "6–36 мес.",
+      "flag": "",
+      "product": "RBK Grand",
+      "src": "https://profinance.kz/guide/deposits/vklady-v-kazahstane",
+      "value": 1.98
+     },
+     {
+      "bank": "Казахстан-Зираат",
+      "detail": "3–12 мес., от $5",
+      "flag": "",
+      "product": "Срочный USD",
+      "src": "https://profinance.kz/guide/deposits/vklady-v-kazahstane",
+      "value": 1
+     }
+    ],
+    "short": "Вклад в $",
+    "src": "https://profinance.kz/guide/deposits/vklady-v-kazahstane",
+    "src_name": "Profinance",
+    "title": "Вклад в долларах",
+    "unit": "%"
+   },
+   {
+    "ask": "Где сейчас самый дешёвый беззалоговый кредит наличными и кому реально дадут нижнюю ставку?",
+    "date": "23.11.2026",
+    "id": "cash",
+    "lower_better": true,
+    "metric": "ГЭСВ от",
+    "note": "Нижняя граница ГЭСВ — для лучшего профиля заёмщика; большинству одобряют ближе к верхней (до 46%).",
+    "rows": [
+     {
+      "bank": "ForteBank",
+      "detail": "ГЭСВ 18,7–46%; до 9,5 млн ₸, 6–60 мес.",
+      "flag": "",
+      "product": "Кредит наличными",
+      "src": "https://profinance.kz/credits",
+      "value": 18.7
+     },
+     {
+      "bank": "Home Credit Bank",
+      "detail": "ГЭСВ 21,3–45,9%; до 9,5 млн ₸",
+      "flag": "",
+      "product": "Кредит онлайн",
+      "src": "https://profinance.kz/credits",
+      "value": 21.3
+     },
+     {
+      "bank": "Freedom Bank",
+      "detail": "ГЭСВ 21,8–46%; до 9,5 млн ₸, 3–60 мес.",
+      "flag": "",
+      "product": "Кредит наличными",
+      "src": "https://profinance.kz/credits",
+      "value": 21.8
+     },
+     {
+      "bank": "Банк ВТБ",
+      "detail": "ГЭСВ 21,9–46%; до 6 млн ₸",
+      "flag": "",
+      "product": "Кредит наличными",
+      "src": "https://profinance.kz/credits",
+      "value": 21.9
+     },
+     {
+      "bank": "Bank RBK",
+      "detail": "ГЭСВ 25,77–46%; до 8 млн ₸",
+      "flag": "",
+      "product": "«Нужный кредит»",
+      "src": "https://profinance.kz/credits",
+      "value": 25.77
+     },
+     {
+      "bank": "Банк ЦентрКредит",
+      "detail": "ГЭСВ 28,33–45,42%; до 8 млн ₸",
+      "flag": "",
+      "product": "Кредит наличными",
+      "src": "https://profinance.kz/credits",
+      "value": 28.33
+     },
+     {
+      "bank": "Halyk Bank",
+      "detail": "ГЭСВ 28,7–45,89%; до 9,5 млн ₸",
+      "flag": "",
+      "product": "Без залога",
+      "src": "https://profinance.kz/credits",
+      "value": 28.7
+     },
+     {
+      "bank": "Altyn Bank",
+      "detail": "ГЭСВ 28,82–45,7%; до 8 млн ₸",
+      "flag": "",
+      "product": "Потребительский",
+      "src": "https://profinance.kz/credits",
+      "value": 28.82
+     },
+     {
+      "bank": "Евразийский банк",
+      "detail": "ГЭСВ 29,28–33,29%; для зарплатных клиентов",
+      "flag": "",
+      "product": "Зарплатный",
+      "src": "https://profinance.kz/credits",
+      "value": 29.28
+     },
+     {
+      "bank": "Alatau City Bank",
+      "detail": "ГЭСВ 31,4–35,1%",
+      "flag": "",
+      "product": "Онлайн кредит",
+      "src": "https://profinance.kz/credits",
+      "value": 31.4
+     },
+     {
+      "bank": "Нурбанк",
+      "detail": "ГЭСВ 31,8–45,95%",
+      "flag": "",
+      "product": "Беззалоговый",
+      "src": "https://profinance.kz/credits",
+      "value": 31.8
+     },
+     {
+      "bank": "Bereke Bank",
+      "detail": "ГЭСВ 33,8–45,8%",
+      "flag": "",
+      "product": "Без залога онлайн",
+      "src": "https://profinance.kz/credits",
+      "value": 33.8
+     },
+     {
+      "bank": "Kaspi",
+      "detail": "ГЭСВ 46%; до 5 млн ₸",
+      "flag": "",
+      "product": "Кредит наличными",
+      "src": "https://profinance.kz/credits",
+      "value": 46
+     }
+    ],
+    "short": "Кредит наличными",
+    "src": "https://profinance.kz/credits",
+    "src_name": "Profinance",
+    "title": "Кредит наличными без залога",
+    "unit": "%"
+   },
+   {
+    "ask": "Какая ипотека сейчас самая выгодная без госпрограмм и с ними?",
+    "date": "07.12.2026",
+    "id": "mortgage",
+    "lower_better": true,
+    "metric": "ГЭСВ от",
+    "note": "Госпрограммы — для очередников и отдельных категорий; партнёрские ставки от застройщиков действуют короткий срок и только в ЖК-партнёрах (цена жилья обычно выше).",
+    "rows": [
+     {
+      "bank": "Отбасы банк",
+      "detail": "для очередников; взнос от 10%; до 15 млн ₸",
+      "flag": "госпрограмма",
+      "product": "«Бақытты Отбасы» (2-10-20)",
+      "src": "https://profinance.kz/ipoteka",
+      "value": 2.01
+     },
+     {
+      "bank": "Отбасы банк",
+      "detail": "после накоплений; взнос от 50%; до 100 млн ₸",
+      "flag": "госпрограмма",
+      "product": "Жилищный заём",
+      "src": "https://profinance.kz/ipoteka",
+      "value": 3.54
+     },
+     {
+      "bank": "Банк ЦентрКредит",
+      "detail": "ГЭСВ 6–24,9%; взнос от 20%; до 100 млн ₸",
+      "flag": "",
+      "product": "JAÑA Ипотека",
+      "src": "https://profinance.kz/ipoteka",
+      "value": 6
+     },
+     {
+      "bank": "Halyk Bank",
+      "detail": "ГЭСВ 7,24–7,8%; взнос от 20%; до 24 млн ₸; также Forte, БЦК, Евразийский, Altyn",
+      "flag": "госпрограмма",
+      "product": "«7-20-25»",
+      "src": "https://profinance.kz/ipoteka",
+      "value": 7.24
+     },
+     {
+      "bank": "Altyn Bank",
+      "detail": "ГЭСВ 7,23–17,92%; взнос от 20%; до 175 млн ₸; приём заявок приостановлен (контакт-центр банка, Finratings 04.12), дата возобновления не названа",
+      "flag": "особые условия",
+      "product": "«Алтын Ұя»",
+      "src": "https://finratings.kz/news/17901-ipoteka-altyn-uia-ot-altyn-bank-priostanovlena-my-vyiasnili/",
+      "value": 7.23
+     },
+     {
+      "bank": "Altyn Bank",
+      "detail": "ГЭСВ 0,1–20,31%; ЖК-партнёры",
+      "flag": "партнёр",
+      "product": "Партнёрская ипотека",
+      "src": "https://profinance.kz/ipoteka",
+      "value": 0.1
+     },
+     {
+      "bank": "ForteBank",
+      "detail": "ГЭСВ 1,25–20%; ЖК-партнёры",
+      "flag": "партнёр",
+      "product": "Ипотека Forte",
+      "src": "https://profinance.kz/ipoteka",
+      "value": 1.25
+     },
+     {
+      "bank": "Halyk Bank",
+      "detail": "ГЭСВ 1,51–19,56%",
+      "flag": "партнёр",
+      "product": "Строящееся жильё от партнёра",
+      "src": "https://profinance.kz/ipoteka",
+      "value": 1.51
+     },
+     {
+      "bank": "Bank RBK",
+      "detail": "ГЭСВ 1,61–25%",
+      "flag": "партнёр",
+      "product": "С застройщиками",
+      "src": "https://profinance.kz/ipoteka",
+      "value": 1.61
+     }
+    ],
+    "short": "Ипотека",
+    "src": "https://profinance.kz/ipoteka",
+    "src_name": "Profinance",
+    "title": "Ипотека",
+    "unit": "%"
+   },
+   {
+    "ask": "Где выгоднее взять автокредит на новую машину без партнёрских акций?",
+    "date": "23.11.2026",
+    "id": "auto",
+    "lower_better": true,
+    "metric": "ГЭСВ от",
+    "note": "Ставки от 0,1% — субсидия автосалона на отдельные модели; льготные 4% — программа БРК при наличии лимита.",
+    "rows": [
+     {
+      "bank": "ForteBank",
+      "detail": "ГЭСВ 0,1–25,54%; взнос от 10%; партнёрские модели",
+      "flag": "партнёр",
+      "product": "Автокредит",
+      "src": "https://profinance.kz/auto-credits",
+      "value": 0.1
+     },
+     {
+      "bank": "Евразийский банк",
+      "detail": "ГЭСВ 0,12–35%; взнос от 0%",
+      "flag": "партнёр",
+      "product": "Новое авто",
+      "src": "https://profinance.kz/auto-credits",
+      "value": 0.12
+     },
+     {
+      "bank": "Freedom Bank",
+      "detail": "ГЭСВ 1,2–35%; 60–84 мес.",
+      "flag": "партнёр",
+      "product": "Цифровой автокредит",
+      "src": "https://profinance.kz/auto-credits",
+      "value": 1.2
+     },
+     {
+      "bank": "Евразийский банк",
+      "detail": "ГЭСВ 4,07–13,39%; отечественные авто",
+      "flag": "госпрограмма",
+      "product": "Льготное (БРК)",
+      "src": "https://profinance.kz/auto-credits",
+      "value": 4.07
+     },
+     {
+      "bank": "Halyk Bank",
+      "detail": "ГЭСВ 4,1–7,5%; взнос от 20%",
+      "flag": "госпрограмма",
+      "product": "Льготный (БРК)",
+      "src": "https://profinance.kz/auto-credits",
+      "value": 4.1
+     },
+     {
+      "bank": "ForteBank",
+      "detail": "ГЭСВ 4,1–7,5%; взнос от 10%",
+      "flag": "госпрограмма",
+      "product": "Льготный (БРК)",
+      "src": "https://profinance.kz/auto-credits",
+      "value": 4.1
+     },
+     {
+      "bank": "Halyk Bank",
+      "detail": "ГЭСВ 23,13–32%; взнос от 5%",
+      "flag": "",
+      "product": "Цифровой автокредит",
+      "src": "https://profinance.kz/auto-credits",
+      "value": 23.13
+     },
+     {
+      "bank": "Казахстан-Зираат",
+      "detail": "ГЭСВ 23,5–28,5%",
+      "flag": "",
+      "product": "Автокредит",
+      "src": "https://profinance.kz/auto-credits",
+      "value": 23.5
+     },
+     {
+      "bank": "Altyn Bank",
+      "detail": "ГЭСВ 25,59–34,49%; взнос от 0%",
+      "flag": "",
+      "product": "Автокредит",
+      "src": "https://profinance.kz/auto-credits",
+      "value": 25.59
+     },
+     {
+      "bank": "Банк ЦентрКредит",
+      "detail": "ГЭСВ 26,2–34,6%",
+      "flag": "",
+      "product": "Новое авто",
+      "src": "https://profinance.kz/auto-credits",
+      "value": 26.2
+     },
+     {
+      "bank": "Bereke Bank",
+      "detail": "ГЭСВ 29,9–34,9%",
+      "flag": "",
+      "product": "Новый авто",
+      "src": "https://profinance.kz/auto-credits",
+      "value": 29.9
+     },
+     {
+      "bank": "Kaspi",
+      "detail": "ГЭСВ 34–34,8%",
+      "flag": "",
+      "product": "Автокредит",
+      "src": "https://profinance.kz/auto-credits",
+      "value": 34
+     }
+    ],
+    "short": "Автокредит",
+    "src": "https://profinance.kz/auto-credits",
+    "src_name": "Profinance",
+    "title": "Автокредит",
+    "unit": "%"
+   },
+   {
+    "ask": "Какая карта даёт больше всего реального кешбэка при тратах 300 тыс. ₸ в месяц?",
+    "date": "23.11.2026",
+    "id": "cashback",
+    "lower_better": false,
+    "metric": "до",
+    "note": "Максимум — в выбранных категориях или у партнёров, с месячным лимитом; базовый кешбэк обычно 0,5–1%.",
+    "rows": [
+     {
+      "bank": "Freedom Bank",
+      "detail": "база 1–4% по уровню клиента; лимит 50–200 тыс. ₸/мес; бесплатно",
+      "flag": "",
+      "product": "Freedom Card",
+      "src": "https://profinance.kz/debit-cards",
+      "value": 25
+     },
+     {
+      "bank": "Bereke Bank",
+      "detail": "до 30% в категориях при депозитах; лимит от 15 тыс. ₸/мес (BES.media)",
+      "flag": "",
+      "product": "Visa ALL IN",
+      "src": "https://profinance.kz/debit-cards",
+      "value": 20
+     },
+     {
+      "bank": "ForteBank",
+      "detail": "2 категории из 10; лимит 30 тыс. ₸/мес; 2 000 ₸/год",
+      "flag": "",
+      "product": "Forte Blue",
+      "src": "https://profinance.kz/debit-cards",
+      "value": 20
+     },
+     {
+      "bank": "Банк ЦентрКредит",
+      "detail": "до 20% у партнёров bcc club, до 10% в категориях; лимит 20 тыс. ₸",
+      "flag": "",
+      "product": "#bccpay",
+      "src": "https://profinance.kz/debit-cards",
+      "value": 20
+     },
+     {
+      "bank": "Alatau City Bank",
+      "detail": "бесплатно",
+      "flag": "",
+      "product": "Pay Card",
+      "src": "https://profinance.kz/debit-cards",
+      "value": 20
+     },
+     {
+      "bank": "Kaspi",
+      "detail": "только в акциях; лимит 30 тыс. бонусов за Kaspi QR",
+      "flag": "",
+      "product": "Kaspi Gold",
+      "src": "https://profinance.kz/debit-cards",
+      "value": 15
+     },
+     {
+      "bank": "Halyk Bank",
+      "detail": "базовый до 1%; до 30% у партнёров Halyk Club; бесплатно",
+      "flag": "",
+      "product": "Halyk Bonus Digital",
+      "src": "https://profinance.kz/debit-cards",
+      "value": 10
+     },
+     {
+      "bank": "Bank RBK",
+      "detail": "18 000 ₸/год",
+      "flag": "",
+      "product": "RBK Platinum",
+      "src": "https://profinance.kz/debit-cards",
+      "value": 5
+     },
+     {
+      "bank": "Нурбанк",
+      "detail": "5% такси и кино, 1% остальное; лимит 20 тыс. ₸",
+      "flag": "",
+      "product": "Visa Gold",
+      "src": "https://profinance.kz/debit-cards",
+      "value": 5
+     },
+     {
+      "bank": "Евразийский банк",
+      "detail": "лимит 30 тыс. бонусов; за оплату телефоном",
+      "flag": "",
+      "product": "Эко Карта",
+      "src": "https://profinance.kz/debit-cards",
+      "value": 4
+     }
+    ],
+    "short": "Кешбэк",
+    "src": "https://profinance.kz/debit-cards",
+    "src_name": "Profinance, BES.media",
+    "title": "Дебетовая карта с кешбэком",
+    "unit": "%"
+   },
+   {
+    "ask": "Какую кредитную карту выбрать, если важен длинный льготный период?",
+    "date": "17.11.2026",
+    "id": "grace",
+    "lower_better": false,
+    "metric": "грейс до",
+    "note": "Льготный период обычно не действует на снятие наличных и переводы. Kaspi Red — рассрочка 0% у партнёров без грейса.",
+    "rows": [
+     {
+      "bank": "Банк ЦентрКредит",
+      "detail": "ставка 29,9–37,85%; бесплатно",
+      "flag": "",
+      "product": "#180",
+      "src": "https://profinance.kz/cards?type=credit",
+      "value": 180
+     },
+     {
+      "bank": "ForteBank",
+      "detail": "от 31%; кешбэк до 20%; 2 000 ₸/год",
+      "flag": "",
+      "product": "ForteBlack",
+      "src": "https://profinance.kz/cards?type=credit",
+      "value": 90
+     },
+     {
+      "bank": "Altyn Bank",
+      "detail": "21–36%; бесплатно",
+      "flag": "",
+      "product": "Карта рассрочки",
+      "src": "https://profinance.kz/cards?type=credit",
+      "value": 60
+     },
+     {
+      "bank": "Halyk Bank",
+      "detail": "от 30%; бесплатно",
+      "flag": "",
+      "product": "DARA",
+      "src": "https://profinance.kz/cards?type=credit",
+      "value": 60
+     },
+     {
+      "bank": "Банк ЦентрКредит",
+      "detail": "24,99–26,99%; кешбэк до 10%",
+      "flag": "",
+      "product": "#kartakarta",
+      "src": "https://profinance.kz/cards?type=credit",
+      "value": 55
+     },
+     {
+      "bank": "Halyk Bank",
+      "detail": "от 30%; бесплатно",
+      "flag": "",
+      "product": "My!Card",
+      "src": "https://profinance.kz/cards?type=credit",
+      "value": 45
+     }
+    ],
+    "short": "Кредитная карта",
+    "src": "https://profinance.kz/cards?type=credit",
+    "src_name": "Profinance",
+    "title": "Кредитная карта: льготный период",
+    "unit": "дн."
+   },
+   {
+    "ask": "Где выгоднее рефинансировать потребительские кредиты?",
+    "date": "20.11.2026",
+    "id": "refin",
+    "lower_better": true,
+    "metric": "ГЭСВ от",
+    "note": "Сравнивайте с текущей ГЭСВ своих кредитов: выгода есть, если новая ставка ниже с учётом комиссий.",
+    "rows": [
+     {
+      "bank": "ForteBank",
+      "detail": "ГЭСВ 18,7–46%; до 9,5 млн ₸",
+      "flag": "",
+      "product": "Рефинансирование",
+      "src": "https://profinance.kz/refinancing",
+      "value": 18.7
+     },
+     {
+      "bank": "Shinhan Bank",
+      "detail": "ГЭСВ 20–35%; залог; до 100 млн ₸",
+      "flag": "залог",
+      "product": "Рефинансирование (под ипотеку)",
+      "src": "https://profinance.kz/refinancing",
+      "value": 20
+     },
+     {
+      "bank": "Freedom Bank",
+      "detail": "ГЭСВ 24,3–34,4%; до 8 млн ₸",
+      "flag": "",
+      "product": "Рефинансирование",
+      "src": "https://profinance.kz/refinancing",
+      "value": 24.3
+     },
+     {
+      "bank": "Bank RBK",
+      "detail": "ГЭСВ 25,77–46%",
+      "flag": "",
+      "product": "Рефинансирование",
+      "src": "https://profinance.kz/refinancing",
+      "value": 25.77
+     },
+     {
+      "bank": "Банк ЦентрКредит",
+      "detail": "ГЭСВ 26,5–29,7%; до 150 млн ₸",
+      "flag": "залог",
+      "product": "Под залог",
+      "src": "https://profinance.kz/refinancing",
+      "value": 26.5
+     },
+     {
+      "bank": "Halyk Bank",
+      "detail": "ГЭСВ 28,7–45,89%",
+      "flag": "",
+      "product": "Рефинансирование",
+      "src": "https://profinance.kz/refinancing",
+      "value": 28.7
+     }
+    ],
+    "short": "Рефинанс",
+    "src": "https://profinance.kz/refinancing",
+    "src_name": "Profinance",
+    "title": "Рефинансирование",
+    "unit": "%"
+   }
+  ],
+  "method": "Рейтинги собраны агентом по открытым данным агрегаторов (Profinance — ежедневная сверка с сайтами банков; Finratings, BES.media, bank.kz, Bizmedia) и сайтов банков. У каждой строки — ссылка. Промо, партнёрские и госпрограммы помечены и не попадают в плитку «лучшее», кроме случаев, когда других вариантов нет. Перед решением сверяйте условия на сайте банка.",
+  "ul": [
+   {
+    "ask": "Какой пакет РКО дешевле для ИП с 30 платежами и оборотом по картам 2 млн ₸ в месяц?",
+    "date": "30.09.2026",
+    "id": "rko",
+    "lower_better": true,
+    "metric": "₸ в месяц",
+    "note": "Только абонплата: итог зависит от числа платежей, эквайринга и снятия — точный расчёт под клиента в калькуляторе на вкладке «Клиенту».",
+    "rows": [
+     {
+      "bank": "Банк ЦентрКредит",
+      "detail": "вместо абонплаты 1% от всех поступлений; платежи бесплатно",
+      "flag": "",
+      "product": "«Свободный»",
+      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
+      "value": 0,
+      "value_txt": "0 ₸ + 1%"
+     },
+     {
+      "bank": "Freedom Bank",
+      "detail": "10 платежей, далее 290 ₸; снятие 0,25%",
+      "flag": "",
+      "product": "«Freedom»",
+      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
+      "value": 2000
+     },
+     {
+      "bank": "Halyk Bank",
+      "detail": "1 500 ₸ первые 6 мес.; 100 платежей; снятие 0,6%",
+      "flag": "",
+      "product": "«Alem»",
+      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
+      "value": 2500
+     },
+     {
+      "bank": "Qazpost",
+      "detail": "снятие от 0,35% (данные агрегатора)",
+      "flag": "",
+      "product": "«Простое решение»",
+      "src": "https://bank.kz/raschetno-kassovoe-obsluzhivanie/",
+      "value": 3500
+     },
+     {
+      "bank": "Freedom Bank",
+      "detail": "50 платежей, далее 250 ₸",
+      "flag": "",
+      "product": "«Business»",
+      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
+      "value": 5000
+     },
+     {
+      "bank": "Halyk Bank",
+      "detail": "70 платежей",
+      "flag": "",
+      "product": "«Econom»",
+      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
+      "value": 5000
+     },
+     {
+      "bank": "Банк ЦентрКредит",
+      "detail": "100 платежей; эквайринг 0,7% до 31.12.2026",
+      "flag": "",
+      "product": "«Оптимальный+»",
+      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
+      "value": 6990
+     },
+     {
+      "bank": "Home Credit Bank",
+      "detail": "снятие от 0,25% (данные агрегатора)",
+      "flag": "",
+      "product": "Gold",
+      "src": "https://bank.kz/raschetno-kassovoe-obsluzhivanie/",
+      "value": 9000
+     }
+    ],
+    "short": "РКО ИП",
+    "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
+    "src_name": "Bizmedia, bank.kz",
+    "title": "РКО для ИП: абонплата",
+    "unit": "₸"
+   },
+   {
+    "ask": "Где бизнесу дешевле принимать оплату картами и смартфоном?",
+    "date": "ноябрь 2026",
+    "id": "acq_card",
+    "lower_better": true,
+    "metric": "комиссия",
+    "note": "Для ИП с оборотом до 45 млн ₸ в год; при большем обороте ставки индивидуальные.",
+    "rows": [
+     {
+      "bank": "ForteBank",
+      "detail": "карты других банков — 0,8%",
+      "flag": "",
+      "product": "карты Forte",
+      "src": "https://finratings.kz/news/17397-pochemu-biznes-prosit-ne-platit-cherez-kaspi-pay-i-skolko-predprinimateli-otdaiut-bankam/",
+      "value": 0.4
+     },
+     {
+      "bank": "Банк ЦентрКредит",
+      "detail": "спецтариф до 31.12.2026",
+      "flag": "промо",
+      "product": "«Оптимальный+»",
+      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
+      "value": 0.7
+     },
+     {
+      "bank": "ForteBank",
+      "detail": "",
+      "flag": "",
+      "product": "карты других банков",
+      "src": "https://finratings.kz/news/17397-pochemu-biznes-prosit-ne-platit-cherez-kaspi-pay-i-skolko-predprinimateli-otdaiut-bankam/",
+      "value": 0.8
+     },
+     {
+      "bank": "Freedom Bank",
+      "detail": "",
+      "flag": "",
+      "product": "эквайринг ИП",
+      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
+      "value": 0.8
+     },
+     {
+      "bank": "Halyk Bank",
+      "detail": "Apple/Samsung/Google Pay — 1% с 01.11.2026 (было 0,59%)",
+      "flag": "",
+      "product": "эквайринг ИП",
+      "src": "https://finratings.kz/news/17397-pochemu-biznes-prosit-ne-platit-cherez-kaspi-pay-i-skolko-predprinimateli-otdaiut-bankam/",
+      "value": 0.8
+     },
+     {
+      "bank": "Kaspi",
+      "detail": "карты, Apple/Google Pay; акция 0,69% закончилась 01.10.2026",
+      "flag": "",
+      "product": "Kaspi Pay",
+      "src": "https://finratings.kz/news/17397-pochemu-biznes-prosit-ne-platit-cherez-kaspi-pay-i-skolko-predprinimateli-otdaiut-bankam/",
+      "value": 0.95
+     }
+    ],
+    "short": "Эквайринг карты",
+    "src": "https://finratings.kz/news/17397-pochemu-biznes-prosit-ne-platit-cherez-kaspi-pay-i-skolko-predprinimateli-otdaiut-bankam/",
+    "src_name": "Finratings, Bizmedia",
+    "title": "Эквайринг: оплата картой",
+    "unit": "%"
+   },
+   {
+    "ask": "Какой QR-эквайринг выгоднее для кофейни с оборотом 3 млн ₸ в месяц?",
+    "date": "25.11.2026",
+    "id": "acq_qr",
+    "lower_better": true,
+    "metric": "комиссия",
+    "note": "Свой QR банка дешевле межбанковского. Межбанковский QR (Finratings, 25.11): БЦК 1% (ИП)/1,3% (ТОО), Forte 1,2%, Halyk 1,25%, Freedom 1,3%, Kaspi 1,35%. На 100 000 ₸ разница между 1% и 1,35% — 350 ₸.",
+    "rows": [
+     {
+      "bank": "Банк ЦентрКредит",
+      "detail": "оплата через собственный BCC QR; межбанковский QR — 1% для ИП, 1,3% для ТОО",
+      "flag": "",
+      "product": "BCC QR",
+      "src": "https://finratings.kz/news/17744-kakoi-bank-vybrat-dlia-priema-qr-platezhei-sravnili-tarify-dlia-predprinimatelei/",
+      "value": 0,
+      "value_txt": "0%"
+     },
+     {
+      "bank": "ForteBank",
+      "detail": "временное предложение для клиентов Forte до 31.12.2026; стандарт — 0,5% (Finratings 25.11)",
+      "flag": "промо",
+      "product": "Единый QR",
+      "src": "https://finratings.kz/news/17744-kakoi-bank-vybrat-dlia-priema-qr-platezhei-sravnili-tarify-dlia-predprinimatelei/",
+      "value": 0.2
+     },
+     {
+      "bank": "ForteBank",
+      "detail": "стандартный тариф; межбанковский QR — 1,2%",
+      "flag": "",
+      "product": "QR для своих клиентов",
+      "src": "https://finratings.kz/news/17744-kakoi-bank-vybrat-dlia-priema-qr-platezhei-sravnili-tarify-dlia-predprinimatelei/",
+      "value": 0.5
+     },
+     {
+      "bank": "Halyk Bank",
+      "detail": "QR своего банка",
+      "flag": "",
+      "product": "Halyk QR",
+      "src": "https://finratings.kz/news/17397-pochemu-biznes-prosit-ne-platit-cherez-kaspi-pay-i-skolko-predprinimateli-otdaiut-bankam/",
+      "value": 0.5
+     },
+     {
+      "bank": "Freedom Bank",
+      "detail": "QR своего банка",
+      "flag": "",
+      "product": "Freedom QR",
+      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
+      "value": 0.5
+     },
+     {
+      "bank": "Kaspi",
+      "detail": "Kaspi QR при оплате Kaspi Gold",
+      "flag": "",
+      "product": "Kaspi QR",
+      "src": "https://finratings.kz/news/17744-kakoi-bank-vybrat-dlia-priema-qr-platezhei-sravnili-tarify-dlia-predprinimatelei/",
+      "value": 0.95
+     },
+     {
+      "bank": "Банк ЦентрКредит",
+      "detail": "для ТОО — 1,3%",
+      "flag": "",
+      "product": "межбанковский QR (ИП)",
+      "src": "https://finratings.kz/news/17744-kakoi-bank-vybrat-dlia-priema-qr-platezhei-sravnili-tarify-dlia-predprinimatelei/",
+      "value": 1
+     },
+     {
+      "bank": "ForteBank",
+      "detail": "минимальный межбанковский тариф для ТОО в подборке",
+      "flag": "",
+      "product": "межбанковский QR",
+      "src": "https://finratings.kz/news/17744-kakoi-bank-vybrat-dlia-priema-qr-platezhei-sravnili-tarify-dlia-predprinimatelei/",
+      "value": 1.2
+     },
+     {
+      "bank": "Halyk Bank",
+      "detail": "",
+      "flag": "",
+      "product": "межбанковский QR",
+      "src": "https://finratings.kz/news/17397-pochemu-biznes-prosit-ne-platit-cherez-kaspi-pay-i-skolko-predprinimateli-otdaiut-bankam/",
+      "value": 1.25
+     },
+     {
+      "bank": "Freedom Bank",
+      "detail": "Freedom QR по картам Freedom — 0,5%",
+      "flag": "",
+      "product": "межбанковский QR",
+      "src": "https://finratings.kz/news/17744-kakoi-bank-vybrat-dlia-priema-qr-platezhei-sravnili-tarify-dlia-predprinimatelei/",
+      "value": 1.3
+     },
+     {
+      "bank": "Kaspi",
+      "detail": "1,3% для медицины, стоматологии, учебных центров",
+      "flag": "",
+      "product": "межбанковский QR",
+      "src": "https://finratings.kz/news/17744-kakoi-bank-vybrat-dlia-priema-qr-platezhei-sravnili-tarify-dlia-predprinimatelei/",
+      "value": 1.35
+     }
+    ],
+    "short": "QR-оплата",
+    "src": "https://finratings.kz/news/17744-kakoi-bank-vybrat-dlia-priema-qr-platezhei-sravnili-tarify-dlia-predprinimatelei/",
+    "src_name": "Finratings",
+    "title": "Приём оплаты по QR",
+    "unit": "%"
+   },
+   {
+    "ask": "Где ИП дешевле снимать наличные со счёта?",
+    "date": "30.09.2026",
+    "id": "cash_out",
+    "lower_better": true,
+    "metric": "комиссия от",
+    "note": "Комиссии зависят от пакета и суммы; сверх лимита ставка выше.",
+    "rows": [
+     {
+      "bank": "Freedom Bank",
+      "detail": "до 5 млн ₸",
+      "flag": "",
+      "product": "«Freedom»/«Business»",
+      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
+      "value": 0.25
+     },
+     {
+      "bank": "Home Credit Bank",
+      "detail": "данные агрегатора",
+      "flag": "",
+      "product": "Gold",
+      "src": "https://bank.kz/raschetno-kassovoe-obsluzhivanie/",
+      "value": 0.25
+     },
+     {
+      "bank": "Банк ЦентрКредит",
+      "detail": "",
+      "flag": "",
+      "product": "«Оптимальный+»",
+      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
+      "value": 0.35
+     },
+     {
+      "bank": "Qazpost",
+      "detail": "данные агрегатора",
+      "flag": "",
+      "product": "«Простое решение»",
+      "src": "https://bank.kz/raschetno-kassovoe-obsluzhivanie/",
+      "value": 0.35
+     },
+     {
+      "bank": "Halyk Bank",
+      "detail": "до 1 млн ₸",
+      "flag": "",
+      "product": "«Alem»",
+      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
+      "value": 0.6
+     },
+     {
+      "bank": "Банк ЦентрКредит",
+      "detail": "",
+      "flag": "",
+      "product": "«Свободный»",
+      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
+      "value": 0.6
+     },
+     {
+      "bank": "Банк ВТБ",
+      "detail": "данные агрегатора",
+      "flag": "",
+      "product": "Standard",
+      "src": "https://bank.kz/raschetno-kassovoe-obsluzhivanie/",
+      "value": 1
+     }
+    ],
+    "short": "Снятие наличных",
+    "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
+    "src_name": "Bizmedia, bank.kz",
+    "title": "Снятие наличных со счёта ИП",
+    "unit": "%"
+   },
+   {
+    "ask": "Куда бизнесу положить свободные деньги на 3 месяца с правом снятия?",
+    "date": "23.11.2026",
+    "id": "dep_ul",
+    "lower_better": false,
+    "metric": "ставка до",
+    "note": "Гарантия КФГД распространяется на ИП, но не на ТОО. По остальным банкам открытых ставок в снимке пока нет — утренняя задача дополнит.",
+    "rows": [
+     {
+      "bank": "KMF Банк",
+      "detail": "максимум в подборке bank.kz (69 предложений)",
+      "flag": "",
+      "product": "«Плюс 3 месяца»",
+      "src": "https://bank.kz/depozity/vklady-dlya-biznesa/",
+      "value": 16.1
+     },
+     {
+      "bank": "Freedom Bank",
+      "detail": "ГЭСВ 13,5–15,22%; пополнение есть, снятия нет; KZT, USD",
+      "flag": "",
+      "product": "Maxi",
+      "src": "https://bankffin.kz/ru/deposits/legal",
+      "value": 15.22
+     },
+     {
+      "bank": "Freedom Bank",
+      "detail": "ГЭСВ 12,25–14,65%; пополнение и снятие; 6 валют",
+      "flag": "",
+      "product": "Money",
+      "src": "https://bankffin.kz/ru/deposits/legal",
+      "value": 14.65
+     },
+     {
+      "bank": "Freedom Bank",
+      "detail": "ГЭСВ 12,25–12,96%; пополнение и снятие",
+      "flag": "",
+      "product": "Profit (для ИП и КХ)",
+      "src": "https://bankffin.kz/ru/deposits/legal",
+      "value": 12.96
+     },
+     {
+      "bank": "Freedom Bank",
+      "detail": "ГЭСВ 11,25–11,91%; ежедневное начисление",
+      "flag": "",
+      "product": "Smart",
+      "src": "https://bankffin.kz/ru/deposits/legal",
+      "value": 11.91
+     }
+    ],
+    "short": "Депозит бизнеса",
+    "src": "https://bank.kz/depozity/vklady-dlya-biznesa/",
+    "src_name": "bank.kz, сайт Freedom Bank",
+    "title": "Депозит для бизнеса",
+    "unit": "%"
+   },
+   {
+    "ask": "Какой кредит для малого бизнеса сейчас самый дешёвый и как получить субсидию Даму?",
+    "date": "сентябрь–ноябрь 2026",
+    "id": "sme",
+    "lower_better": true,
+    "metric": "ставка от",
+    "note": "Іскер аймақ: базовая ставка + 4%, государство платит 40% (соцпредпринимателям 50%), но заёмщик платит не меньше 12,6%. Расчёт агента: (15,75% + 4%) × 60% = 11,85% < порога → 12,6%.",
+    "rows": [
+     {
+      "bank": "Фонд «Даму» через банки",
+      "detail": "до 200 млн ₸, до 3 лет; Halyk, ForteBank, Евразийский, Bank RBK и лизинговые компании",
+      "flag": "госпрограмма",
+      "product": "«Іскер аймақ» (субсидия)",
+      "src": "https://finratings.kz/news/16208-kak-poluchit-do-200-mln-tenge-po-programme-isker-aimak-poshagovaia-instruktsiia/",
+      "value": 12.6
+     },
+     {
+      "bank": "ForteBank",
+      "detail": "на 10.09.2026 (до снижения базовой ставки 23.10)",
+      "flag": "",
+      "product": "Онлайн-кредит для ИП",
+      "src": "https://finratings.kz/news/16552-kredity-dlia-biznesa-v-fortebank-stali-deshevle/",
+      "value": 20
+     },
+     {
+      "bank": "ForteBank",
+      "detail": "ГЭСВ от 22,94%; на 10.09.2026",
+      "flag": "",
+      "product": "Light для МСБ",
+      "src": "https://finratings.kz/news/16552-kredity-dlia-biznesa-v-fortebank-stali-deshevle/",
+      "value": 20.5
+     },
+     {
+      "bank": "ForteBank",
+      "detail": "базовая + 5% на 10.09 (при ставке 15,75% — 20,75%, расчёт агента)",
+      "flag": "",
+      "product": "Под дебиторскую задолженность",
+      "src": "https://finratings.kz/news/16552-kredity-dlia-biznesa-v-fortebank-stali-deshevle/",
+      "value": 21.25
+     },
+     {
+      "bank": "ForteBank",
+      "detail": "на 10.09.2026",
+      "flag": "",
+      "product": "Онлайн-кредит для ТОО",
+      "src": "https://finratings.kz/news/16552-kredity-dlia-biznesa-v-fortebank-stali-deshevle/",
+      "value": 24.25
+     }
+    ],
+    "short": "Кредит МСБ",
+    "src": "https://bes.media/news/do-50-stavki-po-kreditu-kakie-subsidii-dostupny-malomu-biznesu/",
+    "src_name": "BES.media, Finratings",
+    "title": "Кредит для МСБ",
+    "unit": "%"
+   }
+  ],
+  "updated": "2026-12-09"
+ },
  "business": {
   "industries": [
    {
@@ -786,8 +2135,8 @@ let DATA = {
    "date": "2026-11-23",
    "estimate": false,
    "kind": "Отчётность",
-   "src": "https://kase.kz/en/information/news/show/1579956",
-   "title": "Halyk Bank: публикация результатов за 3К и 9М 2026, звонок с инвесторами 19:00 по Алматы"
+   "src": "https://kase.kz/ru/information/news/show/1580980",
+   "title": "Halyk Bank: результаты 9М 2026 опубликованы — прибыль 727,5 млрд ₸ (−10,2%), 3К 279,9 млрд ₸"
   },
   {
    "date": "2026-11-23",
@@ -811,6 +2160,13 @@ let DATA = {
    "title": "Alatau City Bank: первый розыгрыш «Миллионного марафона» (16:00), далее по вторникам до 29.12"
   },
   {
+   "date": "2026-11-26",
+   "estimate": false,
+   "kind": "НБРК",
+   "src": "https://kz.kursiv.media/2026-11-26/dnlt-banki-rekordno-massovo-snizhayut-stavki-dlya-krupnogo-biznesa/",
+   "title": "НБРК: обзор кредитного рынка за 3К 2026 — рекордный индекс снижения ставок для крупного бизнеса (+42,4%)"
+  },
+  {
    "date": "2026-11-27",
    "estimate": false,
    "kind": "Тарифы",
@@ -825,11 +2181,32 @@ let DATA = {
    "title": "Freedom Bank: новые ставки «Капитал» (1 и 3 мес.) и «Стратегия» 3 мес. (17,85% / ГЭСВ 19,20%)"
   },
   {
+   "date": "2026-11-27",
+   "estimate": false,
+   "kind": "Тарифы",
+   "src": "https://digitalbusiness.kz/2026-11-26/chto-podorozhaet-v-kazahstane-s-1-dekabrya-2026-goda/",
+   "title": "Halyk: перевод по номеру телефона в другой банк — 250 ₸ (было 200 ₸)"
+  },
+  {
    "date": "2026-11-28",
    "estimate": false,
    "kind": "Тарифы",
    "src": "https://finratings.kz/news/17659-nurbank-izmenit-usloviia-po-dvum-vkladam-dlia-biznesa/",
    "title": "Нурбанк: новые условия вкладов для бизнеса «Удобный» и «Оптимальный»"
+  },
+  {
+   "date": "2026-11-29",
+   "estimate": false,
+   "kind": "Тарифы",
+   "src": "https://bizmedia.kz/2026-11-24-freedom-bank-menyaet-stavki-po-vkladu-kapital/",
+   "title": "Freedom Bank: «Капитал» 1 мес. — 16,43% / ГЭСВ 18,00%"
+  },
+  {
+   "date": "2026-11-29",
+   "estimate": false,
+   "kind": "Тарифы",
+   "src": "https://finratings.kz/news/17785-evraziiskii-bank-meniaet-stavki-po-depozitam-chto-izmenitsia-s-29-noiabria-i-1-dekabria/",
+   "title": "Евразийский банк: TURBO Накопительный 3 мес. с пополнением — 17,47% / ГЭСВ 19%"
   },
   {
    "date": "2026-11-30",
@@ -840,24 +2217,87 @@ let DATA = {
   },
   {
    "date": "2026-11-30",
-   "estimate": true,
-   "kind": "Регулирование",
-   "src": "https://finratings.kz/news/17686-kazakhstantsam-kotorym-tiazhelo-platit-kredity-uprostiat-peregovory-s-bankami/",
-   "title": "АРРФР: вступают Правила изменения условий займа (пост. №165) — 10 дней после публикации 20.11 (ориентир)"
+   "estimate": false,
+   "kind": "Тарифы",
+   "src": "https://finratings.kz/news/17707-fortebank-izmenit-tarify-na-sniatie-nalichnykh-po-kreditnym-biznes-kartam/",
+   "title": "ForteBank: комиссия за снятие наличных по кредитным бизнес-картам — 4% (было 2–3,5%)"
   },
   {
-   "date": "2026-12-02",
-   "estimate": true,
+   "date": "2026-11-30",
+   "estimate": false,
+   "kind": "Тарифы",
+   "src": "https://bizmedia.kz/2026-11-24-v-tarify-na-uslugi-dlya-fizlicz-vnes-izmeneniya-freedom-bank/",
+   "title": "Freedom Bank: новые базовые тарифы для физлиц"
+  },
+  {
+   "date": "2026-11-30",
+   "estimate": false,
+   "kind": "Тарифы",
+   "src": "https://finratings.kz/news/17721-platit-za-bankovskuiu-iacheiku-pridetsia-menshe-alatau-city-bank-obnovliaet-tarify/",
+   "title": "Alatau City Bank: снижение тарифов на сейфовые ячейки (1 мес. — от 4 500 ₸)"
+  },
+  {
+   "date": "2026-11-30",
+   "estimate": false,
+   "kind": "Банки",
+   "src": "https://finratings.kz/news/17790-investoram-bcc-invest-dali-srok-do-30-noiabria-chto-budet-s-dividendami-posle-1-dekabria/",
+   "title": "BCC Invest: последний день отказа от перевода на омнибус-счета"
+  },
+  {
+   "date": "2026-11-30",
+   "estimate": false,
+   "kind": "Регулирование",
+   "src": "https://tengrinews.kz/money/kredityi-depozityi-kazahstane-budut-schitat-po-novomu-613535/",
+   "title": "АРРФР: вступают единые правила расчёта ГЭСВ (одинаковый шрифт с номиналом, онлайн-калькулятор, порядок пересчёта)"
+  },
+  {
+   "date": "2026-12-01",
+   "estimate": false,
+   "kind": "Продукты",
+   "src": "https://bizmedia.kz/2026-11-27-freedom-bank-s-1-dekabrya-menyaet-stavki-po-vkladam-fizlicz/",
+   "title": "Freedom Bank: новые ставки «Капитал» (1 и 6 мес. — ГЭСВ 18%), «Стратегия» 6 мес., «Копилка» 6 и 13 мес."
+  },
+  {
+   "date": "2026-12-01",
+   "estimate": false,
+   "kind": "Тарифы",
+   "src": "https://finratings.kz/news/17785-evraziiskii-bank-meniaet-stavki-po-depozitam-chto-izmenitsia-s-29-noiabria-i-1-dekabria/",
+   "title": "Евразийский банк: новые ставки на 1 и 6 мес. (6 мес. от 10 млн ₸ — ГЭСВ 18,5%)"
+  },
+  {
+   "date": "2026-12-01",
+   "estimate": false,
+   "kind": "Рынок",
+   "src": "https://finratings.kz/news/17822-kase-zapustila-novyi-instrument-dlia-operatsii-s-dollarami-chto-izmenitsia/",
+   "title": "KASE: первые операции долларового репо с КСУ"
+  },
+  {
+   "date": "2026-12-01",
+   "estimate": false,
    "kind": "БНС",
-   "src": "https://stat.gov.kz/ru/industries/economv/prices/publications/355080/",
-   "title": "БНС: инфляция за ноябрь (обычно в первые дни месяца)"
+   "src": "https://lsm.kz/inflyaciya-v-noyabre-2026-goda",
+   "title": "БНС: инфляция за ноябрь — 9,2% г/г, 0,8% м/м"
+  },
+  {
+   "date": "2026-12-03",
+   "estimate": false,
+   "kind": "АРРФР",
+   "src": "https://gurk.kz/news/o-sostoyanii-bankovskogo-sektora-kazahstana-na-1-noyabrya-2026-goda",
+   "title": "АРРФР: сектор на 01.11 — кредиты 43,6 трлн ₸, депозиты резидентов 52,9 трлн ₸, прибыль 10 мес. 2,0 трлн ₸ (−10,4%)"
+  },
+  {
+   "date": "2026-12-04",
+   "estimate": false,
+   "kind": "Регулирование",
+   "src": "https://bizmedia.kz/2026-11-25-arrfr-menyaet-poryadok-restrukturizaczii-kreditov/",
+   "title": "АРРФР: вступают Правила изменения условий займа (пост. №165 от 17.11.2026) — уведомление о праве на реструктуризацию за 10 дней, ответ за 15 дней"
   },
   {
    "date": "2026-12-04",
    "estimate": false,
    "kind": "НБРК",
-   "src": "https://nationalbank.kz/ru/news/press-relizy/18078",
-   "title": "НБРК: решение по базовой ставке, 12:00 по Астане"
+   "src": "https://www.zakon.kz/finansy/6541019-natsbank-kazakhstana-sokhranil-bazovuyu-stavku-na-urovne-1575.html",
+   "title": "НБРК сохранил базовую ставку 15,75% (±1 п.п.); прогноз инфляции 2027 повышен до 7–9%, ВВП 2026 — 4,5–5,5%, 2027 — до 4,5%"
   },
   {
    "date": "2026-12-04",
@@ -865,6 +2305,132 @@ let DATA = {
    "kind": "Тарифы",
    "src": "https://finratings.kz/news/17649-freedom-bank-vdvoe-povysit-komissiiu-za-pokupku-etn-investoram-pridetsia-platit-bolshe",
    "title": "Freedom Bank: удвоение комиссии за покупку ETN"
+  },
+  {
+   "date": "2026-12-04",
+   "estimate": false,
+   "kind": "Продукты",
+   "src": "https://bizmedia.kz/2026-11-27-freedom-bank-s-4-dekabrya-menyaet-stavki-po-vkladam-fizlicz/",
+   "title": "Freedom Bank: «Стратегия» 3 мес. — 17,45% / ГЭСВ 19,2%"
+  },
+  {
+   "date": "2026-12-04",
+   "estimate": false,
+   "kind": "Тарифы",
+   "src": "https://finratings.kz/news/17807-kazakhstanskii-bank-izmenit-tarify-dlia-biznesa-za-chto-pridetsia-platit/",
+   "title": "Bereke Bank: платные онлайн-гарантии «B-Tender» (0,7%, мин. 5 000 ₸)"
+  },
+  {
+   "date": "2026-12-04",
+   "estimate": false,
+   "kind": "Продукты",
+   "src": "https://bizmedia.kz/2026-12-04-altyn-bank-izmenil-stavki-po-sberegatelnym-vkladam/",
+   "title": "Altyn Bank: «Резерв+» 3 мес. — ГЭСВ 18,5% (было 19,16%), 6 мес. — 18,02%"
+  },
+  {
+   "date": "2026-12-04",
+   "estimate": false,
+   "kind": "Отчётность",
+   "src": "https://forbes.kz/articles/sec-ssha-obvinila-freedom-holding-i-timura-turlova-v-obmane-investorov-973b52",
+   "title": "SEC США подала гражданский иск к Freedom Holding Corp. и Т. Турлову (SDNY); FRHC на Nasdaq −25–29% внутри дня; компания оспорит иск"
+  },
+  {
+   "date": "2026-12-05",
+   "estimate": false,
+   "kind": "Регулирование",
+   "src": "https://digitalbusiness.kz/2026-12-05/arrfr-i-natsbank-rk-bank-freedom-raspolagaet-neobhodimim-zapasom-kapitala-i-likvidnosti/",
+   "title": "НБРК и АРРФР: Freedom Bank Казахстан работает в обычном режиме, не ответчик по иску SEC (k2 14,9%, LCR 2,54)"
+  },
+  {
+   "date": "2026-12-06",
+   "estimate": false,
+   "kind": "Регулирование",
+   "src": "https://bizmedia.kz/2026-11-27-brokery-nachnut-peredavat-kgd-dannye-o-dohodah-investorov/",
+   "title": "Приказ МФ №787: брокеры по запросу КГД передают данные о доходах инвесторов (пилот Stock Market Tax View, до 31.12.2026)"
+  },
+  {
+   "date": "2026-12-06",
+   "estimate": false,
+   "kind": "Продукты",
+   "src": "https://bankffin.kz/ru/articles/1234-s-6-dekabria-2026-goda-meniaiutsia-stavki-voznagrazdenii-po-vkladam-fiziceskix-lic",
+   "title": "Freedom Bank: новые ставки «Капитал» 1 и 3 мес., «Стратегия» 6 мес., «Копилка» 6 мес."
+  },
+  {
+   "date": "2026-12-06",
+   "estimate": false,
+   "kind": "Тарифы",
+   "src": "https://finratings.kz/news/17832-fortebank-vvodit-novye-pravila-dlia-predprinimatelei-chto-nuzhno-znat-do-6-dekabria/",
+   "title": "ForteBank: новые Общие условия вкладов и сроки уведомления о тарифах (бизнес — 1 мес., ФЛ — 3 мес.)"
+  },
+  {
+   "date": "2026-12-07",
+   "estimate": false,
+   "kind": "Тарифы",
+   "src": "https://bankffin.kz/ru/articles/1235-s-7-dekabria-2026-goda-meniaiutsia-stavki-voznagrazdenii-po-vkladam-fiziceskix-lic",
+   "title": "Freedom Bank: «Капитал» 1 мес. 16,97% / ГЭСВ 18%; «Стратегия» 12 мес. 13,6% / 14,48%; «Копилка» 6 мес. 15,23% / 16,31%"
+  },
+  {
+   "date": "2026-12-08",
+   "estimate": true,
+   "kind": "Отчётность",
+   "src": "https://finratings.kz/news/17868-kaspi-kz-predlozhil-vyplatit-aktsioneram-okolo-190-mlrd-tenge-kak-poluchit-dividendy-i-stoit-li-pokupat-aktsii",
+   "title": "Kaspi.kz: дата фиксации реестра для дивиденда 1 000 ₸ на акцию за 3К 2026 (~190 млрд ₸; предложение)"
+  },
+  {
+   "date": "2026-12-08",
+   "estimate": false,
+   "kind": "Тарифы",
+   "src": "https://bankffin.kz/ru/articles/1236-s-8-dekabria-2026-goda-meniaiutsia-stavki-voznagrazdenii-po-vkladam-fiziceskix-lic",
+   "title": "Freedom Bank: «Капитал» 1 и 6 мес. — ГЭСВ 18,01%, «Стратегия» 3 мес. — 19,21%"
+  },
+  {
+   "date": "2026-12-09",
+   "estimate": false,
+   "kind": "Отчётность",
+   "src": "https://finratings.kz/news/17868-kaspi-kz-predlozhil-vyplatit-aktsioneram-okolo-190-mlrd-tenge-kak-poluchit-dividendy-i-stoit-li-pokupat-aktsii",
+   "title": "Kaspi.kz: внеочередное ОСА — голосование по дивиденду 1 000 ₸ на акцию"
+  },
+  {
+   "date": "2026-12-09",
+   "estimate": false,
+   "kind": "Тарифы",
+   "src": "https://bankffin.kz/ru/articles/1238-s-9-dekabria-2026-goda-meniaiutsia-stavki-voznagrazdenii-po-vkladam-fiziceskix-lic",
+   "title": "Freedom Bank: «Капитал» 1 мес. — 16,96% / 18,00%, «Стратегия» 3 мес. — 17,44% / 19,20%"
+  },
+  {
+   "date": "2026-12-10",
+   "estimate": false,
+   "kind": "Тарифы",
+   "src": "https://bankffin.kz/ru/articles/1239-s-10-dekabria-2026-goda-meniaiutsia-stavki-voznagrazdenii-po-vkladam-fiziceskix-lic",
+   "title": "Freedom Bank: «Капитал» 6 мес. — 16,62% / ГЭСВ 18,00%"
+  },
+  {
+   "date": "2026-12-11",
+   "estimate": false,
+   "kind": "Тарифы",
+   "src": "https://bankffin.kz/ru/articles/1240-s-11-dekabria-2026-goda-meniaiutsia-stavki-voznagrazdenii-po-vkladam-fiziceskix-lic",
+   "title": "Freedom Bank: «Капитал» 1 мес. — 16,95% / 18,00%; «DepositCard» 12 мес. — 12,56% / 13,31%"
+  },
+  {
+   "date": "2026-12-12",
+   "estimate": false,
+   "kind": "Тарифы",
+   "src": "https://bankffin.kz/ru/articles/1243-s-12-dekabria-2026-goda-meniaiutsia-stavki-voznagrazdenii-po-vkladam-fiziceskix-lic",
+   "title": "Freedom Bank: «Капитал» 3 мес. — 16,01% / ГЭСВ 17,51%"
+  },
+  {
+   "date": "2026-12-14",
+   "estimate": false,
+   "kind": "Тарифы",
+   "src": "https://finratings.kz/news/17944-bereke-bank-formalno-soobshchaet-ob-izmeneniiakh-no-ne-raskryvaet-klientam-novye-usloviia/",
+   "title": "Bereke Bank: новые тарифы на запросы по платёжным поручениям (размер не раскрыт)"
+  },
+  {
+   "date": "2026-12-21",
+   "estimate": false,
+   "kind": "Банки",
+   "src": "https://finratings.kz/news/17946-chto-izmenilos-v-halyk-invest-i-pochemu-klientam-slozhno-razobratsia-v-novykh-dokumentakh/",
+   "title": "Halyk Invest: новая редакция договора брокерского обслуживания для действующих клиентов"
   },
   {
    "date": "2026-12-29",
@@ -881,6 +2447,20 @@ let DATA = {
    "title": "БЦК: окончание спецтарифа эквайринга 0,7% в пакете «Оптимальный+»"
   },
   {
+   "date": "2026-12-31",
+   "estimate": false,
+   "kind": "Банки",
+   "src": "https://finratings.kz/news/17829-banki-kazakhstana-nachali-preduprezhdat-o-zakrytii-schetov/",
+   "title": "Alatau City Bank: завершение закрытия неактивных счетов ФЛ (договоры Jusan/АТФ)"
+  },
+  {
+   "date": "2026-12-31",
+   "estimate": false,
+   "kind": "Банки",
+   "src": "https://finratings.kz/news/17852-dva-banka-v-kazakhstane-predlozhili-prostit-chast-kreditnogo-dolga-kto-mozhet-vospolzovatsia",
+   "title": "Home Credit Bank: окончание акции «погаси 70% — 30% прощаем» (по SMS-приглашению)"
+  },
+  {
    "date": "2027-01-01",
    "estimate": false,
    "kind": "Регулирование",
@@ -895,11 +2475,39 @@ let DATA = {
    "title": "АРРФР: коллективное урегулирование долгов ФЛ через платформу омбудсмана"
   },
   {
+   "date": "2027-01-01",
+   "estimate": false,
+   "kind": "Регулирование",
+   "src": "https://finratings.kz/news/17875-kazakhstantsam-razreshat-riskovat-pensionnymi-nakopleniiami-tri-kompanii-rasshiriaiut-vybor-strategii/",
+   "title": "ЕНПФ: Halyk Global Markets прекращает доверительное управление пенсионными активами (активы вернутся в НБРК); Alatau City Invest и Centras Securities вводят по 3 стратегии (Tansar Capital — с 01.03.2027)"
+  },
+  {
+   "date": "2027-01-01",
+   "estimate": false,
+   "kind": "Банки",
+   "src": "https://finratings.kz/news/17852-dva-banka-v-kazakhstane-predlozhili-prostit-chast-kreditnogo-dolga-kto-mozhet-vospolzovatsia",
+   "title": "ForteBank: окончание программы частичного прощения долга по займам с просрочкой >360 дней"
+  },
+  {
+   "date": "2027-01-11",
+   "estimate": false,
+   "kind": "Тарифы",
+   "src": "https://finratings.kz/news/17899-biznesu-pridetsia-platit-bolshe-kazakhstanskii-bank-povyshaet-komissii-s-ianvaria/",
+   "title": "Нурбанк: новые тарифы на кассовые и валютные операции для бизнеса (снятие ₸ — 0,6–0,7%)"
+  },
+  {
    "date": "2027-01-18",
    "estimate": false,
    "kind": "Банки",
    "src": "https://finratings.kz/news/17631-kaspi-kz-nachnet-razdavat-do-10-mln-bonusov-za-oplatu-ladoniu-kak-popast-v-chislo-schastlivchikov",
    "title": "Kaspi: окончание акции Kaspi Alaqan (бонусы за юбилейные оплаты)"
+  },
+  {
+   "date": "2027-01-22",
+   "estimate": false,
+   "kind": "НБРК",
+   "src": "https://finratings.kz/news/17703-natsbank-nazval-daty-kogda-v-2027-godu-mozhet-izmenitsia-bazovaia-stavka/",
+   "title": "НБРК: первое решение по базовой ставке в 2027 (далее 12.03, 23.04, 11.06, 23.07, 10.09, 22.10, 10.12)"
   },
   {
    "date": "2027-02-17",
@@ -909,18 +2517,25 @@ let DATA = {
    "title": "ForteBank: фиксированная комиссия 110–130 тыс. ₸ за переводы EUR/USD в Россию и Беларусь"
   },
   {
-   "date": "2026-12-04",
+   "date": "2027-02-23",
    "estimate": false,
-   "kind": "НБРК",
-   "src": "https://www.nur.kz/nurfin/economy/2464486-nacbank-prinyal-reshenie-po-bazovoy-stavke-v-kazahstane/",
-   "title": "НБРК сохранил базовую ставку 15,75%"
+   "kind": "Банки",
+   "src": "https://finratings.kz/news/17731-dva-mesiatsa-bez-platezhei-nurbank-predlagaet-kazakhstantsam-kreditnye-kanikuly/",
+   "title": "Нурбанк: окончание акции «Кредитные каникулы»"
   },
   {
-   "date": "2027-01-22",
+   "date": "2027-05-01",
    "estimate": false,
-   "kind": "НБРК",
-   "src": "https://www.nur.kz/nurfin/economy/2464486-nacbank-prinyal-reshenie-po-bazovoy-stavke-v-kazahstane/",
-   "title": "Следующее решение НБРК по базовой ставке"
+   "kind": "Регулирование",
+   "src": "https://bizmedia.kz/2026-11-25-arrfr-menyaet-poryadok-restrukturizaczii-kreditov/",
+   "title": "АРРФР: запрет передачи потребзаймов коллекторам без процедуры урегулирования за предыдущие 24 мес."
+  },
+  {
+   "date": "2027-05-31",
+   "estimate": false,
+   "kind": "Банки",
+   "src": "https://finratings.kz/news/17940-biznes-potratit-1-6-mln-tenge-radi-50-tysiach-keshbeka-razbiraem-predlozhenie-banka-tsentrkredit/",
+   "title": "БЦК: окончание акции кешбэк 3% для бизнес-карт (реклама и подписки)"
   }
  ],
  "compare": {
@@ -936,12 +2551,12 @@ let DATA = {
   "rows": [
    {
     "attr": "Активы",
-    "src": "https://finratings.kz/news/14627-halyk-kaspi-btsk-kakim-bankam-doveriaiut-kazakhstantsy/",
+    "src": "https://ru.qaz365.kz/ekonomika/26239-aktivy-bankov-kazakhstana-vpervye-prevysili-80-trillionov-tenge/",
     "vals": {
-     "Freedom Bank": "3,1 трлн ₸ (01.10.2026)",
-     "Halyk Bank": "20,6 трлн ₸ (апр 2026)",
-     "Kaspi": "9,9 трлн ₸ (апр 2026)",
-     "Банк ЦентрКредит": "8,3 трлн ₸ (апр 2026)"
+     "Freedom Bank": "3,42 трлн ₸ (01.12.2026, заявление НБРК/АРРФР 05.12); 7-е место",
+     "Halyk Bank": "22,4 трлн ₸ (01.11.2026, Ranking.kz; +13,6% г/г)",
+     "Kaspi": "11,1 трлн ₸ (01.11.2026, Ranking.kz; +26,3% г/г)",
+     "Банк ЦентрКредит": "9,8 трлн ₸ (01.11.2026, Ranking.kz; +23,9% г/г)"
     }
    },
    {
@@ -979,9 +2594,9 @@ let DATA = {
    },
    {
     "attr": "Прибыль, последняя отчётность",
-    "src": "https://halykbank.kz/storage/app/media/Investoram/2026/8/HSBK_Press%20Release_Consolidated%20financial%20results%20for%202Q%202026.pdf",
+    "src": "https://airpress.kz/economics/halyk-bank-snizil-pribyl-10-2/",
     "vals": {
-     "Halyk Bank": "447,6 млрд ₸ за 1П 2026 (−15,3%)",
+     "Halyk Bank": "727,5 млрд ₸ за 9М 2026 (−10,2%); 3К — 279,9 млрд ₸",
      "Kaspi": "281 млрд ₸ за 3К 2026 (стабильно г/г; 6-K от 09.11)",
      "Банк ЦентрКредит": "123,1 млрд ₸ за 1П 2026 (−15,9%)"
     }
@@ -990,8 +2605,8 @@ let DATA = {
     "attr": "Дивиденды",
     "src": "https://fbroker.kz/en/analytics/analytics-article/halyk-bank-q2-2026-report-en-2",
     "vals": {
-     "Halyk Bank": "квартальные с 2026; 28,09 ₸ (2-я выплата)",
-     "Kaspi": "предложено 1 000 ₸ на ADS за 3К 2026 (6-K от 09.11)",
+     "Halyk Bank": "квартальные с 2026; 30,10 + 28,09 ₸ за 2026",
+     "Kaspi": "предложено 1 000 ₸ на акцию/ADS за 3К 2026 (~190 млрд ₸); реестр 08.12, ВОСА 09.12 (Finratings 02.12)",
      "Банк ЦентрКредит": "за 2025 не выплачивались"
     }
    },
@@ -1006,14 +2621,14 @@ let DATA = {
   ]
  },
  "deposits": {
-  "context": "Finratings (20.11): ставки снизили Altyn Bank, Freedom Bank и ВТБ — снижение на 0,3–0,6 п.п. по 3–12 мес. В октябре 2026 ставки пересмотрели 9 банков, в основном вниз; средневзвешенная ставка по депозитам ФЛ в тенге — 14,6% (август 2026, АФК). КФГД (публ. 18.11): средневзвешенные ставки в III кв. 2026 — несрочные 15,1%, срочные/сберегательные 1–6 мес. 18,0–18,6%, 6–12 мес. 15,1–15,3%; депозиты 30,6 трлн ₸ на конец сентября (+1,8% за квартал); КФГД ждёт сохранения привлекательности вкладов до конца года (https://kz.kursiv.media/2026-11-18/kaye-kazahstanczam-nazvali-samye-dohodnye-vidy-depozitov/).",
+  "context": "КФГД (обзор на 30.11.2026, DigitalBusiness/Bizmedia 30.11): в ноябре ставки по розничным депозитам пересмотрели 7 банков, 5 из них снизили ставки по сберегательным без пополнения (на 0,01–1,1 п.п.; у одного банка 3 мес. 19,2%→18,1%, 6 мес. 18,3%→17,2%). Максимумы: сберегательный без пополнения 3 мес. 19,51%, с пополнением 19,46%, срочный 19%, несрочный 16,08% (средняя 14,91%). Средние без пополнения 3/6/12 мес.: 17,85 / 17,43 / 15,63% (октябрь 18,08 / 17,63 / 15,83%); с пополнением: 18,26 / 17,41 / 14,74%. https://digitalbusiness.kz/2026-11-30/ozvucheni-protsentnie-stavki-po-depozitam-v-kazahstane-pered-poslednim-resheniem-natsbanka-v-2026-godu/ | Ранее: Finratings (20.11): ставки снизили Altyn Bank, Freedom Bank и ВТБ — снижение на 0,3–0,6 п.п. по 3–12 мес. В октябре 2026 ставки пересмотрели 9 банков, в основном вниз; средневзвешенная ставка по депозитам ФЛ в тенге — 14,6% (август 2026, АФК). КФГД (публ. 18.11): средневзвешенные ставки в III кв. 2026 — несрочные 15,1%, срочные/сберегательные 1–6 мес. 18,0–18,6%, 6–12 мес. 15,1–15,3%; депозиты 30,6 трлн ₸ на конец сентября (+1,8% за квартал); КФГД ждёт сохранения привлекательности вкладов до конца года (https://kz.kursiv.media/2026-11-18/kaye-kazahstanczam-nazvali-samye-dohodnye-vidy-depozitov/).",
   "date": "начало ноября 2026; данные агрегатора, не сверены с сайтами банков",
   "list": [
    {
     "bank": "Bereke Bank",
     "min": 5000,
     "new_only": true,
-    "note": "20% только в первый месяц, далее 19%; для новых клиентов или без депозитов Bereke 90 дней",
+    "note": "20% только в первый месяц (номинал 18,37%), 2–3 мес. — 19% (17,52%); для клиентов без депозита в Bereke или с остатком на депозитах за прошлый месяц ≤15 000 ₸; открытие в приложении; досрочно — 0,1% (Bizmedia 02.12 по пресс-релизу банка)",
     "product": "«Салем»",
     "rate": 19,
     "top": true,
@@ -1033,9 +2648,9 @@ let DATA = {
     "bank": "Altyn Bank",
     "min": null,
     "new_only": false,
-    "note": "с 20.11.2026 (КУАП №173 от 17.11): 3 мес. 17,66% / ГЭСВ 19,16% (было 18% / 19,56%); 6 мес. 16,83% / 18,19%; при досрочном возврате проценты теряются (Finratings, 20.11)",
+    "note": "с 04.12.2026 (КУАП №180 от 03.12): 3 мес. 17,09% / ГЭСВ 18,5% (было 17,66% / 19,16%); 6 мес. 16,68% / 18,02% (было 16,83% / 18,19%); 12 мес. 13% / 13,8% без изменений; при досрочном возврате проценты теряются (Bizmedia, 04.12)",
     "product": "«Резерв+»",
-    "rate": 19.16,
+    "rate": 18.5,
     "top": true,
     "wd": false
    },
@@ -1053,7 +2668,7 @@ let DATA = {
     "bank": "Freedom Bank",
     "min": null,
     "new_only": false,
-    "note": "с 27.11.2026 для новых и пролонгируемых (срок 3): 17,85% / ГЭСВ 19,20% (bankffin.kz, публ. 20.11); ранее с 21.11 — 17,84% / 19,20%",
+    "note": "с 27.11.2026 для новых и пролонгируемых (срок 3): 17,85% / ГЭСВ 19,20% (bankffin.kz, публ. 20.11); ранее с 21.11 — 17,84% / 19,20% С 04.12.2026 номинал 3 мес. 17,45%, ГЭСВ 19,2% без изменений (Bizmedia 27.11). С 06.12.2026 «Стратегия» 6 мес. — 16,4% / ГЭСВ 17,74% (bankffin.kz). С 07.12.2026 «Стратегия» 12 мес. — 13,6% / ГЭСВ 14,48% (bankffin.kz, публ. 02.12). С 08.12 — 17,45% / ГЭСВ 19,21%, с 09.12 — 17,44% / 19,20% (bankffin.kz, публ. 03–04.12).",
     "product": "«Стратегия»",
     "rate": 19.2,
     "top": null,
@@ -1103,11 +2718,11 @@ let DATA = {
     "bank": "Евразийский банк",
     "min": null,
     "new_only": false,
-    "note": "«до 18,85%», с 10.10 (было 19,23%)",
+    "note": "3 мес. с пополнением: с 29.11.2026 — 17,47% / ГЭСВ 19%, с 30.11 — 17,28% / ГЭСВ 19–19,02% (Finratings, 27.11)",
     "product": "TURBO накопительный",
-    "rate": 18.85,
+    "rate": 19,
     "top": null,
-    "wd": null
+    "wd": false
    },
    {
     "bank": "ForteBank",
@@ -1178,6 +2793,16 @@ let DATA = {
     "rate": 14.47,
     "top": null,
     "wd": null
+   },
+   {
+    "bank": "Bereke Bank",
+    "min": 20000000,
+    "new_only": true,
+    "note": "срок 6 мес. (не 3): ГЭСВ 20% (номинал 18,37%) на весь срок; от 20 млн ₸; пополнение есть, частичного снятия нет; те же условия «нового вкладчика», что у «Салем» (Bizmedia 02.12, пресс-релиз банка)",
+    "product": "«Салем +» (6 мес.)",
+    "rate": 20,
+    "top": false,
+    "wd": false
    }
   ],
   "src": "https://finratings.kz/news/17386-banki-kazakhstana-urezali-stavki-po-depozitam-gde-eshche-daiut-20-21-godovykh/",
@@ -1186,24 +2811,609 @@ let DATA = {
  "digest": [
   "Базовая ставка 04.12 сохранена на 15,75%; следующее решение — 22.01.2027.",
   "Инфляция в ноябре — 9,2% г/г.",
-  "ВВП за январь–ноябрь вырос на 4,7%.",
+  "Активы банков на 01.12 — 80,79 трлн ₸; доли банков в дашбордах — на 01.11.",
   "Активы банков на 01.12 — 80,79 трлн ₸.",
-  "Официальный курс НБРК на 29.12: $ — 456,13 ₸, € — 487,28 ₸, ₽ — 5,54 ₸.",
+  "Продуктовые новости и тарифы банков — по состоянию на 09.12, после этой даты не обновлялись.",
   "Не обновлялись: продуктовые новости, тарифы и ставки банков, курсы банков, регионы и дашборды — проверяйте дату на вкладках."
  ],
+ "fx": {
+  "city": "Алматы",
+  "currencies": [
+   {
+    "code": "USD",
+    "name": "Доллар США",
+    "unit": 1
+   },
+   {
+    "code": "EUR",
+    "name": "Евро",
+    "unit": 1
+   },
+   {
+    "code": "RUB",
+    "name": "Российский рубль",
+    "unit": 1
+   },
+   {
+    "code": "CNY",
+    "name": "Китайский юань",
+    "unit": 1
+   },
+   {
+    "code": "GBP",
+    "name": "Фунт стерлингов",
+    "unit": 1
+   }
+  ],
+  "excluded": "KZI Bank не включён: у агрегатора на 25.11 курс USD 443/451 ₸ — на 15 ₸ ниже рынка, похоже на необновлённые данные. Kaspi, ForteBank, Halyk (полный список валют) — курсы на сайтах загружаются скриптом и не прочитались; Kaspi показывает курс в приложении. Курсы банков и обменников по агрегатору Kazkredit 26.11 совпали со вчерашними (время «сегодня 09:00» без даты) — оставлены с меткой 25.11; БЦК обновлён по сайту на 25.11 17:21. 27.11: курсы банков и обменников не обновлялись — оставлены данные 25.11. 28.11: курсы банков и обменников не обновлялись — оставлены данные 25.11. 29–30.11: курсы банков не обновлялись — оставлены данные 25.11; средневзвешенные курсы обменников 29.11 (Ulysmedia): $ Алматы 456,80/458,79, Астана 453/460, Шымкент 456,14/458,91. 03.12: курсы банков и обменников не обновлялись — оставлены данные 25.11; обменники 02.12 (Bizmedia): $ Астана 450/457, Алматы 453/455, Шымкент 452/455. 05.12: курсы банков не обновлялись — оставлены данные 25.11; обменники 04.12 (Bizmedia): $ Астана 453/460, Алматы 457/458, Шымкент 454/461. 06.12: курсы банков не обновлялись — оставлены данные 25.11; обменники 05.12 (Bizmedia): $ Алматы 457,50/458, Астана 453/460. 07.12: курсы банков не обновлялись — оставлены данные 25.11; обменники 06.12 (Bizmedia): $ Алматы 456,50/457,50, Астана 453/460.",
+  "kase": {
+   "date": "04.12.2026 (USD); EUR, RUB, CNY — 24.11.2026",
+   "note": "биржевой (межбанковский) рынок: крупные сделки банков и брокеров, физлицо получает этот курс только через брокерский счёт или FX-сервисы банков с их спредом",
+   "rates": {
+    "CNY": {
+     "label": "последняя сделка CNYKZT_TOD 24.11 (диапазон 68,48–69,07)",
+     "src": "https://kase.kz/ru/currency/",
+     "src_name": "KASE",
+     "value": 68.8
+    },
+    "EUR": {
+     "label": "средневзвешенный курс 24.11",
+     "src": "https://kz.kursiv.media/2026-11-24/kaye-v-kazahstane-rezko-vyros-kurs-dollara-na-fone-snizheniya-czen-na-neft/",
+     "src_name": "Kursiv по данным KASE",
+     "value": 503.24
+    },
+    "GBP": null,
+    "RUB": {
+     "label": "средневзвешенный курс 24.11",
+     "src": "https://kz.kursiv.media/2026-11-24/kaye-v-kazahstane-rezko-vyros-kurs-dollara-na-fone-snizheniya-czen-na-neft/",
+     "src_name": "Kursiv по данным KASE",
+     "value": 5.609
+    },
+    "USD": {
+     "label": "итог торгов 04.12 (+1,89)",
+     "src": "https://bizmedia.kz/2026-12-04-dollar-protiv-tengge-na-vyhodnyh-oficzialnyj-kurs-na-5-6-i-7-dekabrya/",
+     "src_name": "Bizmedia по данным KASE",
+     "value": 459.1
+    }
+   }
+  },
+  "nbrk": {
+   "date": "USD — на 05–07.12.2026 (07.12 подтверждён Almaty.tv); EUR, RUB — на 04.12.2026; CNY, GBP — на 26.11.2026",
+   "note": "официальный курс устанавливается по итогам торгов KASE предыдущего дня; USD на 05.12 и EUR/RUB на 04.12 — по Bizmedia 04.12 (https://bizmedia.kz/2026-12-04-dollar-protiv-tengge-na-vyhodnyh-oficzialnyj-kurs-na-5-6-i-7-dekabrya/); CNY и GBP не обновлены",
+   "rates": {
+    "CNY": 68.7,
+    "EUR": 495.25,
+    "GBP": 599.12,
+    "RUB": 5.53,
+    "USD": 459.1
+   },
+   "src": "https://nationalbank.kz/ru/exchangerates/ezhednevnye-oficialnye-rynochnye-kursy-valyut"
+  },
+  "note": "Покупка — курс, по которому банк покупает валюту у клиента (клиент продаёт); продажа — по которому банк продаёт валюту клиенту. Курсы меняются в течение дня и могут отличаться в отделениях разных городов, в приложении и по карте; перед сделкой сверяйте в банке.",
+  "rows": [
+   {
+    "channel": "отделение, наличные до $10 000",
+    "name": "Банк ЦентрКредит",
+    "note": "от $10 000: 457,50 / 460,50",
+    "rates": {
+     "CNY": {
+      "b": 66.5,
+      "s": 70.5
+     },
+     "EUR": {
+      "b": 500,
+      "s": 505
+     },
+     "GBP": {
+      "b": 583,
+      "s": 613
+     },
+     "RUB": {
+      "b": 4.69,
+      "s": 5.6
+     },
+     "USD": {
+      "b": 457,
+      "s": 461
+     }
+    },
+    "src": "https://www.bcc.kz/personal/currency-rates/",
+    "src_name": "сайт bcc.kz",
+    "time": "25.11.2026 17:21",
+    "type": "bank"
+   },
+   {
+    "channel": "приложение",
+    "name": "Банк ЦентрКредит",
+    "note": "",
+    "rates": {
+     "CNY": {
+      "b": 65.6,
+      "s": 71.7
+     },
+     "EUR": {
+      "b": 499.5,
+      "s": 507.1
+     },
+     "GBP": {
+      "b": 596.6,
+      "s": 606.9
+     },
+     "RUB": {
+      "b": 5.2,
+      "s": 5.9
+     },
+     "USD": {
+      "b": 457,
+      "s": 462.1
+     }
+    },
+    "src": "https://www.bcc.kz/personal/currency-rates/",
+    "src_name": "сайт bcc.kz",
+    "time": "25.11.2026 17:21",
+    "type": "bank"
+   },
+   {
+    "channel": "FX-обменник",
+    "name": "Банк ЦентрКредит",
+    "note": "отдельный канал БЦК на сайте; условия доступа уточняйте у банка",
+    "rates": {
+     "CNY": {
+      "b": 68.71,
+      "s": 69.35
+     },
+     "EUR": {
+      "b": 503.65,
+      "s": 505.49
+     },
+     "GBP": {
+      "b": 602.29,
+      "s": 604.37
+     },
+     "RUB": {
+      "b": 5.41,
+      "s": 5.62
+     },
+     "USD": {
+      "b": 459.35,
+      "s": 460.75
+     }
+    },
+    "src": "https://www.bcc.kz/personal/currency-rates/",
+    "src_name": "сайт bcc.kz",
+    "time": "25.11.2026 17:21",
+    "type": "bank"
+   },
+   {
+    "channel": "отделение, наличные",
+    "name": "Alatau City Bank",
+    "note": "",
+    "rates": {
+     "EUR": {
+      "b": 499.5,
+      "s": 506.5
+     },
+     "RUB": {
+      "b": 4.68,
+      "s": 5.68
+     },
+     "USD": {
+      "b": 456.5,
+      "s": 463.5
+     }
+    },
+    "src": "https://alataucitybank.kz/ru/exchange-rates",
+    "src_name": "сайт alataucitybank.kz",
+    "time": "25.11.2026 09:00",
+    "type": "bank"
+   },
+   {
+    "channel": "операции по карте",
+    "name": "Alatau City Bank",
+    "note": "курс конвертации при оплате картой",
+    "rates": {
+     "EUR": {
+      "b": 494.5,
+      "s": 514.5
+     },
+     "RUB": {
+      "b": 4.87,
+      "s": 6.37
+     },
+     "USD": {
+      "b": 450.5,
+      "s": 470.5
+     }
+    },
+    "src": "https://alataucitybank.kz/ru/exchange-rates",
+    "src_name": "сайт alataucitybank.kz",
+    "time": "25.11.2026 09:00",
+    "type": "bank"
+   },
+   {
+    "channel": "наличные (агрегатор)",
+    "name": "Bank RBK",
+    "note": "",
+    "rates": {
+     "EUR": {
+      "b": 502.28,
+      "s": 507.45
+     },
+     "RUB": {
+      "b": 5.41,
+      "s": 5.82
+     },
+     "USD": {
+      "b": 458.6,
+      "s": 461.5
+     }
+    },
+    "src": "https://kazkredit.kz/kurs/almaty/",
+    "src_name": "Kazkredit.kz (агрегатор)",
+    "time": "25.11.2026 09:00",
+    "type": "bank"
+   },
+   {
+    "channel": "наличные (агрегатор)",
+    "name": "Altyn Bank",
+    "note": "",
+    "rates": {
+     "EUR": {
+      "b": 499.06,
+      "s": 509.06
+     },
+     "RUB": {
+      "b": 5.12,
+      "s": 6.12
+     },
+     "USD": {
+      "b": 458.5,
+      "s": 462.5
+     }
+    },
+    "src": "https://kazkredit.kz/kurs/almaty/",
+    "src_name": "Kazkredit.kz (агрегатор)",
+    "time": "25.11.2026 09:00",
+    "type": "bank"
+   },
+   {
+    "channel": "наличные (агрегатор)",
+    "name": "Home Credit Bank",
+    "note": "",
+    "rates": {
+     "EUR": {
+      "b": 499.71,
+      "s": 509.71
+     },
+     "RUB": {
+      "b": 5.37,
+      "s": 5.87
+     },
+     "USD": {
+      "b": 457.5,
+      "s": 462.5
+     }
+    },
+    "src": "https://kazkredit.kz/kurs/almaty/",
+    "src_name": "Kazkredit.kz (агрегатор)",
+    "time": "25.11.2026 09:00",
+    "type": "bank"
+   },
+   {
+    "channel": "наличные (агрегатор)",
+    "name": "Нурбанк",
+    "note": "",
+    "rates": {
+     "EUR": {
+      "b": 499.4,
+      "s": 505.4
+     },
+     "RUB": {
+      "b": 4.65,
+      "s": 5.65
+     },
+     "USD": {
+      "b": 457,
+      "s": 463
+     }
+    },
+    "src": "https://kazkredit.kz/kurs/almaty/",
+    "src_name": "Kazkredit.kz (агрегатор)",
+    "time": "25.11.2026 09:00",
+    "type": "bank"
+   },
+   {
+    "channel": "наличные (агрегатор)",
+    "name": "Freedom Bank",
+    "note": "курс на начало дня; Kurs24 в 09:10 показывал тот же USD",
+    "rates": {
+     "EUR": {
+      "b": 500,
+      "s": 507
+     },
+     "RUB": {
+      "b": 5.3,
+      "s": 5.8
+     },
+     "USD": {
+      "b": 457,
+      "s": 464
+     }
+    },
+    "src": "https://kazkredit.kz/kurs/almaty/",
+    "src_name": "Kazkredit.kz (агрегатор)",
+    "time": "25.11.2026 00:00",
+    "type": "bank"
+   },
+   {
+    "channel": "наличные (агрегатор)",
+    "name": "Halyk Bank",
+    "note": "на сайте банка курсы загружаются скриптом и не прочитались — данные агрегатора, только USD",
+    "rates": {
+     "USD": {
+      "b": 456.1,
+      "s": 463.1
+     }
+    },
+    "src": "https://kurs24.kz/city/almaty",
+    "src_name": "Kurs24.kz (агрегатор)",
+    "time": "25.11.2026 ~09:10",
+    "type": "bank"
+   },
+   {
+    "channel": "наличные (агрегатор)",
+    "name": "Bereke Bank",
+    "note": "обновлено ~5 ч назад на момент проверки; только USD",
+    "rates": {
+     "USD": {
+      "b": 458.75,
+      "s": 461.35
+     }
+    },
+    "src": "https://kurs24.kz/city/almaty",
+    "src_name": "Kurs24.kz (агрегатор)",
+    "time": "25.11.2026 ~04:00",
+    "type": "bank"
+   },
+   {
+    "channel": "наличные (агрегатор)",
+    "name": "Евразийский банк",
+    "note": "только USD",
+    "rates": {
+     "USD": {
+      "b": 457,
+      "s": 463
+     }
+    },
+    "src": "https://kurs24.kz/city/almaty",
+    "src_name": "Kurs24.kz (агрегатор)",
+    "time": "25.11.2026 ~09:10",
+    "type": "bank"
+   },
+   {
+    "channel": "обменный пункт, Алматы",
+    "name": "Real Exchange (Гоголя, 108)",
+    "note": "",
+    "rates": {
+     "EUR": {
+      "b": 500,
+      "s": 505
+     },
+     "RUB": {
+      "b": 5.31,
+      "s": 5.36
+     },
+     "USD": {
+      "b": 458,
+      "s": 461
+     }
+    },
+    "src": "https://kazkredit.kz/kurs/almaty/",
+    "src_name": "Kazkredit.kz (агрегатор)",
+    "time": "24.11.2026",
+    "type": "exch"
+   },
+   {
+    "channel": "обменный пункт, Алматы",
+    "name": "Valuta Exchange",
+    "note": "",
+    "rates": {
+     "EUR": {
+      "b": 502,
+      "s": 506
+     },
+     "RUB": {
+      "b": 5.31,
+      "s": 5.38
+     },
+     "USD": {
+      "b": 457,
+      "s": 459
+     }
+    },
+    "src": "https://kazkredit.kz/kurs/almaty/",
+    "src_name": "Kazkredit.kz (агрегатор)",
+    "time": "24.11.2026",
+    "type": "exch"
+   },
+   {
+    "channel": "обменный пункт, Алматы",
+    "name": "Сервис Almaty 7 (Ауэзова, 124)",
+    "note": "",
+    "rates": {
+     "EUR": {
+      "b": 502,
+      "s": 506
+     },
+     "RUB": {
+      "b": 5.3,
+      "s": 5.38
+     },
+     "USD": {
+      "b": 457,
+      "s": 459.5
+     }
+    },
+    "src": "https://kazkredit.kz/kurs/almaty/",
+    "src_name": "Kazkredit.kz (агрегатор)",
+    "time": "25.11.2026 08:49",
+    "type": "exch"
+   },
+   {
+    "channel": "обменный пункт, Алматы",
+    "name": "NS exchange (Жетысу-4, 9)",
+    "note": "",
+    "rates": {
+     "EUR": {
+      "b": 501,
+      "s": 505
+     },
+     "RUB": {
+      "b": 5.26,
+      "s": 5.38
+     },
+     "USD": {
+      "b": 457,
+      "s": 460
+     }
+    },
+    "src": "https://kazkredit.kz/kurs/almaty/",
+    "src_name": "Kazkredit.kz (агрегатор)",
+    "time": "24.11.2026",
+    "type": "exch"
+   },
+   {
+    "channel": "обменный пункт, Алматы",
+    "name": "D-Эксчейндж (Макатаева, 56)",
+    "note": "",
+    "rates": {
+     "EUR": {
+      "b": 501.5,
+      "s": 505
+     },
+     "RUB": {
+      "b": 5.3,
+      "s": 5.37
+     },
+     "USD": {
+      "b": 456.5,
+      "s": 460
+     }
+    },
+    "src": "https://kazkredit.kz/kurs/almaty/",
+    "src_name": "Kazkredit.kz (агрегатор)",
+    "time": "24.11.2026",
+    "type": "exch"
+   },
+   {
+    "channel": "обменный пункт, Алматы",
+    "name": "X-CHANGE (Желтоксан, 144)",
+    "note": "",
+    "rates": {
+     "EUR": {
+      "b": 501.5,
+      "s": 505.5
+     },
+     "RUB": {
+      "b": 5.29,
+      "s": 5.39
+     },
+     "USD": {
+      "b": 456,
+      "s": 459.5
+     }
+    },
+    "src": "https://kazkredit.kz/kurs/almaty/",
+    "src_name": "Kazkredit.kz (агрегатор)",
+    "time": "24.11.2026",
+    "type": "exch"
+   },
+   {
+    "channel": "обменный пункт, Алматы",
+    "name": "DINAR EXCHANGE (Ауэзова, 169)",
+    "note": "",
+    "rates": {
+     "EUR": {
+      "b": 500,
+      "s": 506
+     },
+     "RUB": {
+      "b": 5.32,
+      "s": 5.37
+     },
+     "USD": {
+      "b": 456.5,
+      "s": 462
+     }
+    },
+    "src": "https://kazkredit.kz/kurs/almaty/",
+    "src_name": "Kazkredit.kz (агрегатор)",
+    "time": "24.11.2026",
+    "type": "exch"
+   },
+   {
+    "channel": "обменный пункт, Алматы",
+    "name": "Global exchange (Назарбаева, 226)",
+    "note": "",
+    "rates": {
+     "EUR": {
+      "b": 497,
+      "s": 505
+     },
+     "RUB": {
+      "b": 5.25,
+      "s": 5.41
+     },
+     "USD": {
+      "b": 455,
+      "s": 459.5
+     }
+    },
+    "src": "https://kazkredit.kz/kurs/almaty/",
+    "src_name": "Kazkredit.kz (агрегатор)",
+    "time": "24.11.2026",
+    "type": "exch"
+   },
+   {
+    "channel": "обменный пункт, Алматы",
+    "name": "Зубор (мкр. 5, 1)",
+    "note": "",
+    "rates": {
+     "EUR": {
+      "b": 496,
+      "s": 506
+     },
+     "RUB": {
+      "b": 5.15,
+      "s": 5.55
+     },
+     "USD": {
+      "b": 453,
+      "s": 460
+     }
+    },
+    "src": "https://kazkredit.kz/kurs/almaty/",
+    "src_name": "Kazkredit.kz (агрегатор)",
+    "time": "24.11.2026",
+    "type": "exch"
+   }
+  ],
+  "updated": "2026-11-26T08:30:00+05:00"
+ },
  "investment": {
   "cards": [
    {
     "bank": "Halyk Bank",
     "facts": [
-     "1П 2026: прибыль 447,6 млрд ₸ (−15,3% г/г), NIM 6,8%",
-     "Ориентир 2026: прибыль около 1 трлн ₸, ROAE 29%",
-     "Квартальные дивиденды; дивдоходность около 15% (оценка Freedom Broker)"
+     "3К 2026: прибыль 279,9 млрд ₸ (+31,6% к 2К, −0,5% г/г); ROE 30,8%, NIM 6,9%",
+     "9М 2026: прибыль 727,5 млрд ₸ (−10,2% г/г), ROE 26,8%, стоимость риска 1,5%; активы 22,55 трлн ₸, кредиты 14,34 трлн ₸",
+     "Ориентир 2026 подтверждён: прибыль около 1 трлн ₸",
+     "Дивиденды 2026: 30,10 + 28,09 = 58,19 ₸ на акцию (Finratings, 23.11)"
     ],
-    "profile": "Дивидендная история; прибыль снижается",
-    "src": "https://fbroker.kz/en/analytics/analytics-article/halyk-bank-q2-2026-report-en-2",
+    "profile": "Дивидендная история; падение прибыли замедлилось в 3К",
+    "src": "https://kase.kz/ru/information/news/show/1580980",
     "ticker": "HSBK · KASE, AIX, LSE",
-    "watch": "Результаты за 3К и 9М 2026 — с 23.11.2026; конференц-звонок 23.11 в 19:00 по Алматы (объявление на KASE от 09.11): https://kase.kz/en/information/news/show/1579956"
+    "watch": "Отчётность 9М опубликована 23.11 (KASE). Ориентир ~1 трлн ₸ подразумевает 4К около 272 млрд ₸ (расчёт агента). Новых целевых цен брокеров после отчёта не найдено."
    },
    {
     "bank": "Kaspi.kz",
@@ -1229,6 +3439,22 @@ let DATA = {
     "src": "https://forbes.kz/articles/bank-tsentrkredit-sokratil-chistuyu-pribyl-084575",
     "ticker": "CCBN · KASE",
     "watch": "—"
+   },
+   {
+    "bank": "Freedom Holding (материнская компания Freedom Bank)",
+    "facts": [
+     "04.12.2026 SEC подала гражданский иск в федеральный суд Южного округа Нью-Йорка к Freedom Holding Corp. и CEO Т. Турлову: обвинения в мошенничестве по законам о ценных бумагах 1933 и 1934 гг. (брокерский бизнес вне США, исполнение клиентских сделок, учёт комиссионных доходов, раскрытие информации); требования — возврат доходов, штрафы, запрет Турлову занимать посты в публичных компаниях. Обвинения не доказаны в суде.",
+     "FRHC 04.12: на премаркете падение до ~$81 (−54%), в ходе сессии ~−25–29% к закрытию $175,62 (Forbes.kz по Investing.com/StreetInsider; Motley Fool — −25%)",
+     "Компания (пресс-релиз 04.12) не согласна с обвинениями, будет защищаться в суде; утверждает, что маржинальные позиции были полностью обеспечены и клиенты не пострадали",
+     "05.12 НБРК и АРРФР: Freedom Bank Казахстан не ответчик, нормативы выполняет (k2 14,9%, LCR 2,54, активы 3,4 трлн ₸)",
+     "06.12 AFSA (МФЦА): брокер Freedom Finance Global PLC не сторона иска SEC; проверка позиций клиентов в периметре МФЦА и РК завершена (результаты не раскрыты); доп. меры не исключены",
+     "06.12 Freedom Bank (сайт): все продукты работают без ограничений; на 01.12 прибыль с начала года 56 млрд ₸",
+     "08.12.2026 пресс-конференция (Kursiv): Т. Турлов — покупать ещё один банк в РК не планируют; Freedom Bank на 01.12 — 3,42 трлн ₸ активов (7-е место), капитал 310 млрд ₸, прибыль янв–нояб 56 млрд ₸ (данные НБРК); аудитория SuperApp — 7,2 млн (заявления менеджмента)."
+    ],
+    "profile": "Регуляторный риск материнской компании; казахстанский банк — под надзором АРРФР",
+    "src": "https://www.freedomholdingcorp.com/news-media/press-releases/detail/130/freedom-holding-corp-rejects-sec-allegations-and-will",
+    "ticker": "FRHC · Nasdaq, KASE",
+    "watch": "Торги FRHC на Nasdaq 07.12 и на KASE; возможные решения AFSA; движение депозитов Freedom Bank; ход дела в SDNY"
    }
   ],
   "sector": "Прибыль сектора за 9 мес. 2026 — 1 812 млрд ₸, −11,6% г/г; ROE 22,7% (АРРФР, 01.10.2026); КПН 25%; ставка 15,75%. Цены акций в снимке нет."
@@ -1261,8 +3487,8 @@ let DATA = {
  ],
  "macro": {
   "base_rate": {
-   "date": "решение 23.10.2026; следующее 04.12.2026",
-   "src": "https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/20518",
+   "date": "решение 04.12.2026 — сохранена; прогноз инфляции 2026 — 9–9,5%, 2027 — 7–9% (было 6,5–8,5%); следующее решение 22.01.2027",
+   "src": "https://www.zakon.kz/finansy/6541019-natsbank-kazakhstana-sokhranil-bazovuyu-stavku-na-urovne-1575.html",
    "value": "15,75% (коридор ±1 п.п.)"
   },
   "budget": {
@@ -1284,9 +3510,9 @@ let DATA = {
    "value": "159,6 трлн ₸, рост 6,5%, ВРП на душу по РК 7 827,2 тыс. ₸"
   },
   "inflation": {
-   "date": "октябрь 2026",
-   "src": "https://stat.gov.kz/ru/news/inflyatsiya-v-respublike-kazakhstan-v-oktyabre-2026-goda/",
-   "value": "9,2% г/г, 0,5% м/м; продовольствие 7,6%, непродовольственные 10,4%, услуги 10,3%"
+   "date": "ноябрь 2026 (БНС, опубл. 01.12.2026)",
+   "src": "https://lsm.kz/inflyaciya-v-noyabre-2026-goda",
+   "value": "9,2% г/г (как в октябре), 0,8% м/м (окт. 0,5%); продовольствие 6,9%, непродовольственные 10,3%, платные услуги 11,3% (м/м 1,3%; ЖКУ м/м 2,4%)"
   },
   "investment": {
    "date": "янв–сен 2026",
@@ -1294,251 +3520,251 @@ let DATA = {
    "value": "инвестиции в основной капитал +7,0%"
   },
   "usd_kzt": {
-   "value": "455,00 ₸ за $ (без изменений к 22.11); евро 498,77 ₸, рубль 5,56 ₸",
-   "date": "официальный курс НБРК на 23.11.2026",
-   "src": "https://nationalbank.kz/ru/exchangerates/ezhednevnye-oficialnye-rynochnye-kursy-valyut?date=23.11.2026"
+   "date": "официальный курс НБРК на 09.12.2026 (по итогам торгов KASE 08.12: средневзвешенный 463,56 ₸, +4,54 ₸; евро 502,64 ₸)",
+   "src": "https://airpress.kz/economics/dollar-kase-podorozhal-463-tenge/",
+   "value": "463,09 ₸ за $"
   }
  },
  "product_news": [
   {
-   "date": "2026-11-20",
-   "bank": "Freedom Bank",
-   "audience": "ФЛ",
+   "audience": "ИП/ЮЛ",
+   "bank": "Банк ЦентрКредит",
+   "date": "2026-12-08",
    "is_new": true,
-   "src": "https://bankffin.kz/ru/articles/1222-s-27-noiabria-2026-goda-meniaiutsia-stavki-voznagrazdeniia-po-vkladam-fiziceskix-lic",
-   "text": "Серия объявлений на bankffin.kz (публ. 19–20.11) о ставках для новых и пролонгируемых тенговых вкладов; вступление в силу: с 24.11 «Капитал» 6 мес. — 16,54% / ГЭСВ 18,01%; с 25.11 «Капитал» 1 мес. — 16,41% / 18,00%; с 26.11 «Капитал» 6 мес. — 16,54% / 18,00%; с 27.11 «Капитал» 1 мес. — 16,42% / 18,00%, «Капитал» 3 мес. — 16,38% / 17,50%, «Стратегия» 3 мес. — 17,85% / 19,20%. Прежние значения в объявлениях не приводятся; по сути — ежедневная калибровка номинала при неизменной ГЭСВ ~18%."
+   "src": "https://finratings.kz/news/17940-biznes-potratit-1-6-mln-tenge-radi-50-tysiach-keshbeka-razbiraem-predlozhenie-banka-tsentrkredit/",
+   "text": "Публ. 08.12 (Finratings по правилам акции); акция действует 01.12.2026–31.05.2027: кешбэк 3% по бизнес-картам #business и #BusinessPrime за рекламу (MCC 7311: Meta, Google, TikTok Ads) и цифровые подписки (ChatGPT, Claude, Notion, Canva, Figma и др.). Вывод от 2 000 ₸ на личную карту; лимит по правилам — 50 000 ₸ за весь период на карту (на странице банка — «до 50 000 ₸ в месяц», противоречие отмечено изданием); бонусы сгорают через 12 мес."
+  },
+  {
+   "audience": "Все",
+   "bank": "Freedom Holding / Freedom Bank",
+   "date": "2026-12-08",
+   "is_new": true,
+   "src": "https://kz.kursiv.media/2026-12-08/dnlt-turlov-rasskazal-chto-poyavitsya-v-freedom-superapp-v-2027-godu/",
+   "text": "Публ. 08.12 (Kursiv, Bizmedia; пресс-конференция Т. Турлова): в 2027 в Freedom SuperApp — бесплатный ИИ-ассистент (полный запуск ориентировочно к марту, kz/ru/en), мобильная связь с партнёром-оператором, переработка разделов «Мое авто» (покупка/продажа авто) и «Инвестиции», телемедицина. Покупать ещё один банк в РК не планируют; Азербайджан рассматривается, но запуск банка не прорабатывается (Bizmedia). Заявления менеджмента, не факты. Доп.: https://kz.kursiv.media/2026-12-08/dnlt-freedom-rastet-bez-pogloscheniya-drugikh-bankov/"
   },
   {
    "audience": "ФЛ",
-   "bank": "Altyn Bank",
-   "date": "2026-11-20",
-   "is_new": false,
-   "src": "https://finratings.kz/news/17677-kazakhstantsam-nachali-urezat-dokhod-po-depozitam-stavki-snizili-srazu-tri-banka/",
-   "text": "Вклад «Резерв+» с 20.11.2026 (вступление в силу, КУАП №173 от 17.11): 3 мес. 18% → 17,66% (ГЭСВ 19,56% → 19,16%), 6 мес. 17,1% → 16,83% (ГЭСВ 18,5% → 18,19%), 12 мес. без изменений 13% / 13,8%. Публикация 20.11."
+   "bank": "Halyk Bank (Halyk Invest)",
+   "date": "2026-12-07",
+   "is_new": true,
+   "src": "https://finratings.kz/news/17946-chto-izmenilos-v-halyk-invest-i-pochemu-klientam-slozhno-razobratsia-v-novykh-dokumentakh/",
+   "text": "Публ. 07.12 (уведомление банка; Finratings, Bizmedia 08.12): новая редакция договора брокерского обслуживания и правил работы на рынке ценных бумаг — для новых клиентов с 07.12.2026, для действующих с 21.12.2026. Какие пункты изменены, банк не раскрыл."
+  },
+  {
+   "audience": "Все",
+   "bank": "Bereke Bank",
+   "date": "2026-12-07",
+   "is_new": true,
+   "src": "https://finratings.kz/news/17944-bereke-bank-formalno-soobshchaet-ob-izmeneniiakh-no-ne-raskryvaet-klientam-novye-usloviia/",
+   "text": "Публ. 07.12 (уведомление банка; Finratings 08.12); вступает в силу 14.12.2026: меняются тарифы за запросы по ранее отправленным платёжным поручениям (исправление реквизитов, розыск переводов). Новые суммы в уведомлении не указаны; в разделе «Тарифы» на 08.12 документа с датой 14.12 нет."
   },
   {
    "audience": "ФЛ",
-   "bank": "Банк ВТБ",
-   "date": "2026-11-20",
+   "bank": "Freedom Bank",
+   "date": "2026-12-07",
    "is_new": false,
-   "src": "https://finratings.kz/news/17677-kazakhstantsam-nachali-urezat-dokhod-po-depozitam-stavki-snizili-srazu-tri-banka/",
-   "text": "Снижение ставок по вкладам на 0,4–0,6 п.п.: «Доходный» 3 мес. 14,3% → 13,8% (ГЭСВ 15,3% → 14,7%), «Доходный плюс» 3 мес. 14,2% → 13,7%, «Комфортный» 12 мес. 13,5% → 13%, «Надежный» 13 мес. 12,5% → 12,1%. Дата публикации 20.11; дата вступления в силу в источнике не указана."
+   "src": "https://bankffin.kz/ru/articles/1243-s-12-dekabria-2026-goda-meniaiutsia-stavki-voznagrazdenii-po-vkladam-fiziceskix-lic",
+   "text": "Публ. 07.12 (сайт банка); вступает в силу 12.12.2026: вклад «Капитал» в ₸ на 3 мес. — 16,01% / ГЭСВ 17,51%. Прежнее значение в объявлении не указано. Для сравнения: по «Капиталу» 1 и 6 мес. ГЭСВ остаётся ~18%, по «Стратегии» 3 мес. — 19,2%."
   },
   {
-   "audience": "ФЛ, ЮЛ/ИП",
-   "bank": "Altyn Bank",
-   "date": "2026-11-20",
+   "audience": "ФЛ и бизнес",
+   "bank": "Alatau City Bank",
+   "date": "2026-12-07",
    "is_new": false,
-   "src": "https://finratings.kz/news/17671-altyn-bank-prosit-zaranee-popolniat-scheta-pered-mezhdunarodnymi-perevodami/",
-   "text": "Уведомление клиентам (публ. 20.11): переход банка на стандарт ISO 20022 с 23.11.2026 (вступление в силу); с 20.11 перенос валютных платежей на следующий операционный день недоступен — пополнять счёт до подачи поручения, дату валютирования не указывать."
+   "src": "https://bizmedia.kz/2026-12-07-u-klientov-alatau-city-bank-ogranicheny-operaczii-po-kartam-na-vremya-tehrabot/",
+   "text": "Публ. 07.12 (Bizmedia со ссылкой на заявление банка): на время техработ временно ограничены переводы с карт и на карты, связанные с картами операции по кредитам и депозитам, операции в банкоматах и POS-терминалах. Сроки окончания не названы — банк сообщит дополнительно."
+  },
+  {
+   "audience": "ФЛ и инвесторы",
+   "bank": "Freedom Holding / Freedom Bank",
+   "date": "2026-12-07",
+   "is_new": false,
+   "src": "https://kz.kursiv.media/2026-12-07/dnlt-turlov-regulyatory-zayavili-o-gotovnosti-podderzhat-freedom-bank-pri-neobkhodimosti/",
+   "text": "Пресс-конференция 07.12 в Астане (Kursiv, Bizmedia): Т. Турлов заявил, что регуляторы выразили готовность при необходимости поддержать Freedom Bank в рамках стандартных операций (он считает это «крайне маловероятным»); ликвидности банка, по его словам, «абсолютно достаточно»; после иска SEC клиенты — нетто-покупатели акций холдинга на «десятки миллионов долларов». Цифр оттока депозитов не приводилось. Это заявления менеджмента, не данные регулятора."
+  },
+  {
+   "audience": "ФЛ и бизнес",
+   "bank": "Freedom Bank",
+   "date": "2026-12-06",
+   "is_new": false,
+   "src": "https://bankffin.kz/ru/articles/1242-otvety-na-aktualnye-voprosy-o-rabote-banka",
+   "text": "Публ. 06.12 (сайт банка, «Ответы на актуальные вопросы о работе банка»): договоры вкладов действуют, вознаграждение начисляется по условиям; платежи, переводы и снятие наличных — в стандартном порядке, без ограничений; вклады ФЛ, текущие счета и карты застрахованы КФГД в пределах лимитов. Показатели на 01.12.2026: активы 3 422 млрд ₸, капитал 310 млрд ₸, чистая прибыль с начала года 56 млрд ₸, k2 14,9%, LCR 2,54, высоколиквидные активы 1 786 млрд ₸ (52%). Это позиция самого банка."
+  },
+  {
+   "audience": "инвесторы",
+   "bank": "AFSA (МФЦА) / Freedom Finance Global",
+   "date": "2026-12-06",
+   "is_new": false,
+   "src": "https://azh.kz/ru/news/view/135480",
+   "text": "Публ. 06.12 (Ак Жайык со ссылкой на Комитет МФЦА по регулированию финуслуг): AFSA анализирует последствия иска SEC к Freedom Holding Corp.; брокер Freedom Finance Global PLC (лицензия МФЦА) по документам SEC не является стороной; проверка позиций клиентов в периметре МФЦА и РК завершена (результаты не раскрыты); часть иностранных бумаг клиентов учитывается через аффилированные структуры группы в Европе и других юрисдикциях; дополнительные меры не исключены."
   },
   {
    "audience": "ФЛ",
-   "bank": "Евразийский банк",
-   "date": "2026-11-19",
+   "bank": "Freedom Bank",
+   "date": "2026-12-04",
    "is_new": false,
-   "src": "https://www.zakon.kz/finansy/6539122-kazakhstantsy-smogut-sokhranyat-dokhod-pri-dosrochnom-zakrytii-depozita.html",
-   "text": "Депозит Eurasian Plus: при досрочном закрытии доход сохраняется по половине номинальной ставки за фактический срок (пример: 3 мес., 17,38% / ГЭСВ 18,84–18,86% → при выходе 8,69%); пополнение в любое время, минимум 1 000 ₸, без 30-дневного ожидания. Дата публикации 19.11; дата вступления в силу не указана."
+   "src": "https://bankffin.kz/ru/articles/1236-s-8-dekabria-2026-goda-meniaiutsia-stavki-voznagrazdenii-po-vkladam-fiziceskix-lic",
+   "text": "Публ. 03–04.12 (сайт банка, 4 объявления); вступают в силу 08–11.12.2026 для новых и пролонгируемых вкладов в тенге: с 08.12 «Капитал» 1 мес. — 16,97% / ГЭСВ 18,01%, 6 мес. — 16,63% / 18,01%, «Стратегия» 3 мес. — 17,45% / 19,21%; с 09.12 «Капитал» 1 мес. — 16,96% / 18,00%, «Стратегия» 3 мес. — 17,44% / 19,20%; с 10.12 «Капитал» 6 мес. — 16,62% / 18,00%; с 11.12 «Капитал» 1 мес. — 16,95% / 18,00%, «DepositCard» 12 мес. — 12,56% / 13,31%. ГЭСВ по сути не меняется — корректируется номинал."
   },
   {
-   "audience": "ЮЛ/ИП",
+   "audience": "бизнес",
    "bank": "Нурбанк",
-   "date": "2026-11-19",
+   "date": "2026-12-04",
    "is_new": false,
-   "src": "https://finratings.kz/news/17659-nurbank-izmenit-usloviia-po-dvum-vkladam-dlia-biznesa/",
-   "text": "Вклады для бизнеса «Удобный» и «Оптимальный» с 28.11.2026 (вступление в силу): неснижаемый остаток 1-го уровня «Удобного» снижен до 10 000 ₸ / $1 000 / €1 000; при снятии ниже остатка — перерасчёт по 0,1% (₸) и 0,05% (USD/EUR). Публикация 19.11."
+   "src": "https://finratings.kz/news/17899-biznesu-pridetsia-platit-bolshe-kazakhstanskii-bank-povyshaet-komissii-s-ianvaria/",
+   "text": "Публ. 04.12 (Finratings, обновл. 06.12; решение тарифного комитета 23.11); вступает в силу 11.01.2027 для ЮЛ, ИП, КХ, нотариусов и адвокатов на стандартных тарифах: снятие наличных ₸ 9:00–17:00 — единые 0,6% (было 0,26–0,33%), после 17:00 — 0,7% (было 0,4–0,5%), мин. 1 000 ₸ (было 500); внесение после 17:00 — 0,6% (было 0,47%); приём выручки/инкассация — 0,2% (было 0,12%); покупка/продажа безналичной валюты — 0,2% (было 0,17%); конвертация — 0,2% (было 0,12%); внесение рублей наличными — 6–10%. Пример: снятие 5 млн ₸ днём — 30 000 ₸ вместо 13 000 ₸."
   },
   {
    "audience": "ФЛ",
+   "bank": "Altyn Bank",
+   "date": "2026-12-04",
+   "is_new": false,
+   "src": "https://finratings.kz/news/17901-ipoteka-altyn-uia-ot-altyn-bank-priostanovlena-my-vyiasnili/",
+   "text": "Публ. 04.12 (Finratings со слов контакт-центра банка): приём заявок на ипотеку «Алтын Ұя» (ставка 7–16,6%, ГЭСВ 7,23–17,92%, до 175 млн ₸, депозит-гарантия 20–60%) приостановлен; дата возобновления не названа; официального объявления на сайте/в соцсетях банка нет, программа на сайте ещё отображается."
+  },
+  {
+   "audience": "ФЛ",
+   "bank": "Home Credit Bank",
+   "date": "2026-12-03",
+   "is_new": false,
+   "src": "https://finratings.kz/news/17871-home-credit-bank-vvel-servis-vtoraia-ruka-i-sokratil-srok-podgotovki-vypisok/",
+   "text": "Публ. 03.12 (Finratings, обновл. 06.12; изменения в договоре банковского обслуживания): новая бесплатная услуга «Вторая рука» — доверенный родственник старше 21 года подтверждает или отклоняет подозрительные операции клиента (12 ч на ответ; без ответа операция не проводится); срок ежемесячной выписки по кредитной карте сокращён с 15 до 10 рабочих дней. Тарифы не менялись."
+  },
+  {
+   "audience": "ФЛ и бизнес",
    "bank": "Freedom Bank",
-   "date": "2026-11-19",
+   "date": "2026-12-05",
    "is_new": false,
-   "src": "https://bizmedia.kz/2026-11-19-s-23-noyabrya-vstupayut-v-silu-stavki-voznagrazhdeniya-po-vkladam-fizlicz/",
-   "text": "Вклад «До востребования» в GBP и JPY с 23.11.2026 (вступление в силу): ставка и ГЭСВ 0,04%. Публикация 19.11."
-  },
-  {
-   "audience": "ФЛ, инвесторы",
-   "bank": "Freedom Bank",
-   "date": "2026-11-19",
-   "is_new": false,
-   "src": "https://finratings.kz/news/17649-freedom-bank-vdvoe-povysit-komissiiu-za-pokupku-etn-investoram-pridetsia-platit-bolshe",
-   "text": "Брокерские услуги: с 04.12.2026 (вступление в силу) комиссия за покупку ETN удваивается — 15–75 млн ₸/мес.: 0,5% → 1%, свыше 75 млн ₸: 1% → 2%; до 15 млн ₸ — 0%, мин. 500 ₸, продажа бесплатна. Дата публикации 19.11."
+   "src": "https://tengrinews.kz/kazakhstan_news/natsbank-i-arrfr-prokommentirovali-isk-sec-k-freedom-614622/",
+   "text": "Публ. 05.12 (совместное заявление НБРК и АРРФР; Tengrinews, Digital Business, Bizmedia): на фоне иска SEC США к Freedom Holding Corp. Freedom Bank Казахстан работает в обычном режиме, не является ответчиком по иску, соблюдает пруденциальные нормативы. По данным регуляторов: k2 — 14,9% (мин. 8%), LCR — 2,54 (мин. 0,9), высоколиквидные активы 1 786 млрд ₸ (52% активов); активы 3,4 трлн ₸, капитал 310 млрд ₸ (01.12.2026). По данным банка: депозиты 2,6 трлн ₸ (+1,1 трлн за год), 7,2 млн клиентов. Банк — участник системы гарантирования КФГД. (Tengrinews приводит достаточность капитала 15,9% — расхождение со вторым источником, в снимке взято 14,9% по тексту заявления у Digital Business.)"
   },
   {
    "audience": "ФЛ",
-   "bank": "Freedom Bank",
-   "date": "2026-11-18",
+   "bank": "НБРК",
+   "date": "2026-12-04",
    "is_new": false,
-   "src": "https://bizmedia.kz/2026-11-18-s-23-noyabrya-menyayutsya-stavki-freedom-bank-po-vkladam-dlya-fizlicz",
-   "text": "Вклады ФЛ в тенге (новые и пролонгируемые) с 23.11.2026 (вступление в силу): «Копилка» 12 мес. — 13,6% / ГЭСВ 14,47%; «Капитал» 1 мес. — 16,4% / ГЭСВ 18% (ранее банк объявлял 16,40% / 18,01% с 22.11). Публикация 18.11."
+   "src": "https://www.zakon.kz/obshestvo/6541080-kazakhstantsy-smogut-otkazatsya-ot-onlaynotkrytiya-schetov-v-bankakh.html",
+   "text": "Заявление 04.12 (брифинг председателя НБРК Т. Сулейменова, Zakon.kz): в 2027 году планируется «стоп-счёт» — добровольный отказ от дистанционного открытия банковских счетов через eGov по аналогии со «стоп-кредитом». Нормативный акт и дата вступления в силу не названы."
   },
   {
    "audience": "ФЛ",
-   "bank": "Freedom Bank",
-   "date": "2026-11-18",
+   "bank": "Home Credit Bank",
+   "date": "2026-12-02",
    "is_new": false,
-   "src": "https://tengrinews.kz/home-news/kupit-kvartiru-almatyi-stanet-prosche-buta-group-freedom-613360",
-   "text": "Соглашение с застройщиком BUTA Group (публикация 18.11): ипотека для покупателей ЖК BUTA Meken (Алматы) — 10,5–14,5% (ГЭСВ 11,01–15,49%), при выполнении условий от 10%, до 20 лет. Рекламный материал."
+   "src": "https://finratings.kz/news/17852-dva-banka-v-kazakhstane-predlozhili-prostit-chast-kreditnogo-dolga-kto-mozhet-vospolzovatsia",
+   "text": "Публ. 02.12 (Finratings); действует до 31.12.2026: по отдельным просроченным договорам клиент гасит 70% долга (база — задолженность на 15.09.2026), банк прощает 30%. Только для клиентов, получивших SMS от банка. На сайте банка условия не проверены."
   },
   {
    "audience": "ФЛ",
-   "bank": "Kaspi",
-   "date": "2026-11-18",
-   "is_new": false,
-   "src": "https://finratings.kz/news/17631-kaspi-kz-nachnet-razdavat-do-10-mln-bonusov-za-oplatu-ladoniu-kak-popast-v-chislo-schastlivchikov",
-   "text": "Акция к годовщине Kaspi Alaqan (оплата ладонью), 18.11.2026–18.01.2027: каждая 1 000-я оплата — 1 000 бонусов … каждая 10 000 000-я — 10 млн бонусов; сумма покупки не важна. Дата начала акции."
-  },
-  {
-   "audience": "ФЛ",
-   "bank": "Отбасы банк",
-   "date": "2026-11-18",
-   "is_new": false,
-   "src": "https://forbes.kz/articles/otbasy-bank-sozdast-sovet-po-printsipam-islamskogo-finansirovaniya-e80ca4",
-   "text": "Создаётся Совет по принципам исламского финансирования (3 члена, срок 3 года; решение акционера 11.11, раскрыто на KASE, публикация 18.11) — подготовка «исламского окна»: счета, депозиты, жилищное финансирование."
-  },
-  {
-   "audience": "ЮЛ/ИП",
    "bank": "ForteBank",
-   "date": "2026-11-18",
+   "date": "2026-12-02",
    "is_new": false,
-   "src": "https://finratings.kz/news/17627-fortebank-peresmotrit-komissii-za-perevody-v-dollarakh-i-evro-chto-izmenitsia-dlia-biznesa",
-   "text": "РКО: с 27.11.2026 снижаются мин./макс. комиссии за переводы в USD (OUR/OUR Fullpay) через ДБО при неизменной ставке: минимум 25 000/22 000 → 12 000–20 000 ₸ в зависимости от пакета (Capital 12 000, Prime 15 000, Global 17 500, Base/Seller/Pro 20 000), максимум 130 000 → 80 000–120 000 ₸ (Base 150 000 без изменений); с 17.02.2027 переводы EUR/USD в Россию и Беларусь — фикс 110–130 тыс. ₸ за перевод (дата публикации; даты вступления указаны)"
+   "src": "https://finratings.kz/news/17852-dva-banka-v-kazakhstane-predlozhili-prostit-chast-kreditnogo-dolga-kto-mozhet-vospolzovatsia",
+   "text": "Публ. 02.12 (Finratings); действует до 01.01.2027: частичное прощение долга по беззалоговым и товарным займам с просрочкой более 360 дней после погашения остальной части; размер прощения — индивидуально; только для получивших SMS/push от банка; кроме случаев с признаками банкротства или мошенничества. На сайте банка условия не проверены."
+  },
+  {
+   "audience": "ФЛ",
+   "bank": "Altyn Bank",
+   "date": "2026-12-04",
+   "is_new": false,
+   "src": "https://bizmedia.kz/2026-12-04-altyn-bank-izmenil-stavki-po-sberegatelnym-vkladam/",
+   "text": "Вступило в силу 04.12.2026 (Bizmedia, публ. 04.12, со ссылкой на уведомление банка; КУАП №180 от 03.12) для новых и пролонгируемых вкладов: «Резерв+» 3 мес. — 17,09% / ГЭСВ 18,5% (было 17,66% / 19,16%), 6 мес. — 16,68% / ГЭСВ 18,02% (было 16,83% / 18,19%); 12 мес. — 13% / 13,8% без изменений; «Резерв» и «Золотой запас» не менялись."
   },
   {
    "audience": "ФЛ",
    "bank": "Freedom Bank",
-   "date": "2026-11-17",
+   "date": "2026-12-02",
    "is_new": false,
-   "src": "https://bankffin.kz/ru/articles/1212-s-22-noiabria-2026-goda-meniaiutsia-stavki-voznagrazdeniia-po-vkladam-fiziceskix-lic",
-   "text": "С 22.11 вклад «Капитал» (срок 1) для новых и пролонгируемых: 16,40% / ГЭСВ 18,01%; с 21.11 «Стратегия» (срок 3): 17,84% / ГЭСВ 19,20% (публикации 16–17.11: https://bankffin.kz/ru/articles/1211-s-21-noiabria-2026-goda-meniaiutsia-stavki-voznagrazdeniia-po-vkladam-fiziceskix-lic)"
+   "src": "https://bankffin.kz/ru/articles/1235-s-7-dekabria-2026-goda-meniaiutsia-stavki-voznagrazdenii-po-vkladam-fiziceskix-lic",
+   "text": "Публ. 02.12 (сайт банка); вступление в силу 07.12.2026 для новых и пролонгируемых вкладов ФЛ в тенге: «Капитал» 1 мес. — 16,97% / ГЭСВ 18,00%; «Стратегия» 12 мес. — 13,6% / ГЭСВ 14,48%; «Копилка» 6 мес. с ежемесячной выплатой — 15,23% / ГЭСВ 16,31% (по объявлению от 01.12 с 06.12 было 13,80% / 14,75%)."
   },
   {
    "audience": "ФЛ",
-   "bank": "Freedom Bank",
-   "date": "2026-11-17",
+   "bank": "Bereke Bank",
+   "date": "2026-12-02",
    "is_new": false,
-   "src": "https://bankffin.kz/ru/articles/1213-v-obshhie-usloviia-provedeniia-operacii-otkrytiia-vedeniia-i-zakrytiia-bankovskix-scetov-i-plateznyx-kartocek-ao-fridom-bank-kazaxstan-vneseny-izmeneniia",
-   "text": "Внесены изменения в Общие условия проведения операций, открытия, ведения и закрытия счетов и платёжных карт; вступают в силу 22.11.2026, конкретные пункты в публикациях не раскрыты (дата публикации)"
+   "src": "https://bizmedia.kz/2026-12-02-kakie-usloviya-po-vkladam-salem-i-salem-u-bereke-bank/",
+   "text": "Публ. 02.12 (Bizmedia по пресс-релизу банка; дата начала действия не указана): «Салем» 3 мес. от 5 000 ₸ — ГЭСВ 20% в первый месяц (18,37%), далее 19% (17,52%); «Салем +» 6 мес. от 20 млн ₸ — ГЭСВ 20% на весь срок. Для клиентов без депозита или с остатком на депозитах за прошлый месяц ≤15 000 ₸; пополнение есть, снятия нет, досрочно — 0,1%."
   },
   {
    "audience": "ФЛ",
    "bank": "Halyk Bank",
-   "date": "2026-11-17",
+   "date": "2026-11-27",
    "is_new": false,
-   "src": "https://finratings.kz/news/17626-halyk-obeshchal-kredit-za-5-minut-no-dengi-pridetsia-zhdat-do-sutok-bank-priznal-oshibku",
-   "text": "Онлайн-кредит: пресс-служба признала ошибкой формулировку «за 5 минут» на сайте — по требованию АРРФР (пост. №46) действует период охлаждения: 8 ч для 648 750–1 102 875 ₸ и 24 ч свыше 1 102 875 ₸ (дата публикации)"
+   "src": "https://digitalbusiness.kz/2026-11-26/chto-podorozhaet-v-kazahstane-s-1-dekabrya-2026-goda/",
+   "text": "Вступило в силу 27.11.2026 (Digital Business, публ. 26.11; анонс 07.10): перевод с карты Halyk на карту другого банка РК по номеру телефона (Open API) — 250 ₸ вместо 200 ₸."
+  },
+  {
+   "audience": "ФЛ",
+   "bank": "Freedom Bank",
+   "date": "2026-12-01",
+   "is_new": false,
+   "src": "https://bankffin.kz/ru/articles/1234-s-6-dekabria-2026-goda-meniaiutsia-stavki-voznagrazdenii-po-vkladam-fiziceskix-lic",
+   "text": "Публ. 01.12 (сайт банка, Bizmedia); вступление в силу 06.12.2026 для новых и пролонгируемых вкладов ФЛ в тенге: «Капитал» 1 мес. — 16,98% / ГЭСВ 18,01% (с 01.12 — 16,99% / 18%), 3 мес. — 16,01% / ГЭСВ 17,50%; «Стратегия» 6 мес. — 16,4% / ГЭСВ 17,74%; «Копилка» 6 мес. с ежемесячной выплатой — 13,80% / ГЭСВ 14,75%."
+  },
+  {
+   "audience": "ФЛ и бизнес",
+   "bank": "ForteBank",
+   "date": "2026-12-01",
+   "is_new": false,
+   "src": "https://finratings.kz/news/17832-fortebank-vvodit-novye-pravila-dlia-predprinimatelei-chto-nuzhno-znat-do-6-dekabria/",
+   "text": "Публ. 01.12 (Finratings); вступление в силу 06.12.2026: новые Общие условия вкладов и Генеральное соглашение — об увеличении тарифов на платежи и переводы предпринимателей уведомят за 1 месяц, остальных клиентов — за 3 месяца; прочие изменения условий — не менее чем за 10 календарных дней; право приостановить операцию без документов финмониторинга; возврат по обоснованной претензии о несанкционированном платеже — в течение 10 рабочих дней."
   },
   {
    "audience": "ФЛ",
    "bank": "Alatau City Bank",
-   "date": "2026-11-17",
+   "date": "2026-12-01",
    "is_new": false,
-   "src": "https://finratings.kz/news/17607-alatau-city-bank-razygraet-36-mln-tenge-sredi-zaemshchikov-o-chem-bank-ne-pishet-v-reklame/",
-   "text": "Розыгрыш «Миллионный марафон»: фонд 40 млн ₸ до ИПН (36 млн ₸ к выплате), 6 еженедельных эфиров по вторникам 16:00 (24.11–29.12), 18 призов по 1/2/3 млн ₸; участвуют онлайн-кредиты, рефинансирование и «Деньги до зарплаты», выданные 16.11–28.12 и действующие на 28.12 23:59. Условия кредита не меняются: 28–30% номинал, ГЭСВ 31,4–35,1%, 30 тыс.–8 млн ₸, до 60 мес. (дата публикации; акция действует с 16.11)"
+   "src": "https://finratings.kz/news/17829-banki-kazakhstana-nachali-preduprezhdat-o-zakrytii-schetov/",
+   "text": "Публ. 01.12 (Finratings); закрытие в течение декабря 2026 (с 01.12): сберегательные счета и счета до востребования ФЛ без денег и операций более года, открытые по договорам бывших Jusan Bank и АТФБанка (ст. 29 Закона «О платежах и платёжных системах»)."
   },
   {
-   "audience": "ФЛ",
-   "bank": "Евразийский банк",
-   "date": "2026-11-16",
-   "is_new": false,
-   "src": "https://finratings.kz/news/17603-novyi-depozit-evraziiskogo-banka-razreshaet-zabrat-dengi-ranshe-sroka/",
-   "text": "Новый депозит Eurasian Plus: 3 мес. — 17,38% (ГЭСВ 18,84–18,86%), 6 мес. — 16,53% (ГЭСВ 17,84–17,85%); от 1 000 ₸, пополняемый; досрочное закрытие в день обращения с сохранением вознаграждения по 50% номинальной ставки; открытие в приложении и отделениях (дата публикации; дата запуска не указана; первоисточник — новость на eubank.kz от 16.11, страница сайта банка при проверке не открылась)"
-  },
-  {
-   "audience": "ФЛ",
-   "bank": "Kaspi",
-   "date": "2026-11-16",
-   "is_new": false,
-   "src": "https://finratings.kz/news/17602-kaspi-izmenil-vozvrat-tovarov-pokupatel-mozhet-poluchit-kompensatsiiu-i-ostavit-pokupku-sebe/",
-   "text": "В Kaspi Магазине при возврате появился вариант «сертификат на сумму возврата до 5 000 ₸»: деньги зачисляются сразу, товар остаётся у покупателя (вместо стандартного возврата за ~10 дней). Сведения основаны на видео пользователя; официального объявления Kaspi, категорий товаров и даты запуска нет (дата публикации)"
-  },
-  {
-   "audience": "ФЛ",
+   "audience": "ФЛ и бизнес",
    "bank": "Freedom Bank",
-   "date": "2026-11-14",
+   "date": "2026-12-01",
    "is_new": false,
-   "src": "https://bankffin.kz/ru/articles/2026-11-14-120101-uvedomlenie-ob-odnostoronnem-otkaze-ot-ispolneniia-dogovorov-bankovskogo-obsluzivaniia-fiziceskix-lic-v-casti-obsluzivaniia-tekushhix-scetov",
-   "text": "Уведомление: банк в одностороннем порядке закроет текущие счета ФЛ (в т.ч. карточные) без денег и операций более 1 года; счёт сохранится, если клиент возобновит операции в течение 3 месяцев; не касается сберегательных счетов и счетов для пособий, пенсий, алиментов (дата публикации; закрытие — через 3 мес., ориентир ~14.02.2027)"
+   "src": "https://finratings.kz/news/17829-banki-kazakhstana-nachali-preduprezhdat-o-zakrytii-schetov/",
+   "text": "Публ. 01.12 (Finratings): уведомления о закрытии неактивных счетов — ФЛ (без движения и остатка год, карточные счета с истёкшей картой) получают 3 месяца на операцию или пополнение; ЮЛ/ИП — при отсутствии остатка и движения более года. Исключения: сберегательные, пенсионные, соцвыплаты, алименты. Дата закрытия не указана."
   },
   {
-   "audience": "ФЛ",
+   "audience": "бизнес",
+   "bank": "Bereke Bank",
+   "date": "2026-11-30",
+   "is_new": false,
+   "src": "https://finratings.kz/news/17807-kazakhstanskii-bank-izmenit-tarify-dlia-biznesa-za-chto-pridetsia-platit/",
+   "text": "Публ. 30.11 (Finratings); вступление в силу 04.12.2026: онлайн-гарантии «B-Tender» без залога станут платными — 0,7% от суммы гарантии до 5 млн ₸, минимум 5 000 ₸; в пакеты «Лайт», «Базовый», «Премиум» добавляются открытие первого текущего счёта и подключение ДБО."
+  },
+  {
+   "audience": "профучастники рынка",
+   "bank": "KASE / КЦ KASE",
+   "date": "2026-11-30",
+   "is_new": false,
+   "src": "https://finratings.kz/news/17822-kase-zapustila-novyi-instrument-dlia-operatsii-s-dollarami-chto-izmenitsia/",
+   "text": "Публ. и запуск 30.11.2026, первые операции — 01.12: клиринговые сертификаты участия (КСУ) для долларового репо под обеспечение долларовых бумаг и ГЦБ РК; сроки 1, 2, 3, 7, 14 и 30 дней; для розничных клиентов банков условия не меняются."
+  },
+  {
+   "audience": "ФЛ (премиальные)",
    "bank": "Freedom Bank",
-   "date": "2026-11-13",
+   "date": "2026-11-30",
    "is_new": false,
-   "src": "https://bankffin.kz/ru/articles/1207-s-20-noiabria-2026-goda-meniaiutsia-stavki-voznagrazdeniia-po-vkladam-fiziceskix-lic",
-   "text": "Новые ставки по вкладам для новых и пролонгируемых договоров: с 17.11 «Капитал» (срок 1) — 16,39% / ГЭСВ 18,01%; с 20.11 «Стратегия» (срок 3) — 17,84% / ГЭСВ 19,21%, «Стратегия» (срок 6) — 16,4% / 17,84%, «Капитал» (срок 1) — 16,39% / 18,00%, (срок 3) — 16,37% / 17,50% (даты публикации 12–13.11; даты вступления в силу указаны; в заголовке одного уведомления — 19.11, в тексте — 20.11)"
+   "src": "https://finratings.kz/news/17763-kazakhstanskii-bank-gotovit-novuiu-premialnuiu-kartu-s-besplatnym-seifom-i-sniatiem-deneg-bez-komissii/",
+   "text": "Дата в тарифах — с 30.11.2026 (тарифы опубл. 24.11, статья Finratings 26.11; банк дату выпуска не подтвердил): карта Mastercard World Legend в пакете Super card — обслуживание 0 ₸, пакет 25 000 ₸/мес. (освобождение для Priority/при выполнении условий), 1 ячейка сейфа бесплатно, снятие со сберегательного счёта в день взноса 1–2%, со следующего дня бесплатно."
   },
   {
-   "audience": "ФЛ",
-   "bank": "Halyk Bank",
-   "date": "2026-11-12",
+   "audience": "аналитика",
+   "bank": "Все банки (НБРК)",
+   "date": "2026-11-30",
    "is_new": false,
-   "src": "https://finratings.kz/news/17539-ipoteku-bez-pervonachalnogo-vznosa-predlagaiut-kazakhstantsam/",
-   "text": "Акция с застройщиком Sensata Group (Астана, Алматы): ипотека без первоначального взноса и доп. залога, до 20 лет, ставка 0,1–17,7% (ГЭСВ 0,10–19,20%), наценка 10%, подтверждение дохода обязательно; действует 12–30.11.2026 (дата публикации)"
+   "src": "https://bizmedia.kz/2026-11-30-kto-iz-bankov-kazahstana-zarabotal-bolshe-v-oktyabre/",
+   "text": "Публ. 30.11 (Bizmedia по данным НБРК): чистая прибыль сектора за октябрь 2026 — 230,9 млрд ₸ (+14,4% к сентябрю); Halyk 86,0 млрд (янв–окт 780,2 млрд), Kaspi 47,4 млрд (янв–окт 397,1 млрд), БЦК 19,2, Forte 17,0, Ситибанк 8,8, Отбасы 8,0, Freedom 7,5; убыток у Zaman-Bank (−0,44) и BNK (−0,13). Топ-10 — ~90% прибыли сектора."
   },
   {
-   "audience": "ЮЛ (банки)",
-   "bank": "НБРК / АРРФР / все банки",
-   "date": "2026-11-09",
+   "audience": "ФЛ и бизнес",
+   "bank": "АРРФР (все банки и МФО)",
+   "date": "2026-11-30",
    "is_new": false,
-   "src": "https://www.zakon.kz/pravo/6538028-izmenilis-pravila-o-zaymakh-posledney-instantsii-predostavlyaemykh-natsbankom.html",
-   "text": "Изменены Правила займов последней инстанции НБРК: срок 14–90 дней (до 3 продлений, не более 1 года), ставка — базовая +2 п.п. (0 п.п. для системообразующего банка в урегулировании / стабилизационного банка под госгарантию) (дата публикации; вступает в силу 17.11.2026)"
-  },
-  {
-   "audience": "ФЛ",
-   "bank": "НБРК / АРРФР / все банки",
-   "date": "2026-11-13",
-   "is_new": false,
-   "src": "https://informburo.kz/novosti/servis-dlia-zapreta-na-otkrytie-scetov-onlain-gotoviat-v-kazaxstane",
-   "text": "Зампред НБРК Б. Жаленов (кулуары Конгресса финансистов): готовится сервис «Стоп-счёт» — через приложение любого банка можно будет запретить онлайн-открытие счетов и выпуск карт на своё имя, по аналогии со «Стоп-кредитом»; поправки и инфраструктура в работе, срок запуска не назван (дата заявления)"
-  },
-  {
-   "audience": "ФЛ",
-   "bank": "Нурбанк",
-   "date": "2026-11-13",
-   "is_new": false,
-   "src": "https://finratings.kz/news/17546-57-otdelenii-kazakhstanskogo-banka-izmeniat-rabotu-na-dva-dnia-15-noiabria-zakroiutsia-vse/",
-   "text": "Из-за техработ 57 отделений и ЦОК Нурбанка 14.11 работают по сокращённому графику (до ~14:00–15:00) или закрыты, 15.11 закрыты все; ЮЛ в выходные не обслуживаются (дата публикации; действует 14–15.11)"
-  },
-  {
-   "audience": "ЮЛ (банки)",
-   "bank": "НБРК / все банки",
-   "date": "2026-11-13",
-   "is_new": false,
-   "src": "https://www.zakon.kz/finansy/6538514-natsbank-reshil-izbavit-banki-ot-lenivykh-dokhodov-chto-izmenitsya-v-finansovoy-sisteme.html",
-   "text": "Глава НБРК на XIV Конгрессе финансистов: пересмотр минимальных резервных требований, чтобы снизить пассивные («ленивые») доходы банков и стимулировать кредитование бизнеса; дополнительные меры готовятся с АРРФР; КПН 20% по кредитам предпринимателям против 25% по прочему. Параметры и сроки МРТ не названы (дата выступления)"
-  },
-  {
-   "audience": "ЮЛ (инфраструктура, МСБ)",
-   "bank": "АРРФР / все банки",
-   "date": "2026-11-13",
-   "is_new": false,
-   "src": "https://gurk.kz/news/glava-agentstva-vy-stupila-na-kongresse-finansistov-kazahstana",
-   "text": "Глава АРРФР на Конгрессе финансистов: прорабатываются будущие регулируемые доходы как обеспечение кредитов на энерго- и коммунальную инфраструктуру, облигации под инвестпроекты, синдицированное финансирование; субсидирование через «Даму» сохранится; финансовый омбудсман — с 01.01.2027; достаточность капитала 20,3% (дата выступления)"
-  },
-  {
-   "audience": "ФЛ",
-   "bank": "Veon (Beeline Kazakhstan)",
-   "date": "2026-11-13",
-   "is_new": false,
-   "src": "https://bizmedia.kz/2026-11-13-vladelecz-beeline-planiruet-sozdat-bank-v-kazahstane/",
-   "text": "Зампред АРРФР Т. Абилкасымов: с Veon начаты технические консультации по созданию банка в Казахстане; срок запуска регулятор не назвал (дата заявления)"
-  },
-  {
-   "audience": "ФЛ и ЮЛ (инвесторы)",
-   "bank": "НБРК",
-   "date": "2026-11-13",
-   "is_new": false,
-   "src": "https://kz.kursiv.media/2026-11-13/svvo-tokenizirovannye-gosobligaczii-mogut-poyavitsya-v-kazahstane-v-nachale-2027-goda/",
-   "text": "Зампред НБРК Б. Жаленов: после токенизированных нот (09.11: 50 млрд ₸, из них 10 млрд токенизированных, 91 день, 15,72%) на очереди токенизированные гособлигации, затем инструменты для частных клиентов и бизнеса; ориентир — начало 2027 г. (дата публикации)"
-  },
-  {
-   "audience": "ФЛ и ЮЛ",
-   "bank": "Нурбанк / Bereke Bank / Отбасы банк",
-   "date": "2026-11-12",
-   "is_new": false,
-   "src": "https://finratings.kz/news/17532-klienty-trekh-bankov-mogut-stolknutsia-s-pereboiami-v-rabote-prilozhenii-na-vykhodnykh/",
-   "text": "Техработы: Нурбанк — Nur24 и Nur Business недоступны 14.11 16:00 – 15.11 13:00 (карты работают, 15.11 отделения закрыты); Bereke — сайт, приложения Bereke и Bereke Business ночью 14–15.11 (23:30–05:55) и 21–22.11 (23:30–04:40); Отбасы банк — ночь на 14.11, 00:00–02:00 (дата публикации)"
+   "src": "https://tengrinews.kz/money/kredityi-depozityi-kazahstane-budut-schitat-po-novomu-613535/",
+   "text": "Вступление в силу 30.11.2026 (публ. Tengrinews 20.11): единые правила расчёта ГЭСВ — ГЭСВ указывается тем же шрифтом, что и номинальная ставка (реклама, договоры, приложения); обязательный онлайн-калькулятор ГЭСВ на сайте кредитора; пересчёт ГЭСВ по займам по запросу клиента, при изменении условий и реструктуризации (фиксируется допсоглашением); по депозитам учитываются комиссии, проценты и госпремия ЖСС, вклад без срока считается годовым. Исламские банки и межбанковские операции не охвачены."
   }
  ],
  "regions": {
@@ -1571,8 +3797,8 @@ let DATA = {
   },
   "grp_period": "2025 год",
   "grp_src": "https://stat.gov.kz/api/iblock/element/335565/file/ru/",
-  "infl_period": "октябрь 2026",
-  "infl_src": "https://stat.gov.kz/ru/industries/economv/prices/publications/355080/",
+  "infl_period": "ноябрь 2026",
+  "infl_src": "https://www.nur.kz/nurfin/economy/2463069-rost-cen-zamer-v-kazahstane/",
   "list": [
    {
     "c": 0,
@@ -1580,7 +3806,7 @@ let DATA = {
     "growth": 102,
     "grp": 4984.7,
     "id": "zko",
-    "infl": 8.6,
+    "infl": 8.8,
     "name": "Западно-Казахстанская",
     "pc": 7163.7,
     "r": 0,
@@ -1594,7 +3820,7 @@ let DATA = {
     "growth": 109,
     "grp": 6081,
     "id": "kst",
-    "infl": 9.2,
+    "infl": 9,
     "name": "Костанайская",
     "pc": 7384.1,
     "r": 0,
@@ -1608,7 +3834,7 @@ let DATA = {
     "growth": 111.6,
     "grp": 3430.8,
     "id": "sko",
-    "infl": 10.9,
+    "infl": 10.8,
     "name": "Северо-Казахстанская",
     "pc": 6621.1,
     "r": 0,
@@ -1622,7 +3848,7 @@ let DATA = {
     "growth": 107.1,
     "grp": 6357.6,
     "id": "pvl",
-    "infl": 7.7,
+    "infl": 6.6,
     "name": "Павлодарская",
     "pc": 8498,
     "r": 0,
@@ -1636,7 +3862,7 @@ let DATA = {
     "growth": 108.8,
     "grp": 16645.7,
     "id": "atr",
-    "infl": 8.9,
+    "infl": 9.3,
     "name": "Атырауская",
     "pc": 23332,
     "r": 1,
@@ -1650,7 +3876,7 @@ let DATA = {
     "growth": 103.5,
     "grp": 5246,
     "id": "akt",
-    "infl": 7.5,
+    "infl": 7.2,
     "name": "Актюбинская",
     "pc": 5506.2,
     "r": 1,
@@ -1664,7 +3890,7 @@ let DATA = {
     "growth": 102.9,
     "grp": 3045.4,
     "id": "ult",
-    "infl": 9,
+    "infl": 8.2,
     "name": "Ұлытау",
     "pc": 13831.8,
     "r": 1,
@@ -1678,7 +3904,7 @@ let DATA = {
     "growth": 105.9,
     "grp": 5158.1,
     "id": "akm",
-    "infl": 10.8,
+    "infl": 9.9,
     "name": "Акмолинская",
     "pc": 6542.2,
     "r": 1,
@@ -1692,7 +3918,7 @@ let DATA = {
     "growth": 110.2,
     "grp": 19593.3,
     "id": "ast",
-    "infl": 10,
+    "infl": 10.5,
     "name": "г. Астана",
     "pc": 12370,
     "r": 1,
@@ -1706,7 +3932,7 @@ let DATA = {
     "growth": 101.9,
     "grp": 4128.3,
     "id": "aba",
-    "infl": 7.9,
+    "infl": 7.3,
     "name": "Абай",
     "pc": 6888.8,
     "r": 1,
@@ -1720,7 +3946,7 @@ let DATA = {
     "growth": 102.7,
     "grp": 5846.1,
     "id": "vko",
-    "infl": 9,
+    "infl": 8.8,
     "name": "Восточно-Казахстанская",
     "pc": 8102.9,
     "r": 1,
@@ -1748,7 +3974,7 @@ let DATA = {
     "growth": 102.3,
     "grp": 3051,
     "id": "kzo",
-    "infl": 9,
+    "infl": 8.8,
     "name": "Кызылординская",
     "pc": 3605.5,
     "r": 2,
@@ -1762,7 +3988,7 @@ let DATA = {
     "growth": 103.7,
     "grp": 10367.3,
     "id": "krg",
-    "infl": 8.1,
+    "infl": 7.8,
     "name": "Карагандинская",
     "pc": 9153.2,
     "r": 2,
@@ -1790,7 +4016,7 @@ let DATA = {
     "growth": 105.5,
     "grp": 2507.5,
     "id": "zht",
-    "infl": 10.3,
+    "infl": 9.8,
     "name": "Жетісу",
     "pc": 3628.7,
     "r": 2,
@@ -1804,7 +4030,7 @@ let DATA = {
     "growth": 109.9,
     "grp": 5897.6,
     "id": "shm",
-    "infl": 8.8,
+    "infl": 9.2,
     "name": "г. Шымкент",
     "pc": 4625.2,
     "r": 3,
@@ -1818,7 +4044,7 @@ let DATA = {
     "growth": 113,
     "grp": 5396.3,
     "id": "trk",
-    "infl": 10.1,
+    "infl": 10,
     "name": "Туркестанская",
     "pc": 2508,
     "r": 3,
@@ -1832,7 +4058,7 @@ let DATA = {
     "growth": 107.1,
     "grp": 3341.6,
     "id": "zhm",
-    "infl": 8.9,
+    "infl": 8.7,
     "name": "Жамбылская",
     "pc": 2741.2,
     "r": 3,
@@ -1846,7 +4072,7 @@ let DATA = {
     "growth": 104.9,
     "grp": 36195.8,
     "id": "alm",
-    "infl": 9.2,
+    "infl": 10,
     "name": "г. Алматы",
     "pc": 15601.1,
     "r": 3,
@@ -1866,7 +4092,7 @@ let DATA = {
  "rko": {
   "date": "тарифы с сайтов банков на 30.09.2026 (Bizmedia.kz, 06.10.2026)",
   "excluded": "ForteBank не включён: актуальной абонплаты нет на сайте банка (платежи онлайн до 16:00 бесплатно, эквайринг от 0,4% по картам Forte до 0,8% по картам других банков).",
-  "note": "Эквайринг Freedom и Halyk — для ИП с оборотом до 45 млн ₸ в год. QR-ставка 0,5% — для QR своего банка.",
+  "note": "Эквайринг Freedom и Halyk — для ИП с оборотом до 45 млн ₸ в год. QR-ставка 0,5% — для QR своего банка. Нурбанк с 11.01.2027 повышает тарифы на кассовые операции для бизнеса (снятие ₸ днём — 0,6%, после 17:00 — 0,7%; Finratings 04.12).",
   "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
   "tariffs": [
    {
@@ -1959,51 +4185,59 @@ let DATA = {
   "kzt_12m": 18.51,
   "kzt_12m_note": "максимум на рынке по сберегательным вкладам без пополнения на 12 мес. (обзор КФГД на 30.10.2026); у крупных банков ниже",
   "kzt_12m_src": "https://forbes.kz/articles/snizyatsya-li-stavki-po-depozitam-v-kazahstane-do-kontsa-2026-goda",
-  "usd_date": "23.11.2026",
+  "usd_date": "09.12.2026",
   "usd_dep_max": 1,
   "usd_dep_note": "предельная ставка КФГД по валютным вкладам до 12 мес. — 1%; по сберегательным свыше 12 мес. — 2,5% с 01.10.2026",
   "usd_dep_src": "https://bes.media/news/v-kazahstane-povysyat-predelnuyu-stavku-po-valyutnym-depozitam-do-2-5/",
-  "usd_kzt": 455,
-  "usd_src": "https://nationalbank.kz/ru/exchangerates/ezhednevnye-oficialnye-rynochnye-kursy-valyut?date=23.11.2026"
+  "usd_kzt": 463.09,
+  "usd_src": "https://airpress.kz/economics/dollar-kase-podorozhal-463-tenge/"
  },
  "sector": {
   "asset_shares": {
    "banks": [
     {
      "bank": "Halyk",
-     "trn": 20.6
+     "trn": 22.4
     },
     {
      "bank": "Kaspi",
-     "trn": 9.9
+     "trn": 11.1
     },
     {
      "bank": "БЦК",
-     "trn": 8.3
+     "trn": 9.8
+    },
+    {
+     "bank": "Отбасы",
+     "trn": 6.2
+    },
+    {
+     "bank": "Freedom",
+     "trn": 3.2
     }
    ],
-   "date": "апрель 2026",
-   "src": "https://finratings.kz/news/14627-halyk-kaspi-btsk-kakim-bankam-doveriaiut-kazakhstantsy/",
-   "total_trn": 71.4
+   "date": "01.11.2026 (Ranking.kz, опубл. 04.12)",
+   "src": "https://ru.qaz365.kz/ekonomika/26239-aktivy-bankov-kazakhstana-vpervye-prevysili-80-trillionov-tenge/",
+   "total_trn": 80
   },
   "kpis": [
    {
-    "label": "активы, 01.10.2026 (+8,6% с начала года)",
-    "src": "https://kaztag.kz/ru/news/aktivy-bankov-kazakhstana-dostigli-76-8-trln-tenge",
-    "src_name": "АРРФР",
-    "value": "76,8 трлн ₸"
+    "label": "активы, 01.11.2026 (сводный баланс НБРК; 01.10 — 76,8 трлн ₸)",
+    "src": "https://kz.kursiv.media/2026-11-24/dnlt-tsifrovoy-te-ge-vpervyye-otrazilsya-v-balanse-bankov/",
+    "src_name": "НБРК",
+    "value": "80,02 трлн ₸"
    },
    {
-    "label": "кредиты экономике, 01.10.2026 (+7,2%)",
-    "src": "https://gurk.kz/news/o-sostoyanii-bankovskogo-sektora-kazahstana-na-1-oktyabrya-2026-goda",
+    "label": "кредиты экономике, 01.11.2026 (+1,1% за окт., +8,3% с нач. года)",
+    "src": "https://gurk.kz/news/o-sostoyanii-bankovskogo-sektora-kazahstana-na-1-noyabrya-2026-goda",
     "src_name": "АРРФР",
-    "value": "43,1 трлн ₸"
+    "value": "43,6 трлн ₸"
    },
    {
-    "label": "депозиты клиентов, 01.10.2026; долларизация 18,7%",
-    "src": "https://gurk.kz/news/o-sostoyanii-bankovskogo-sektora-kazahstana-na-1-oktyabrya-2026-goda",
+    "label": "депозиты резидентов, 01.11.2026 (+2,7% за окт.); долларизация 19,0% (сент. 18,7%)",
+    "src": "https://gurk.kz/news/o-sostoyanii-bankovskogo-sektora-kazahstana-na-1-noyabrya-2026-goda",
     "src_name": "АРРФР",
-    "value": "52,2 трлн ₸"
+    "value": "52,9 трлн ₸"
    },
    {
     "label": "кредиты МСБ, август 2026 (+24,4% г/г)",
@@ -2012,23 +4246,23 @@ let DATA = {
     "value": "12,7 трлн ₸"
    },
    {
-    "label": "NPL90+, 01.10.2026 (покрытие провизиями 61,5%)",
-    "src": "https://gurk.kz/news/o-sostoyanii-bankovskogo-sektora-kazahstana-na-1-oktyabrya-2026-goda",
+    "label": "NPL90+, 01.11.2026 (покрытие провизиями 60,4%, было 61,5%)",
+    "src": "https://gurk.kz/news/o-sostoyanii-bankovskogo-sektora-kazahstana-na-1-noyabrya-2026-goda",
     "src_name": "АРРФР",
     "value": "3,9%"
    },
    {
-    "label": "ROE, 01.10.2026 (прибыль 9 мес. −11,6% г/г)",
-    "src": "https://gurk.kz/news/o-sostoyanii-bankovskogo-sektora-kazahstana-na-1-oktyabrya-2026-goda",
+    "label": "ROE, 01.11.2026 (прибыль 10 мес. 2,0 трлн ₸, −10,4% г/г; ROA 3,4%)",
+    "src": "https://gurk.kz/news/o-sostoyanii-bankovskogo-sektora-kazahstana-na-1-noyabrya-2026-goda",
     "src_name": "АРРФР",
-    "value": "22,7%"
+    "value": "22,4%"
    }
   ],
   "profit_yoy": [
    {
-    "name": "Сектор, 9 мес.",
-    "pct": -11.6,
-    "src": "https://gurk.kz/news/o-sostoyanii-bankovskogo-sektora-kazahstana-na-1-oktyabrya-2026-goda"
+    "name": "Сектор, 10 мес.",
+    "pct": -10.4,
+    "src": "https://gurk.kz/news/o-sostoyanii-bankovskogo-sektora-kazahstana-na-1-noyabrya-2026-goda"
    },
    {
     "name": "Halyk, 1П",
@@ -2041,7 +4275,7 @@ let DATA = {
     "src": "https://forbes.kz/articles/bank-tsentrkredit-sokratil-chistuyu-pribyl-084575"
    }
   ],
-  "regulation": "КПН банков 25% кроме доходов от кредитования реального сектора (с 2026); потолок ставки по ипотеке 20% с 01.07.2026; правила АРРФР для продуктов ФЛ с 12.10.2026; НБРК пересмотрел МРТ для снижения «ленивых доходов» (Конгресс финансистов 13.11, параметры не раскрыты); финансовый омбудсман с 01.01.2027; АРРФР: Правила изменения условий займа (пост. №165 от 17.11, опубл. 20.11) — основная часть через 10 дней после публикации, обращение к омбудсману и коллективное урегулирование с 01.01.2027; НБРК: проект продления исключений из КДН для ипотеки ЖСС до 31.12.2029 и автокредитов до 31.12.2027 (Finratings, 20.11); Проектный офис по Налоговому кодексу (20.11) одобрил поправку: освобождение ФЛ от ИПН при прощении проблемного долга банком/МФО в пределах лимита, лимиты списания предложено снизить с 10% до 5% портфеля для банков и с 20% до 10% для МФО — предложение, войдёт в пакет поправок (Finratings, 20.11)"
+  "regulation": "КПН банков 25% кроме доходов от кредитования реального сектора (с 2026); потолок ставки по ипотеке 20% с 01.07.2026; правила АРРФР для продуктов ФЛ с 12.10.2026; НБРК пересмотрел МРТ для снижения «ленивых доходов» (Конгресс финансистов 13.11, параметры не раскрыты); финансовый омбудсман с 01.01.2027; АРРФР: Правила изменения условий займа (пост. №165 от 17.11, опубл. 20.11) — основная часть через 10 дней после публикации, обращение к омбудсману и коллективное урегулирование с 01.01.2027; НБРК: проект продления исключений из КДН для ипотеки ЖСС до 31.12.2029 и автокредитов до 31.12.2027 (Finratings, 20.11); Проектный офис по Налоговому кодексу (20.11) одобрил поправку: освобождение ФЛ от ИПН при прощении проблемного долга банком/МФО в пределах лимита, лимиты списания предложено снизить с 10% до 5% портфеля для банков и с 20% до 10% для МФО — предложение, войдёт в пакет поправок (Finratings, 20.11); АРРФР: единые правила расчёта ГЭСВ с 30.11.2026 — ГЭСВ тем же шрифтом, что номинал, онлайн-калькулятор, пересчёт при изменении условий (Tengrinews, 20.11)"
  },
  "snapshot_date": "2026-12-29",
  "trends": {
@@ -2127,1300 +4361,17 @@ let DATA = {
    {
     "date": "2026-10-31",
     "value": 9.2
+   },
+   {
+    "date": "2026-11-30",
+    "value": 9.2
    }
   ],
-  "note": "Ряд инфляции за 2026 год заполнен полностью (январь 12,2% → октябрь 9,2%). Январь–апрель и июнь добавлены 13.11.2026 по сообщениям СМИ со ссылкой на БНС: январь — Inbusiness.kz, февраль — Finance.kz, март — Kazinform, апрель — Inbusiness.kz, июнь — BES.media.",
-  "src_infl": "https://stat.gov.kz/ru/industries/economv/prices/publications/355080/",
+  "note": "Ряд инфляции за 2026 год заполнен по ноябрь (январь 12,2% → ноябрь 9,2%). Ноябрь добавлен 02.12.2026 по LSM.kz/Interfax со ссылкой на БНС (публикация 01.12). Январь–апрель и июнь добавлены 13.11.2026 по сообщениям СМИ со ссылкой на БНС: январь — Inbusiness.kz, февраль — Finance.kz, март — Kazinform, апрель — Inbusiness.kz, июнь — BES.media. 04.12.2026 НБРК сохранил ставку 15,75% — новая точка не добавлялась.",
+  "src_infl": "https://lsm.kz/inflyaciya-v-noyabre-2026-goda",
   "src_rate": "https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/20518"
  },
- "updated_at": "2026-12-29T16:00:00+05:00",
- "best": {
-  "updated": "2026-11-23",
-  "method": "Рейтинги собраны агентом по открытым данным агрегаторов (Profinance — ежедневная сверка с сайтами банков; Finratings, BES.media, bank.kz, Bizmedia) и сайтов банков. У каждой строки — ссылка. Промо, партнёрские и госпрограммы помечены и не попадают в плитку «лучшее», кроме случаев, когда других вариантов нет. Перед решением сверяйте условия на сайте банка.",
-  "context": [
-   {
-    "label": "Базовая ставка НБРК",
-    "value": "15,75%",
-    "src": "https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/20518"
-   },
-   {
-    "label": "Средняя ставка по вкладам ФЛ (НБРК)",
-    "value": "14,67%",
-    "src": "https://profinance.kz/stavki"
-   },
-   {
-    "label": "Инфляция, октябрь 2026",
-    "value": "9,2%",
-    "src": "https://stat.gov.kz/ru/news/inflyatsiya-v-respublike-kazakhstan-v-oktyabre-2026-goda/"
-   },
-   {
-    "label": "Курс НБРК, 23.11",
-    "value": "455,00 ₸/$",
-    "src": "https://nationalbank.kz/ru/exchangerates/ezhednevnye-oficialnye-rynochnye-kursy-valyut?date=23.11.2026"
-   }
-  ],
-  "fl": [
-   {
-    "id": "dep3",
-    "title": "Депозит на 3 месяца",
-    "short": "Депозит 3 мес.",
-    "metric": "ГЭСВ",
-    "unit": "%",
-    "lower_better": false,
-    "date": "23.11.2026",
-    "src": "https://profinance.kz/monitor/products.json",
-    "src_name": "Profinance (сверка с сайтами банков 19–20.11)",
-    "note": "Ставка — ГЭСВ на короткий срок. Промо и вклады с особыми условиями помечены и не попадают в плитку «лучшее».",
-    "ask": "Где сейчас лучший депозит на 3 месяца для физлица и какие у него ловушки?",
-    "rows": [
-     {
-      "bank": "Bereke Bank",
-      "product": "«Салем»",
-      "value": 20.0,
-      "detail": "20% только первый месяц, далее ниже; новым клиентам или без депозитов Bereke 90 дней; от 5 000 ₸",
-      "src": "https://profinance.kz/monitor/products.json",
-      "flag": "промо"
-     },
-     {
-      "bank": "Bereke Bank",
-      "product": "Премиальный пополняемый",
-      "value": 21.0,
-      "detail": "от 10 млн ₸; ≥50% суммы в других продуктах Bereke/N1Broker; в отделении",
-      "src": "https://finratings.kz/news/17386-banki-kazakhstana-urezali-stavki-po-depozitam-gde-eshche-daiut-20-21-godovykh/",
-      "flag": "особые условия"
-     },
-     {
-      "bank": "BNK Commercial Bank",
-      "product": "Сберегательный",
-      "value": 19.51,
-      "detail": "3–24 мес., от 15 000 ₸; без пополнения и снятия",
-      "src": "https://profinance.kz/monitor/products.json",
-      "flag": ""
-     },
-     {
-      "bank": "KMF Банк",
-      "product": "Депозит плюс с пополнением",
-      "value": 19.46,
-      "detail": "3–12 мес., от 1 000 ₸; пополнение есть, снятия нет",
-      "src": "https://profinance.kz/monitor/products.json",
-      "flag": ""
-     },
-     {
-      "bank": "Freedom Bank",
-      "product": "«Стратегия»",
-      "value": 19.2,
-      "detail": "3 мес.: 17,85% / ГЭСВ 19,20% с 27.11; от 15 000 ₸; пополнение есть",
-      "src": "https://bankffin.kz/ru/articles/1222-s-27-noiabria-2026-goda-meniaiutsia-stavki-voznagrazdeniia-po-vkladam-fiziceskix-lic",
-      "flag": ""
-     },
-     {
-      "bank": "Altyn Bank",
-      "product": "«Резерв+»",
-      "value": 19.16,
-      "detail": "с 20.11: 3 мес. 17,66%; пополнение есть; досрочно — проценты теряются",
-      "src": "https://profinance.kz/monitor/products.json",
-      "flag": ""
-     },
-     {
-      "bank": "Home Credit Bank",
-      "product": "Сберегательный Хоум+",
-      "value": 19.0,
-      "detail": "3–12 мес., от 1 000 ₸; пополнение есть",
-      "src": "https://profinance.kz/monitor/products.json",
-      "flag": ""
-     },
-     {
-      "bank": "Bank RBK",
-      "product": "RBK Dream",
-      "value": 19.0,
-      "detail": "3–36 мес., от 15 000 ₸; пополнение есть",
-      "src": "https://profinance.kz/monitor/products.json",
-      "flag": ""
-     },
-     {
-      "bank": "Нурбанк",
-      "product": "Нур Алтын с пополнением",
-      "value": 18.98,
-      "detail": "3–36 мес., от 5 000 ₸",
-      "src": "https://profinance.kz/monitor/products.json",
-      "flag": ""
-     },
-     {
-      "bank": "Евразийский банк",
-      "product": "Eurasian Plus",
-      "value": 18.86,
-      "detail": "3 мес.; досрочно — доход по 50% ставки; пополнение в любое время",
-      "src": "https://www.zakon.kz/finansy/6539122-kazakhstantsy-smogut-sokhranyat-dokhod-pri-dosrochnom-zakrytii-depozita.html",
-      "flag": ""
-     },
-     {
-      "bank": "ForteBank",
-      "product": "Сберегательный без пополнения",
-      "value": 18.2,
-      "detail": "3–12 мес., от 100 000 ₸",
-      "src": "https://profinance.kz/monitor/products.json",
-      "flag": ""
-     },
-     {
-      "bank": "Банк ЦентрКредит",
-      "product": "«Моя цель»",
-      "value": 18.04,
-      "detail": "3–12 мес., без минимума; пополнение есть",
-      "src": "https://profinance.kz/monitor/products.json",
-      "flag": ""
-     },
-     {
-      "bank": "Kaspi",
-      "product": "Накопительный",
-      "value": 18.0,
-      "detail": "3 мес., от 100 000 ₸",
-      "src": "https://profinance.kz/monitor/products.json",
-      "flag": ""
-     },
-     {
-      "bank": "Halyk Bank",
-      "product": "QORJIN",
-      "value": 17.75,
-      "detail": "3–12 мес., от 50 000 ₸; пополнение есть",
-      "src": "https://profinance.kz/monitor/products.json",
-      "flag": ""
-     }
-    ]
-   },
-   {
-    "id": "dep12",
-    "title": "Депозит на 12 месяцев",
-    "short": "Депозит 12 мес.",
-    "metric": "ГЭСВ",
-    "unit": "%",
-    "lower_better": false,
-    "date": "23.11.2026",
-    "src": "https://profinance.kz/deposits",
-    "src_name": "Profinance",
-    "note": "На год ставки заметно ниже, чем на 3 месяца: рынок ждёт снижения базовой ставки.",
-    "ask": "Какой депозит на 12 месяцев сейчас выгоднее всего и чем рискует вкладчик?",
-    "rows": [
-     {
-      "bank": "Freedom Bank",
-      "product": "«Капитал»",
-      "value": 16.87,
-      "detail": "12 мес.: 15,7%; без пополнения и снятия; от 100 000 ₸",
-      "src": "https://profinance.kz/deposits",
-      "flag": ""
-     },
-     {
-      "bank": "Alatau City Bank",
-      "product": "Jinaq+",
-      "value": 16.31,
-      "detail": "12 мес.: 15,2%; пополнение есть; от 10 000 ₸",
-      "src": "https://profinance.kz/deposits",
-      "flag": ""
-     },
-     {
-      "bank": "Home Credit Bank",
-      "product": "«Простой»",
-      "value": 16.3,
-      "detail": "12–13 мес.; пополнение и снятие",
-      "src": "https://finratings.kz/news/17451-gde-vygodnee-derzhat-dengi-v-noiabre-reiting-depozitov-so-sniatiem-i-popolneniem/",
-      "flag": ""
-     },
-     {
-      "bank": "Банк ЦентрКредит",
-      "product": "«Моя цель»",
-      "value": 16.1,
-      "detail": "12 мес.: 15%; пополнение есть",
-      "src": "https://profinance.kz/deposits",
-      "flag": ""
-     },
-     {
-      "bank": "KMF Банк",
-      "product": "Депозит плюс",
-      "value": 16.08,
-      "detail": "12 мес.: 15%",
-      "src": "https://profinance.kz/deposits",
-      "flag": ""
-     },
-     {
-      "bank": "Казахстан-Зираат",
-      "product": "Сберегательный",
-      "value": 16.0,
-      "detail": "от 250 000 ₸; без пополнения",
-      "src": "https://profinance.kz/deposits",
-      "flag": ""
-     },
-     {
-      "bank": "Kaspi",
-      "product": "Kaspi Депозит",
-      "value": 15.0,
-      "detail": "12 мес.; пополнение и снятие; от 1 000 ₸",
-      "src": "https://profinance.kz/monitor/products.json",
-      "flag": ""
-     }
-    ]
-   },
-   {
-    "id": "flex",
-    "title": "Депозит со снятием и пополнением",
-    "short": "Гибкий вклад",
-    "metric": "ГЭСВ",
-    "unit": "%",
-    "lower_better": false,
-    "date": "23.11.2026",
-    "src": "https://finratings.kz/news/17451-gde-vygodnee-derzhat-dengi-v-noiabre-reiting-depozitov-so-sniatiem-i-popolneniem/",
-    "src_name": "Finratings, Profinance",
-    "note": "Перед открытием проверьте неснижаемый остаток и пересчёт дохода при снятии.",
-    "ask": "Какой вклад с правом снятия выгоднее держать физлицу как подушку безопасности?",
-    "rows": [
-     {
-      "bank": "Freedom Bank",
-      "product": "«Копилка»",
-      "value": 16.35,
-      "detail": "6–36 мес., от 500 ₸; ГЭСВ растёт со сроком",
-      "src": "https://profinance.kz/monitor/products.json",
-      "flag": ""
-     },
-     {
-      "bank": "Home Credit Bank",
-      "product": "«Простой»",
-      "value": 16.3,
-      "detail": "12–13 мес., от 1 000 ₸",
-      "src": "https://finratings.kz/news/17451-gde-vygodnee-derzhat-dengi-v-noiabre-reiting-depozitov-so-sniatiem-i-popolneniem/",
-      "flag": ""
-     },
-     {
-      "bank": "KMF Банк",
-      "product": "KMF-Депозит",
-      "value": 16.08,
-      "detail": "ГЭСВ не зависит от срока; от 1 000 ₸",
-      "src": "https://finratings.kz/news/17451-gde-vygodnee-derzhat-dengi-v-noiabre-reiting-depozitov-so-sniatiem-i-popolneniem/",
-      "flag": ""
-     },
-     {
-      "bank": "Евразийский банк",
-      "product": "Eurasian Flex",
-      "value": 16.01,
-      "detail": "6 мес., от 1 000 ₸",
-      "src": "https://profinance.kz/monitor/products.json",
-      "flag": ""
-     },
-     {
-      "bank": "Alatau City Bank",
-      "product": "Baytaq",
-      "value": 15.74,
-      "detail": "6–12 мес., от 1 000 ₸",
-      "src": "https://profinance.kz/monitor/products.json",
-      "flag": ""
-     },
-     {
-      "bank": "BNK Commercial Bank",
-      "product": "Гибкий",
-      "value": 15.62,
-      "detail": "6–12 мес., от 1 000 ₸",
-      "src": "https://profinance.kz/monitor/products.json",
-      "flag": ""
-     },
-     {
-      "bank": "Bank RBK",
-      "product": "RBK Depositum",
-      "value": 15.5,
-      "detail": "3–36 мес., от 1 000 ₸",
-      "src": "https://profinance.kz/monitor/products.json",
-      "flag": ""
-     },
-     {
-      "bank": "Halyk Bank",
-      "product": "Универсальный",
-      "value": 15.3,
-      "detail": "6–12 мес., от 1 000 ₸",
-      "src": "https://profinance.kz/monitor/products.json",
-      "flag": ""
-     },
-     {
-      "bank": "ForteBank",
-      "product": "Со снятием",
-      "value": 15.3,
-      "detail": "13 мес., от 1 000 ₸; снятие до неснижаемого остатка",
-      "src": "https://profinance.kz/monitor/products.json",
-      "flag": ""
-     },
-     {
-      "bank": "Kaspi",
-      "product": "Kaspi Депозит",
-      "value": 15.0,
-      "detail": "12 мес., от 1 000 ₸",
-      "src": "https://profinance.kz/monitor/products.json",
-      "flag": ""
-     }
-    ]
-   },
-   {
-    "id": "usd",
-    "title": "Вклад в долларах",
-    "short": "Вклад в $",
-    "metric": "ставка",
-    "unit": "%",
-    "lower_better": false,
-    "date": "22.11.2026",
-    "src": "https://profinance.kz/guide/deposits/vklady-v-kazahstane",
-    "src_name": "Profinance",
-    "note": "Предел КФГД: до 1% на срок до 12 мес.; до 2,5% по сберегательным свыше 12 мес. (с 01.10.2026). Гарантия по валютным вкладам — до 5 млн ₸.",
-    "ask": "Где выгоднее открыть вклад в долларах и что ограничивает ставку?",
-    "rows": [
-     {
-      "bank": "Bereke Bank",
-      "product": "Валютный сберегательный",
-      "value": 2.5,
-      "detail": "24 мес., от $10; на 13 мес. — 2,2%",
-      "src": "https://profinance.kz/guide/deposits/vklady-v-kazahstane",
-      "flag": ""
-     },
-     {
-      "bank": "Halyk Bank",
-      "product": "Halyk Максимальный",
-      "value": 2.37,
-      "detail": "6–24 мес. (максимум на длинном сроке)",
-      "src": "https://profinance.kz/guide/deposits/vklady-v-kazahstane",
-      "flag": ""
-     },
-     {
-      "bank": "Bank RBK",
-      "product": "RBK Grand",
-      "value": 1.98,
-      "detail": "6–36 мес.",
-      "src": "https://profinance.kz/guide/deposits/vklady-v-kazahstane",
-      "flag": ""
-     },
-     {
-      "bank": "Казахстан-Зираат",
-      "product": "Срочный USD",
-      "value": 1.0,
-      "detail": "3–12 мес., от $5",
-      "src": "https://profinance.kz/guide/deposits/vklady-v-kazahstane",
-      "flag": ""
-     }
-    ]
-   },
-   {
-    "id": "cash",
-    "title": "Кредит наличными без залога",
-    "short": "Кредит наличными",
-    "metric": "ГЭСВ от",
-    "unit": "%",
-    "lower_better": true,
-    "date": "23.11.2026",
-    "src": "https://profinance.kz/credits",
-    "src_name": "Profinance",
-    "note": "Нижняя граница ГЭСВ — для лучшего профиля заёмщика; большинству одобряют ближе к верхней (до 46%).",
-    "ask": "Где сейчас самый дешёвый беззалоговый кредит наличными и кому реально дадут нижнюю ставку?",
-    "rows": [
-     {
-      "bank": "ForteBank",
-      "product": "Кредит наличными",
-      "value": 18.7,
-      "detail": "ГЭСВ 18,7–46%; до 9,5 млн ₸, 6–60 мес.",
-      "src": "https://profinance.kz/credits",
-      "flag": ""
-     },
-     {
-      "bank": "Home Credit Bank",
-      "product": "Кредит онлайн",
-      "value": 21.3,
-      "detail": "ГЭСВ 21,3–45,9%; до 9,5 млн ₸",
-      "src": "https://profinance.kz/credits",
-      "flag": ""
-     },
-     {
-      "bank": "Freedom Bank",
-      "product": "Кредит наличными",
-      "value": 21.8,
-      "detail": "ГЭСВ 21,8–46%; до 9,5 млн ₸, 3–60 мес.",
-      "src": "https://profinance.kz/credits",
-      "flag": ""
-     },
-     {
-      "bank": "Банк ВТБ",
-      "product": "Кредит наличными",
-      "value": 21.9,
-      "detail": "ГЭСВ 21,9–46%; до 6 млн ₸",
-      "src": "https://profinance.kz/credits",
-      "flag": ""
-     },
-     {
-      "bank": "Bank RBK",
-      "product": "«Нужный кредит»",
-      "value": 25.77,
-      "detail": "ГЭСВ 25,77–46%; до 8 млн ₸",
-      "src": "https://profinance.kz/credits",
-      "flag": ""
-     },
-     {
-      "bank": "Банк ЦентрКредит",
-      "product": "Кредит наличными",
-      "value": 28.33,
-      "detail": "ГЭСВ 28,33–45,42%; до 8 млн ₸",
-      "src": "https://profinance.kz/credits",
-      "flag": ""
-     },
-     {
-      "bank": "Halyk Bank",
-      "product": "Без залога",
-      "value": 28.7,
-      "detail": "ГЭСВ 28,7–45,89%; до 9,5 млн ₸",
-      "src": "https://profinance.kz/credits",
-      "flag": ""
-     },
-     {
-      "bank": "Altyn Bank",
-      "product": "Потребительский",
-      "value": 28.82,
-      "detail": "ГЭСВ 28,82–45,7%; до 8 млн ₸",
-      "src": "https://profinance.kz/credits",
-      "flag": ""
-     },
-     {
-      "bank": "Евразийский банк",
-      "product": "Зарплатный",
-      "value": 29.28,
-      "detail": "ГЭСВ 29,28–33,29%; для зарплатных клиентов",
-      "src": "https://profinance.kz/credits",
-      "flag": ""
-     },
-     {
-      "bank": "Alatau City Bank",
-      "product": "Онлайн кредит",
-      "value": 31.4,
-      "detail": "ГЭСВ 31,4–35,1%",
-      "src": "https://profinance.kz/credits",
-      "flag": ""
-     },
-     {
-      "bank": "Нурбанк",
-      "product": "Беззалоговый",
-      "value": 31.8,
-      "detail": "ГЭСВ 31,8–45,95%",
-      "src": "https://profinance.kz/credits",
-      "flag": ""
-     },
-     {
-      "bank": "Bereke Bank",
-      "product": "Без залога онлайн",
-      "value": 33.8,
-      "detail": "ГЭСВ 33,8–45,8%",
-      "src": "https://profinance.kz/credits",
-      "flag": ""
-     },
-     {
-      "bank": "Kaspi",
-      "product": "Кредит наличными",
-      "value": 46.0,
-      "detail": "ГЭСВ 46%; до 5 млн ₸",
-      "src": "https://profinance.kz/credits",
-      "flag": ""
-     }
-    ]
-   },
-   {
-    "id": "mortgage",
-    "title": "Ипотека",
-    "short": "Ипотека",
-    "metric": "ГЭСВ от",
-    "unit": "%",
-    "lower_better": true,
-    "date": "20.11.2026",
-    "src": "https://profinance.kz/ipoteka",
-    "src_name": "Profinance",
-    "note": "Госпрограммы — для очередников и отдельных категорий; партнёрские ставки от застройщиков действуют короткий срок и только в ЖК-партнёрах (цена жилья обычно выше).",
-    "ask": "Какая ипотека сейчас самая выгодная без госпрограмм и с ними?",
-    "rows": [
-     {
-      "bank": "Отбасы банк",
-      "product": "«Бақытты Отбасы» (2-10-20)",
-      "value": 2.01,
-      "detail": "для очередников; взнос от 10%; до 15 млн ₸",
-      "src": "https://profinance.kz/ipoteka",
-      "flag": "госпрограмма"
-     },
-     {
-      "bank": "Отбасы банк",
-      "product": "Жилищный заём",
-      "value": 3.54,
-      "detail": "после накоплений; взнос от 50%; до 100 млн ₸",
-      "src": "https://profinance.kz/ipoteka",
-      "flag": "госпрограмма"
-     },
-     {
-      "bank": "Банк ЦентрКредит",
-      "product": "JAÑA Ипотека",
-      "value": 6.0,
-      "detail": "ГЭСВ 6–24,9%; взнос от 20%; до 100 млн ₸",
-      "src": "https://profinance.kz/ipoteka",
-      "flag": ""
-     },
-     {
-      "bank": "Halyk Bank",
-      "product": "«7-20-25»",
-      "value": 7.24,
-      "detail": "ГЭСВ 7,24–7,8%; взнос от 20%; до 24 млн ₸; также Forte, БЦК, Евразийский, Altyn",
-      "src": "https://profinance.kz/ipoteka",
-      "flag": "госпрограмма"
-     },
-     {
-      "bank": "Altyn Bank",
-      "product": "«Алтын Ұя»",
-      "value": 7.23,
-      "detail": "ГЭСВ 7,23–17,92%; взнос от 20%; до 175 млн ₸",
-      "src": "https://profinance.kz/ipoteka",
-      "flag": ""
-     },
-     {
-      "bank": "Altyn Bank",
-      "product": "Партнёрская ипотека",
-      "value": 0.1,
-      "detail": "ГЭСВ 0,1–20,31%; ЖК-партнёры",
-      "src": "https://profinance.kz/ipoteka",
-      "flag": "партнёр"
-     },
-     {
-      "bank": "ForteBank",
-      "product": "Ипотека Forte",
-      "value": 1.25,
-      "detail": "ГЭСВ 1,25–20%; ЖК-партнёры",
-      "src": "https://profinance.kz/ipoteka",
-      "flag": "партнёр"
-     },
-     {
-      "bank": "Halyk Bank",
-      "product": "Строящееся жильё от партнёра",
-      "value": 1.51,
-      "detail": "ГЭСВ 1,51–19,56%",
-      "src": "https://profinance.kz/ipoteka",
-      "flag": "партнёр"
-     },
-     {
-      "bank": "Bank RBK",
-      "product": "С застройщиками",
-      "value": 1.61,
-      "detail": "ГЭСВ 1,61–25%",
-      "src": "https://profinance.kz/ipoteka",
-      "flag": "партнёр"
-     }
-    ]
-   },
-   {
-    "id": "auto",
-    "title": "Автокредит",
-    "short": "Автокредит",
-    "metric": "ГЭСВ от",
-    "unit": "%",
-    "lower_better": true,
-    "date": "23.11.2026",
-    "src": "https://profinance.kz/auto-credits",
-    "src_name": "Profinance",
-    "note": "Ставки от 0,1% — субсидия автосалона на отдельные модели; льготные 4% — программа БРК при наличии лимита.",
-    "ask": "Где выгоднее взять автокредит на новую машину без партнёрских акций?",
-    "rows": [
-     {
-      "bank": "ForteBank",
-      "product": "Автокредит",
-      "value": 0.1,
-      "detail": "ГЭСВ 0,1–25,54%; взнос от 10%; партнёрские модели",
-      "src": "https://profinance.kz/auto-credits",
-      "flag": "партнёр"
-     },
-     {
-      "bank": "Евразийский банк",
-      "product": "Новое авто",
-      "value": 0.12,
-      "detail": "ГЭСВ 0,12–35%; взнос от 0%",
-      "src": "https://profinance.kz/auto-credits",
-      "flag": "партнёр"
-     },
-     {
-      "bank": "Freedom Bank",
-      "product": "Цифровой автокредит",
-      "value": 1.2,
-      "detail": "ГЭСВ 1,2–35%; 60–84 мес.",
-      "src": "https://profinance.kz/auto-credits",
-      "flag": "партнёр"
-     },
-     {
-      "bank": "Евразийский банк",
-      "product": "Льготное (БРК)",
-      "value": 4.07,
-      "detail": "ГЭСВ 4,07–13,39%; отечественные авто",
-      "src": "https://profinance.kz/auto-credits",
-      "flag": "госпрограмма"
-     },
-     {
-      "bank": "Halyk Bank",
-      "product": "Льготный (БРК)",
-      "value": 4.1,
-      "detail": "ГЭСВ 4,1–7,5%; взнос от 20%",
-      "src": "https://profinance.kz/auto-credits",
-      "flag": "госпрограмма"
-     },
-     {
-      "bank": "ForteBank",
-      "product": "Льготный (БРК)",
-      "value": 4.1,
-      "detail": "ГЭСВ 4,1–7,5%; взнос от 10%",
-      "src": "https://profinance.kz/auto-credits",
-      "flag": "госпрограмма"
-     },
-     {
-      "bank": "Halyk Bank",
-      "product": "Цифровой автокредит",
-      "value": 23.13,
-      "detail": "ГЭСВ 23,13–32%; взнос от 5%",
-      "src": "https://profinance.kz/auto-credits",
-      "flag": ""
-     },
-     {
-      "bank": "Казахстан-Зираат",
-      "product": "Автокредит",
-      "value": 23.5,
-      "detail": "ГЭСВ 23,5–28,5%",
-      "src": "https://profinance.kz/auto-credits",
-      "flag": ""
-     },
-     {
-      "bank": "Altyn Bank",
-      "product": "Автокредит",
-      "value": 25.59,
-      "detail": "ГЭСВ 25,59–34,49%; взнос от 0%",
-      "src": "https://profinance.kz/auto-credits",
-      "flag": ""
-     },
-     {
-      "bank": "Банк ЦентрКредит",
-      "product": "Новое авто",
-      "value": 26.2,
-      "detail": "ГЭСВ 26,2–34,6%",
-      "src": "https://profinance.kz/auto-credits",
-      "flag": ""
-     },
-     {
-      "bank": "Bereke Bank",
-      "product": "Новый авто",
-      "value": 29.9,
-      "detail": "ГЭСВ 29,9–34,9%",
-      "src": "https://profinance.kz/auto-credits",
-      "flag": ""
-     },
-     {
-      "bank": "Kaspi",
-      "product": "Автокредит",
-      "value": 34.0,
-      "detail": "ГЭСВ 34–34,8%",
-      "src": "https://profinance.kz/auto-credits",
-      "flag": ""
-     }
-    ]
-   },
-   {
-    "id": "cashback",
-    "title": "Дебетовая карта с кешбэком",
-    "short": "Кешбэк",
-    "metric": "до",
-    "unit": "%",
-    "lower_better": false,
-    "date": "23.11.2026",
-    "src": "https://profinance.kz/debit-cards",
-    "src_name": "Profinance, BES.media",
-    "note": "Максимум — в выбранных категориях или у партнёров, с месячным лимитом; базовый кешбэк обычно 0,5–1%.",
-    "ask": "Какая карта даёт больше всего реального кешбэка при тратах 300 тыс. ₸ в месяц?",
-    "rows": [
-     {
-      "bank": "Freedom Bank",
-      "product": "Freedom Card",
-      "value": 25,
-      "detail": "база 1–4% по уровню клиента; лимит 50–200 тыс. ₸/мес; бесплатно",
-      "src": "https://profinance.kz/debit-cards",
-      "flag": ""
-     },
-     {
-      "bank": "Bereke Bank",
-      "product": "Visa ALL IN",
-      "value": 20,
-      "detail": "до 30% в категориях при депозитах; лимит от 15 тыс. ₸/мес (BES.media)",
-      "src": "https://profinance.kz/debit-cards",
-      "flag": ""
-     },
-     {
-      "bank": "ForteBank",
-      "product": "Forte Blue",
-      "value": 20,
-      "detail": "2 категории из 10; лимит 30 тыс. ₸/мес; 2 000 ₸/год",
-      "src": "https://profinance.kz/debit-cards",
-      "flag": ""
-     },
-     {
-      "bank": "Банк ЦентрКредит",
-      "product": "#bccpay",
-      "value": 20,
-      "detail": "до 20% у партнёров bcc club, до 10% в категориях; лимит 20 тыс. ₸",
-      "src": "https://profinance.kz/debit-cards",
-      "flag": ""
-     },
-     {
-      "bank": "Alatau City Bank",
-      "product": "Pay Card",
-      "value": 20,
-      "detail": "бесплатно",
-      "src": "https://profinance.kz/debit-cards",
-      "flag": ""
-     },
-     {
-      "bank": "Kaspi",
-      "product": "Kaspi Gold",
-      "value": 15,
-      "detail": "только в акциях; лимит 30 тыс. бонусов за Kaspi QR",
-      "src": "https://profinance.kz/debit-cards",
-      "flag": ""
-     },
-     {
-      "bank": "Halyk Bank",
-      "product": "Halyk Bonus Digital",
-      "value": 10,
-      "detail": "базовый до 1%; до 30% у партнёров Halyk Club; бесплатно",
-      "src": "https://profinance.kz/debit-cards",
-      "flag": ""
-     },
-     {
-      "bank": "Bank RBK",
-      "product": "RBK Platinum",
-      "value": 5,
-      "detail": "18 000 ₸/год",
-      "src": "https://profinance.kz/debit-cards",
-      "flag": ""
-     },
-     {
-      "bank": "Нурбанк",
-      "product": "Visa Gold",
-      "value": 5,
-      "detail": "5% такси и кино, 1% остальное; лимит 20 тыс. ₸",
-      "src": "https://profinance.kz/debit-cards",
-      "flag": ""
-     },
-     {
-      "bank": "Евразийский банк",
-      "product": "Эко Карта",
-      "value": 4,
-      "detail": "лимит 30 тыс. бонусов; за оплату телефоном",
-      "src": "https://profinance.kz/debit-cards",
-      "flag": ""
-     }
-    ]
-   },
-   {
-    "id": "grace",
-    "title": "Кредитная карта: льготный период",
-    "short": "Кредитная карта",
-    "metric": "грейс до",
-    "unit": "дн.",
-    "lower_better": false,
-    "date": "17.11.2026",
-    "src": "https://profinance.kz/cards?type=credit",
-    "src_name": "Profinance",
-    "note": "Льготный период обычно не действует на снятие наличных и переводы. Kaspi Red — рассрочка 0% у партнёров без грейса.",
-    "ask": "Какую кредитную карту выбрать, если важен длинный льготный период?",
-    "rows": [
-     {
-      "bank": "Банк ЦентрКредит",
-      "product": "#180",
-      "value": 180,
-      "detail": "ставка 29,9–37,85%; бесплатно",
-      "src": "https://profinance.kz/cards?type=credit",
-      "flag": ""
-     },
-     {
-      "bank": "ForteBank",
-      "product": "ForteBlack",
-      "value": 90,
-      "detail": "от 31%; кешбэк до 20%; 2 000 ₸/год",
-      "src": "https://profinance.kz/cards?type=credit",
-      "flag": ""
-     },
-     {
-      "bank": "Altyn Bank",
-      "product": "Карта рассрочки",
-      "value": 60,
-      "detail": "21–36%; бесплатно",
-      "src": "https://profinance.kz/cards?type=credit",
-      "flag": ""
-     },
-     {
-      "bank": "Halyk Bank",
-      "product": "DARA",
-      "value": 60,
-      "detail": "от 30%; бесплатно",
-      "src": "https://profinance.kz/cards?type=credit",
-      "flag": ""
-     },
-     {
-      "bank": "Банк ЦентрКредит",
-      "product": "#kartakarta",
-      "value": 55,
-      "detail": "24,99–26,99%; кешбэк до 10%",
-      "src": "https://profinance.kz/cards?type=credit",
-      "flag": ""
-     },
-     {
-      "bank": "Halyk Bank",
-      "product": "My!Card",
-      "value": 45,
-      "detail": "от 30%; бесплатно",
-      "src": "https://profinance.kz/cards?type=credit",
-      "flag": ""
-     }
-    ]
-   },
-   {
-    "id": "refin",
-    "title": "Рефинансирование",
-    "short": "Рефинанс",
-    "metric": "ГЭСВ от",
-    "unit": "%",
-    "lower_better": true,
-    "date": "20.11.2026",
-    "src": "https://profinance.kz/refinancing",
-    "src_name": "Profinance",
-    "note": "Сравнивайте с текущей ГЭСВ своих кредитов: выгода есть, если новая ставка ниже с учётом комиссий.",
-    "ask": "Где выгоднее рефинансировать потребительские кредиты?",
-    "rows": [
-     {
-      "bank": "ForteBank",
-      "product": "Рефинансирование",
-      "value": 18.7,
-      "detail": "ГЭСВ 18,7–46%; до 9,5 млн ₸",
-      "src": "https://profinance.kz/refinancing",
-      "flag": ""
-     },
-     {
-      "bank": "Shinhan Bank",
-      "product": "Рефинансирование (под ипотеку)",
-      "value": 20.0,
-      "detail": "ГЭСВ 20–35%; залог; до 100 млн ₸",
-      "src": "https://profinance.kz/refinancing",
-      "flag": "залог"
-     },
-     {
-      "bank": "Freedom Bank",
-      "product": "Рефинансирование",
-      "value": 24.3,
-      "detail": "ГЭСВ 24,3–34,4%; до 8 млн ₸",
-      "src": "https://profinance.kz/refinancing",
-      "flag": ""
-     },
-     {
-      "bank": "Bank RBK",
-      "product": "Рефинансирование",
-      "value": 25.77,
-      "detail": "ГЭСВ 25,77–46%",
-      "src": "https://profinance.kz/refinancing",
-      "flag": ""
-     },
-     {
-      "bank": "Банк ЦентрКредит",
-      "product": "Под залог",
-      "value": 26.5,
-      "detail": "ГЭСВ 26,5–29,7%; до 150 млн ₸",
-      "src": "https://profinance.kz/refinancing",
-      "flag": "залог"
-     },
-     {
-      "bank": "Halyk Bank",
-      "product": "Рефинансирование",
-      "value": 28.7,
-      "detail": "ГЭСВ 28,7–45,89%",
-      "src": "https://profinance.kz/refinancing",
-      "flag": ""
-     }
-    ]
-   }
-  ],
-  "ul": [
-   {
-    "id": "rko",
-    "title": "РКО для ИП: абонплата",
-    "short": "РКО ИП",
-    "metric": "₸ в месяц",
-    "unit": "₸",
-    "lower_better": true,
-    "date": "30.09.2026",
-    "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
-    "src_name": "Bizmedia, bank.kz",
-    "note": "Только абонплата: итог зависит от числа платежей, эквайринга и снятия — точный расчёт под клиента в калькуляторе на вкладке «Клиенту».",
-    "ask": "Какой пакет РКО дешевле для ИП с 30 платежами и оборотом по картам 2 млн ₸ в месяц?",
-    "rows": [
-     {
-      "bank": "Банк ЦентрКредит",
-      "product": "«Свободный»",
-      "value": 0,
-      "detail": "вместо абонплаты 1% от всех поступлений; платежи бесплатно",
-      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
-      "flag": "",
-      "value_txt": "0 ₸ + 1%"
-     },
-     {
-      "bank": "Freedom Bank",
-      "product": "«Freedom»",
-      "value": 2000,
-      "detail": "10 платежей, далее 290 ₸; снятие 0,25%",
-      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
-      "flag": ""
-     },
-     {
-      "bank": "Halyk Bank",
-      "product": "«Alem»",
-      "value": 2500,
-      "detail": "1 500 ₸ первые 6 мес.; 100 платежей; снятие 0,6%",
-      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
-      "flag": ""
-     },
-     {
-      "bank": "Qazpost",
-      "product": "«Простое решение»",
-      "value": 3500,
-      "detail": "снятие от 0,35% (данные агрегатора)",
-      "src": "https://bank.kz/raschetno-kassovoe-obsluzhivanie/",
-      "flag": ""
-     },
-     {
-      "bank": "Freedom Bank",
-      "product": "«Business»",
-      "value": 5000,
-      "detail": "50 платежей, далее 250 ₸",
-      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
-      "flag": ""
-     },
-     {
-      "bank": "Halyk Bank",
-      "product": "«Econom»",
-      "value": 5000,
-      "detail": "70 платежей",
-      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
-      "flag": ""
-     },
-     {
-      "bank": "Банк ЦентрКредит",
-      "product": "«Оптимальный+»",
-      "value": 6990,
-      "detail": "100 платежей; эквайринг 0,7% до 31.12.2026",
-      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
-      "flag": ""
-     },
-     {
-      "bank": "Home Credit Bank",
-      "product": "Gold",
-      "value": 9000,
-      "detail": "снятие от 0,25% (данные агрегатора)",
-      "src": "https://bank.kz/raschetno-kassovoe-obsluzhivanie/",
-      "flag": ""
-     }
-    ]
-   },
-   {
-    "id": "acq_card",
-    "title": "Эквайринг: оплата картой",
-    "short": "Эквайринг карты",
-    "metric": "комиссия",
-    "unit": "%",
-    "lower_better": true,
-    "date": "ноябрь 2026",
-    "src": "https://finratings.kz/news/17397-pochemu-biznes-prosit-ne-platit-cherez-kaspi-pay-i-skolko-predprinimateli-otdaiut-bankam/",
-    "src_name": "Finratings, Bizmedia",
-    "note": "Для ИП с оборотом до 45 млн ₸ в год; при большем обороте ставки индивидуальные.",
-    "ask": "Где бизнесу дешевле принимать оплату картами и смартфоном?",
-    "rows": [
-     {
-      "bank": "ForteBank",
-      "product": "карты Forte",
-      "value": 0.4,
-      "detail": "карты других банков — 0,8%",
-      "src": "https://finratings.kz/news/17397-pochemu-biznes-prosit-ne-platit-cherez-kaspi-pay-i-skolko-predprinimateli-otdaiut-bankam/",
-      "flag": ""
-     },
-     {
-      "bank": "Банк ЦентрКредит",
-      "product": "«Оптимальный+»",
-      "value": 0.7,
-      "detail": "спецтариф до 31.12.2026",
-      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
-      "flag": "промо"
-     },
-     {
-      "bank": "ForteBank",
-      "product": "карты других банков",
-      "value": 0.8,
-      "detail": "",
-      "src": "https://finratings.kz/news/17397-pochemu-biznes-prosit-ne-platit-cherez-kaspi-pay-i-skolko-predprinimateli-otdaiut-bankam/",
-      "flag": ""
-     },
-     {
-      "bank": "Freedom Bank",
-      "product": "эквайринг ИП",
-      "value": 0.8,
-      "detail": "",
-      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
-      "flag": ""
-     },
-     {
-      "bank": "Halyk Bank",
-      "product": "эквайринг ИП",
-      "value": 0.8,
-      "detail": "Apple/Samsung/Google Pay — 1% с 01.11.2026 (было 0,59%)",
-      "src": "https://finratings.kz/news/17397-pochemu-biznes-prosit-ne-platit-cherez-kaspi-pay-i-skolko-predprinimateli-otdaiut-bankam/",
-      "flag": ""
-     },
-     {
-      "bank": "Kaspi",
-      "product": "Kaspi Pay",
-      "value": 0.95,
-      "detail": "карты, Apple/Google Pay; акция 0,69% закончилась 01.10.2026",
-      "src": "https://finratings.kz/news/17397-pochemu-biznes-prosit-ne-platit-cherez-kaspi-pay-i-skolko-predprinimateli-otdaiut-bankam/",
-      "flag": ""
-     }
-    ]
-   },
-   {
-    "id": "acq_qr",
-    "title": "Приём оплаты по QR",
-    "short": "QR-оплата",
-    "metric": "комиссия",
-    "unit": "%",
-    "lower_better": true,
-    "date": "ноябрь 2026",
-    "src": "https://finratings.kz/news/17397-pochemu-biznes-prosit-ne-platit-cherez-kaspi-pay-i-skolko-predprinimateli-otdaiut-bankam/",
-    "src_name": "Finratings",
-    "note": "Пример: при обороте 40 млн ₸ в год разница между 0,2% и 1,25% — 420 тыс. ₸ (расчёт Finratings).",
-    "ask": "Какой QR-эквайринг выгоднее для кофейни с оборотом 3 млн ₸ в месяц?",
-    "rows": [
-     {
-      "bank": "ForteBank",
-      "product": "Единый QR",
-      "value": 0.2,
-      "detail": "при обороте до 45 млн ₸ за 12 мес.",
-      "src": "https://finratings.kz/news/17397-pochemu-biznes-prosit-ne-platit-cherez-kaspi-pay-i-skolko-predprinimateli-otdaiut-bankam/",
-      "flag": ""
-     },
-     {
-      "bank": "Halyk Bank",
-      "product": "Halyk QR",
-      "value": 0.5,
-      "detail": "QR своего банка",
-      "src": "https://finratings.kz/news/17397-pochemu-biznes-prosit-ne-platit-cherez-kaspi-pay-i-skolko-predprinimateli-otdaiut-bankam/",
-      "flag": ""
-     },
-     {
-      "bank": "Freedom Bank",
-      "product": "Freedom QR",
-      "value": 0.5,
-      "detail": "QR своего банка",
-      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
-      "flag": ""
-     },
-     {
-      "bank": "Kaspi",
-      "product": "Kaspi QR",
-      "value": 0.95,
-      "detail": "",
-      "src": "https://finratings.kz/news/17397-pochemu-biznes-prosit-ne-platit-cherez-kaspi-pay-i-skolko-predprinimateli-otdaiut-bankam/",
-      "flag": ""
-     },
-     {
-      "bank": "Halyk Bank",
-      "product": "межбанковский QR",
-      "value": 1.25,
-      "detail": "",
-      "src": "https://finratings.kz/news/17397-pochemu-biznes-prosit-ne-platit-cherez-kaspi-pay-i-skolko-predprinimateli-otdaiut-bankam/",
-      "flag": ""
-     }
-    ]
-   },
-   {
-    "id": "cash_out",
-    "title": "Снятие наличных со счёта ИП",
-    "short": "Снятие наличных",
-    "metric": "комиссия от",
-    "unit": "%",
-    "lower_better": true,
-    "date": "30.09.2026",
-    "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
-    "src_name": "Bizmedia, bank.kz",
-    "note": "Комиссии зависят от пакета и суммы; сверх лимита ставка выше.",
-    "ask": "Где ИП дешевле снимать наличные со счёта?",
-    "rows": [
-     {
-      "bank": "Freedom Bank",
-      "product": "«Freedom»/«Business»",
-      "value": 0.25,
-      "detail": "до 5 млн ₸",
-      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
-      "flag": ""
-     },
-     {
-      "bank": "Home Credit Bank",
-      "product": "Gold",
-      "value": 0.25,
-      "detail": "данные агрегатора",
-      "src": "https://bank.kz/raschetno-kassovoe-obsluzhivanie/",
-      "flag": ""
-     },
-     {
-      "bank": "Банк ЦентрКредит",
-      "product": "«Оптимальный+»",
-      "value": 0.35,
-      "detail": "",
-      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
-      "flag": ""
-     },
-     {
-      "bank": "Qazpost",
-      "product": "«Простое решение»",
-      "value": 0.35,
-      "detail": "данные агрегатора",
-      "src": "https://bank.kz/raschetno-kassovoe-obsluzhivanie/",
-      "flag": ""
-     },
-     {
-      "bank": "Halyk Bank",
-      "product": "«Alem»",
-      "value": 0.6,
-      "detail": "до 1 млн ₸",
-      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
-      "flag": ""
-     },
-     {
-      "bank": "Банк ЦентрКредит",
-      "product": "«Свободный»",
-      "value": 0.6,
-      "detail": "",
-      "src": "https://bizmedia.kz/2026-10-06-gde-otkryt-raschetnyj-schet-dlya-biznesa-v-kazahstane-chto-sravnivat-krome-tarifa/",
-      "flag": ""
-     },
-     {
-      "bank": "Банк ВТБ",
-      "product": "Standard",
-      "value": 1.0,
-      "detail": "данные агрегатора",
-      "src": "https://bank.kz/raschetno-kassovoe-obsluzhivanie/",
-      "flag": ""
-     }
-    ]
-   },
-   {
-    "id": "dep_ul",
-    "title": "Депозит для бизнеса",
-    "short": "Депозит бизнеса",
-    "metric": "ставка до",
-    "unit": "%",
-    "lower_better": false,
-    "date": "23.11.2026",
-    "src": "https://bank.kz/depozity/vklady-dlya-biznesa/",
-    "src_name": "bank.kz, сайт Freedom Bank",
-    "note": "Гарантия КФГД распространяется на ИП, но не на ТОО. По остальным банкам открытых ставок в снимке пока нет — утренняя задача дополнит.",
-    "ask": "Куда бизнесу положить свободные деньги на 3 месяца с правом снятия?",
-    "rows": [
-     {
-      "bank": "KMF Банк",
-      "product": "«Плюс 3 месяца»",
-      "value": 16.1,
-      "detail": "максимум в подборке bank.kz (69 предложений)",
-      "src": "https://bank.kz/depozity/vklady-dlya-biznesa/",
-      "flag": ""
-     },
-     {
-      "bank": "Freedom Bank",
-      "product": "Maxi",
-      "value": 15.22,
-      "detail": "ГЭСВ 13,5–15,22%; пополнение есть, снятия нет; KZT, USD",
-      "src": "https://bankffin.kz/ru/deposits/legal",
-      "flag": ""
-     },
-     {
-      "bank": "Freedom Bank",
-      "product": "Money",
-      "value": 14.65,
-      "detail": "ГЭСВ 12,25–14,65%; пополнение и снятие; 6 валют",
-      "src": "https://bankffin.kz/ru/deposits/legal",
-      "flag": ""
-     },
-     {
-      "bank": "Freedom Bank",
-      "product": "Profit (для ИП и КХ)",
-      "value": 12.96,
-      "detail": "ГЭСВ 12,25–12,96%; пополнение и снятие",
-      "src": "https://bankffin.kz/ru/deposits/legal",
-      "flag": ""
-     },
-     {
-      "bank": "Freedom Bank",
-      "product": "Smart",
-      "value": 11.91,
-      "detail": "ГЭСВ 11,25–11,91%; ежедневное начисление",
-      "src": "https://bankffin.kz/ru/deposits/legal",
-      "flag": ""
-     }
-    ]
-   },
-   {
-    "id": "sme",
-    "title": "Кредит для МСБ",
-    "short": "Кредит МСБ",
-    "metric": "ставка от",
-    "unit": "%",
-    "lower_better": true,
-    "date": "сентябрь–ноябрь 2026",
-    "src": "https://bes.media/news/do-50-stavki-po-kreditu-kakie-subsidii-dostupny-malomu-biznesu/",
-    "src_name": "BES.media, Finratings",
-    "note": "Іскер аймақ: базовая ставка + 4%, государство платит 40% (соцпредпринимателям 50%), но заёмщик платит не меньше 12,6%. Расчёт агента: (15,75% + 4%) × 60% = 11,85% < порога → 12,6%.",
-    "ask": "Какой кредит для малого бизнеса сейчас самый дешёвый и как получить субсидию Даму?",
-    "rows": [
-     {
-      "bank": "Фонд «Даму» через банки",
-      "product": "«Іскер аймақ» (субсидия)",
-      "value": 12.6,
-      "detail": "до 200 млн ₸, до 3 лет; Halyk, ForteBank, Евразийский, Bank RBK и лизинговые компании",
-      "src": "https://finratings.kz/news/16208-kak-poluchit-do-200-mln-tenge-po-programme-isker-aimak-poshagovaia-instruktsiia/",
-      "flag": "госпрограмма"
-     },
-     {
-      "bank": "ForteBank",
-      "product": "Онлайн-кредит для ИП",
-      "value": 20.0,
-      "detail": "на 10.09.2026 (до снижения базовой ставки 23.10)",
-      "src": "https://finratings.kz/news/16552-kredity-dlia-biznesa-v-fortebank-stali-deshevle/",
-      "flag": ""
-     },
-     {
-      "bank": "ForteBank",
-      "product": "Light для МСБ",
-      "value": 20.5,
-      "detail": "ГЭСВ от 22,94%; на 10.09.2026",
-      "src": "https://finratings.kz/news/16552-kredity-dlia-biznesa-v-fortebank-stali-deshevle/",
-      "flag": ""
-     },
-     {
-      "bank": "ForteBank",
-      "product": "Под дебиторскую задолженность",
-      "value": 21.25,
-      "detail": "базовая + 5% на 10.09 (при ставке 15,75% — 20,75%, расчёт агента)",
-      "src": "https://finratings.kz/news/16552-kredity-dlia-biznesa-v-fortebank-stali-deshevle/",
-      "flag": ""
-     },
-     {
-      "bank": "ForteBank",
-      "product": "Онлайн-кредит для ТОО",
-      "value": 24.25,
-      "detail": "на 10.09.2026",
-      "src": "https://finratings.kz/news/16552-kredity-dlia-biznesa-v-fortebank-stali-deshevle/",
-      "flag": ""
-     }
-    ]
-   }
-  ]
- }
+ "updated_at": "2026-12-29T16:00:00+05:00"
 };
 
 const SYSTEM_TPL = `Ты — «Региональный аналитик РК», AI-агент для сотрудников банка (Департамент регионального развития), встроенный в веб-страницу.
@@ -3948,6 +4899,51 @@ route(); renderAll();
   } catch (e) {}
 })();
 
+</script>
+<style>
+.spark{display:block;width:100%;max-width:180px;height:34px;margin:4px 0}
+.delta{display:block;font-size:12.5px;color:var(--muted)}
+#week{margin:0 0 20px}#week ol{margin:0;padding-left:20px;display:grid;gap:8px}
+#extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:0 0 22px}
+.stamp{font-size:12.5px;color:var(--muted);margin:0 0 12px}.stamp b{color:var(--bad)}
+@media(min-width:760px){.wrap{max-width:1360px;padding-left:28px;padding-right:28px}
+.grid2,.newsgrid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.kpis.six{grid-template-columns:repeat(3,minmax(0,1fr))}.chat-log{max-height:640px}}
+</style>
+<script>
+(function(){
+const q=s=>document.querySelector(s);
+const ru=v=>String(Math.round(v*100)/100).replace('.',',');
+const el=(id,cls,before)=>{let e=document.getElementById(id);if(!e){e=document.createElement('div');e.id=id;e.className=cls;before.parentNode.insertBefore(e,before);}return e;};
+function spark(a){const v=a.map(p=>p.value),lo=Math.min(...v),hi=Math.max(...v),n=v.length-1||1;
+return '<svg class="spark" viewBox="0 0 180 34" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="var(--accent)" stroke-width="2" points="'+v.map((x,i)=>(i*180/n)+','+(31-(x-lo)/((hi-lo)||1)*28)).join(' ')+'"/></svg>';}
+function stamp(view,iso,label){const box=q('#v-'+view);if(!box||!iso)return;let e=box.querySelector(':scope>.stamp');
+if(!e){e=document.createElement('p');e.className='stamp';box.prepend(e);}
+const old=(Date.now()-new Date(iso))/864e5>30;
+e.innerHTML=label+': '+iso.slice(0,10).split('-').reverse().join('.')+(old?' · <b>устарело</b>':'');}
+function extra(){
+const t=DATA.trends||{},k=document.getElementById('kpis');if(!k)return;
+[['ставка',t.base_rate],['инфляция',t.inflation]].forEach(([w,a])=>{
+const card=[...k.children].find(c=>c.textContent.includes(w));if(!card||!a||a.length<2||card.querySelector('.spark'))return;
+const d=a[a.length-1].value-a[0].value;
+card.insertAdjacentHTML('beforeend',spark(a)+'<span class="delta">'+(d<0?'▼ ':'▲ ')+ru(Math.abs(d))+' п.п. с '+a[0].date.slice(0,7).split('-').reverse().join('.')+'</span>');});
+const view=q('#v-obzor');
+const w=el('week','card',view.firstElementChild);
+w.innerHTML='<h2 class="sec">Главное на 29.12.2026</h2><ol><li><b>Ставка 15,75%, инфляция 9,2%.</b> Деньги остаются дорогими: бизнес-клиентам в регионах стоит закладывать в расчёты высокую стоимость кредита.</li><li><b>ВВП +4,7% за 11 месяцев.</b> Растут строительство, транспорт и торговля: здесь стоит искать спрос на финансирование.</li><li><b>Реальная ставка 6,55 п.п.</b> Тенговые вклады обгоняют инфляцию: это аргумент для привлечения депозитов.</li></ol>';
+const ex=el('extra','',view.children[1]);
+const sk=(DATA.sector&&DATA.sector.kpis)||[];
+const items=[{value:'6,55 п.п.',label:'реальная ставка: 15,75 − 9,2'}].concat(sk.filter(x=>/кредиты экономике|депозиты|NPL|ROE/.test(x.label)));
+ex.innerHTML=items.map(x=>'<div class="kpi"><b>'+esc(x.value)+'</b><span>'+esc(x.label)+'</span></div>').join('');
+stamp('obzor',DATA.updated_at,'Показатели на');
+const news=(DATA.product_news||[]).map(n=>n.date).sort().pop();
+stamp('luchshie',news,'Последняя продуктовая новость');
+const fx=(typeof FX!=='undefined'&&FX)||FX_FALLBACK;
+stamp('kursy',fx.updated,'Курсы банков на');
+stamp('dashbordy','2026-11-01','Сектор и доли банков на');
+}
+const base=renderAll;renderAll=function(){base();extra();};extra();
+setTimeout(()=>{if(!(window.claude&&window.claude.use)){const c=q('.chat');if(c)c.style.display='none';}},3500);
+})();
 </script>
 </body>
 </html>
