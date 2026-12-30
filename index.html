@@ -5006,6 +5006,32 @@ body{border-top:8px solid var(--accent)}
 .tools{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:10px 0}
 @media print{.tools,.tabs{display:none!important}}</style>
 <script>
+function addPages(p,only){
+let made=0;const on=id=>!only||only===id;
+const G='068C6F',L='E2F7E4',F='Arial';
+const tx=e=>e?(e.innerText||e.textContent).replace(/\s+/g,' ').trim():'';
+const cut=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
+const sec=id=>document.getElementById('v-'+id);
+function slide(t){made++;const s=p.addSlide();s.addShape('rect',{x:0,y:0,w:13.33,h:0.12,fill:{color:G}});s.addText(t,{x:0.4,y:0.3,w:12.5,h:0.6,fontSize:26,bold:true,color:G,fontFace:F});return s;}
+function table(title,rows){if(rows.length<2)return;const n=Math.max(...rows.map(r=>r.length));
+slide(title).addTable(rows.map((r,i)=>Array.from({length:n},(_,j)=>({text:cut(r[j]||'',n>3?48:110),options:{bold:i===0,color:i===0?'FFFFFF':'14241F',fill:{color:i===0?G:(i%2?L:'FFFFFF')}}}))),{x:0.4,y:1.1,w:12.5,fontSize:11,fontFace:F,rowH:0.34,border:{pt:0.5,color:'CFE3DC'}});}
+const rowsOf=t=>[...t.rows].slice(0,9).map(r=>[...r.cells].slice(0,7).map(tx));
+const tables=(id,title,max)=>[...(sec(id)?sec(id).querySelectorAll('table'):[])].filter(t=>t.rows.length>1).slice(0,max).forEach(t=>{const h=t.closest('.card');const name=h&&h.querySelector('h2,h3');table(title+(name?': '+cut(tx(name),50):''),rowsOf(t));});
+const cards=(id,title)=>{const c=[...sec(id).querySelectorAll('.card')].filter(x=>x.querySelector('h3'));table(title,[['Раздел','Описание']].concat(c.map(x=>[tx(x.querySelector('h3')),tx(x.querySelector('p'))])));};
+const best=[...document.querySelectorAll('#bestTiles .btile')];
+if(on('luchshie'))table('Лучшие варианты',[['Продукт','Ставка / условие','Банк']].concat(best.map(b=>{const k=b.querySelector('.k'),a=b.children;return [tx(k),tx(a[1]),tx(a[2])];})));
+if(on('kursy'))tables('kursy','Курсы валют',2);
+if(on('dashbordy'))tables('dashbordy','Дашборды',2);
+if(on('regiony')){const R=DATA.regions,l=(R.list||[]).slice().sort((a,b)=>b.grp-a.grp),h=[['Регион','ВРП, млрд ₸','Доля, %','Рост ВРП, %','Инфляция, %']],num=v=>v==null?'—':String(Math.round(v*10)/10).replace('.',',');
+for(let i=0;i<l.length;i+=14)table('Регионы: ВРП за '+R.grp_period+', инфляция за '+R.infl_period,h.concat(l.slice(i,i+14).map(x=>[x.name,num(x.grp),num(x.share),num(x.growth-100),num(x.infl)])));}
+if(on('kalkulyatory'))tables('kalkulyatory','Клиенту',1);
+const d=new Date().toISOString().slice(0,10);
+if(on('kalendar'))table('Календарь: ближайшие события',[['Дата','Тип','Событие']].concat((DATA.calendar||[]).filter(e=>e.date>=d).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,10).map(e=>[e.date.split('-').reverse().join('.'),e.kind,e.title])));
+if(on('arhitektura'))cards('arhitektura','Архитектура');
+if(on('oservise'))cards('oservise','О сервисе');
+if(only&&!made){const lines=sec(only).innerText.split('\n').map(x=>x.trim()).filter(x=>x.length>2);
+for(let i=0;i<Math.min(lines.length,42);i+=14)slide(tx(document.querySelector('[data-view="'+only+'"]'))).addText(lines.slice(i,i+14).map(x=>cut(x,120)).join('\n'),{x:0.4,y:1.1,w:12.5,h:5.9,fontSize:13,fontFace:F,valign:'top'});}
+}
 function buildDeck(P, D){
 const p=new P();p.layout='LAYOUT_WIDE';
 const G='068C6F',L='E2F7E4',F='Arial';
@@ -5050,15 +5076,20 @@ chart(s,'bar','Активы крупнейших банков, трлн ₸',[{n
 s.addText('Реальная ставка в ноябре: 6,55 п.п.',{x:0.4,y:5.9,w:6.4,h:0.5,fontSize:18,bold:true,color:G,fontFace:F});
 table(s,[['Прогноз Halyk Finance','2026','2027'],['Реальный ВВП, %','4,8–5,0','4,8'],['Инфляция на конец года, %','9,5','8,0–9,0'],['Базовая ставка, %','15,75','14']],7.1,1.5,5.8);
 return p;}
-(function(){const view=document.getElementById('v-obzor');const bar=document.createElement('div');bar.className='wrap tools';
-bar.innerHTML='<button class="btn" type="button" id="expPptx">Экспорт в PowerPoint</button><button class="btn ghost" type="button" id="expPdf">Печать / PDF</button>';
+(function(){const bar=document.createElement('div');bar.className='wrap tools';
+bar.innerHTML='<button class="btn" type="button" id="expAll">Общий экспорт</button><button class="btn ghost" type="button" id="expPptx">Экспорт вкладки</button><button class="btn ghost" type="button" id="expPdf">Печать / PDF</button>';
 document.querySelector('main').before(bar);
 document.getElementById('expPdf').onclick=()=>window.print();
-const b=document.getElementById('expPptx');
-b.onclick=()=>{const fail=()=>{b.disabled=false;b.textContent='Не получилось, повторить';};
-const run=()=>{try{buildDeck(window.PptxGenJS,DATA).writeFile({fileName:'Region-analyst_'+(DATA.snapshot_date||'')+'.pptx'}).then(()=>{b.disabled=false;b.textContent='Экспорт в PowerPoint';},fail);}catch(e){fail();}};
+const all=document.getElementById('expAll'),one=document.getElementById('expPptx');
+const cur=()=>VIEWS.find(v=>document.getElementById('v-'+v).classList.contains('on'))||'obzor';
+const sync=()=>{all.hidden=cur()!=='obzor';};window.addEventListener('hashchange',()=>setTimeout(sync));sync();
+function go(b,only){const label=b.textContent;const done=()=>{b.disabled=false;b.textContent=label;};
+const fail=()=>{done();alert('Не получилось сформировать файл, попробуйте ещё раз');};
+const run=()=>{try{let d;if(!only||only==='obzor'){d=buildDeck(window.PptxGenJS,DATA);if(!only)addPages(d);}else{d=new window.PptxGenJS();d.layout='LAYOUT_WIDE';addPages(d,only);}
+d.writeFile({fileName:'Analiz_'+(only||'obshiy')+'_'+(DATA.snapshot_date||'')+'.pptx'}).then(done,fail);}catch(e){fail();}};
 b.disabled=true;b.textContent='Формирую…';if(window.PptxGenJS)return run();
-const t=document.createElement('script');t.src='https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js';t.onload=run;t.onerror=()=>{t.remove();fail();};document.head.append(t);};
+const t=document.createElement('script');t.src='https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js';t.onload=run;t.onerror=()=>{t.remove();fail();};document.head.append(t);}
+all.onclick=()=>go(all,null);one.onclick=()=>go(one,cur());
 })();
 </script>
 <style>body .btn:not(.ghost){color:#fff!important}.tabs{border-bottom:0!important}.brand{line-height:1.25}</style>
