@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Регион-аналитик РК</title>
+<title>Анализ макро- и микроэкономических показателей</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap&subset=cyrillic" rel="stylesheet">
@@ -251,7 +251,7 @@ table.res tr.best td .lose { color: var(--good); }
 <header class="top">
   <div class="wrap">
     <div class="bar">
-      <div class="brand"><span class="mark" aria-hidden="true"></span>Регион-аналитик РК</div>
+      <div class="brand">Анализ макро- и микроэкономических показателей</div>
       <div class="asof" id="asof">Данные обновлены: 29.12.2026</div>
     </div>
     <nav class="tabs" aria-label="Разделы">
@@ -262,6 +262,8 @@ table.res tr.best td .lose { color: var(--good); }
       <a href="#regiony" data-view="regiony">Регионы</a>
       <a href="#kalkulyatory" data-view="kalkulyatory">Клиенту</a>
       <a href="#kalendar" data-view="kalendar">Календарь</a>
+      <a href="#arhitektura" data-view="arhitektura">Архитектура</a>
+      <a href="#oservise" data-view="oservise">О сервисе</a>
     </nav>
   </div>
 </header>
@@ -536,10 +538,12 @@ table.res tr.best td .lose { color: var(--good); }
       <div class="card chart"><h2 class="sec">Базовая ставка и инфляция</h2><div id="trendChart"></div><p class="note" id="trendNote"></p></div>
     </div>
   </section>
+<section class="view" id="v-arhitektura" aria-label="Архитектура"><h1>Как это <em>работает</em></h1><h2 class="sec">Путь данных</h2><div class="flow"><div class="card"><h3>1. Источники</h3><p>НБРК, БНС, АРРФР, KASE, сайты банков, Halyk Finance, СМИ</p></div><div class="card"><h3>2. Сбор</h3><p>Автор просит обновить данные, Claude ищет и сводит цифры</p></div><div class="card"><h3>3. Проверка</h3><p>Автор сверяет ключевые цифры с источниками</p></div><div class="card"><h3>4. Публикация</h3><p>Файл index.html загружается в репозиторий GitHub</p></div><div class="card"><h3>5. Пользователь</h3><p>GitHub Pages отдаёт страницу, браузер строит графики</p></div></div><h2 class="sec">Куда обращается сайт</h2><div class="card"><table class="hf"><tr><th>Куда</th><th>Зачем</th></tr><tr><td>GitHub Pages</td><td>Страница и данные</td></tr><tr><td>Google Fonts</td><td>Шрифты</td></tr><tr><td>cdnjs.cloudflare.com</td><td>Библиотеки оформления текста</td></tr><tr><td>cdn.jsdelivr.net</td><td>Библиотека PowerPoint, только при экспорте</td></tr><tr><td>Ссылки на источники</td><td>Только по клику</td></tr></table></div><p class="muted small">Своего сервера и базы на GitHub нет, клиентские данные не используются. Обновление ручное.</p></section>
+<section class="view" id="v-oservise" aria-label="О сервисе"><h1>Что это и <em>зачем</em></h1><h2 class="sec">Что охватывает</h2><div class="flow"><div class="card"><h3>Макроэкономика</h3><p>ВВП, инфляция, базовая ставка, курс, отрасли и прогнозы</p></div><div class="card"><h3>Банковский сектор</h3><p>Активы, кредиты, депозиты, качество портфеля и доли банков</p></div><div class="card"><h3>Продукты банков</h3><p>Вклады, кредиты, бонусы и курсы валют</p></div><div class="card"><h3>Регионы и клиенты</h3><p>Профили регионов, калькуляторы и календарь событий</p></div></div><h2 class="sec">Зачем нужен</h2><div class="flow"><div class="card"><h3>Экономит поиск</h3><p>Данные из разных открытых источников собраны в одном месте</p></div><div class="card"><h3>Помогает в работе с клиентом</h3><p>Факты и ссылки для подготовки к разговору</p></div><div class="card"><h3>Готовит материалы</h3><p>Экспорт ключевых показателей в PowerPoint</p></div></div><p class="muted small">Не является инвестиционной рекомендацией. Данные из открытых источников, перед использованием сверяйте с первоисточником.</p><div class="card"><p>Инструмент составлен при помощи Claude<br>Махмудов Улугбек<br>Telegram: <a href="https://t.me/ulugbek_makhmudov" target="_blank" rel="noopener">ulugbek_makhmudov</a><br>Тел.: <a href="tel:+77776669874">87776669874</a></p></div></section>
 </main>
 
 <footer>
-  <div class="wrap">Не является инвестиционной рекомендацией. Данные из открытых источников, дата обновления указана вверху страницы; тарифы и ставки проверяйте на сайтах банков перед решением.</div>
+  <div class="wrap">Инструмент составлен при помощи Claude · Махмудов Улугбек · Telegram: ulugbek_makhmudov · Тел. 87776669874</div><div class="wrap">Не является инвестиционной рекомендацией. Данные из открытых источников, дата обновления указана вверху страницы; тарифы и ставки проверяйте на сайтах банков перед решением.</div>
 </footer>
 
 <script type="text/plain" id="prompt-src"># РОЛЬ
@@ -4397,7 +4401,7 @@ const dShort = (iso) => { const p = String(iso).split("-"); return p.length === 
 const NS = "http://www.w3.org/2000/svg";
 
 /* ---------- маршрутизация ---------- */
-const VIEWS = ["obzor", "luchshie", "kursy", "regiony", "kalkulyatory", "dashbordy", "kalendar"];
+const VIEWS = ["obzor", "luchshie", "kursy", "regiony", "kalkulyatory", "dashbordy", "kalendar", "arhitektura", "oservise"];
 function route() {
   const h = (location.hash || "#obzor").slice(1);
   const v = VIEWS.includes(h) ? h : "obzor";
@@ -4996,8 +5000,50 @@ body{border-top:8px solid var(--accent)}
 </style>
 <template id="atlasT"><div class="card"><h2 class="sec">Экономика: 2025 и 2026</h2><div class="scroll"><table class="hf"><tr><th>Показатель</th><th>2025</th><th>2026</th></tr><tr><td>ВВП, янв–ноя</td><td>6,4%</td><td>4,7%</td></tr><tr><td>Инфляция, ноябрь г/г</td><td>12,4%</td><td>9,2%</td></tr><tr><td>Базовая ставка, декабрь</td><td>18,00%</td><td>15,75%</td></tr><tr><td>Резервы НБРК, конец ноября, млрд $</td><td>61,8</td><td>62,0</td></tr><tr><td>Безработица, III кв.</td><td>4,6%</td><td>4,5%</td></tr><tr><td>Экспорт, янв–окт, млрд $</td><td>65,0</td><td>76,5</td></tr><tr><td>Курс USD/KZT, 1 декабря</td><td>512,53</td><td>456,94</td></tr></table></div></div>
 <div class="card"><h2 class="sec">Прогнозы на 2027</h2><div class="scroll"><table class="hf"><tr><th>Прогноз Halyk Finance</th><th>2026</th><th>2027</th></tr><tr><td>Реальный ВВП, %</td><td>4,8–5,0</td><td>4,8</td></tr><tr><td>Инфляция на конец года, %</td><td>9,5</td><td>8,0–9,0</td></tr><tr><td>Базовая ставка на конец года, %</td><td>15,75</td><td>14</td></tr></table></div><p class="small muted">Реальная зарплата в III кв. 2026: −1,6% г/г. Роста ожидают до середины 2027 года.</p></div>
-<div class="card"><h2 class="sec">Отрасли, янв–ноя 2026</h2><div class="hb"><span>Строительство</span><i style="width:60%"></i><b>14,0%</b></div><div class="hb"><span>Транспорт</span><i style="width:30%"></i><b>7,1%</b></div><div class="hb"><span>Торговля</span><i style="width:27%"></i><b>6,3%</b></div><div class="hb"><span>Связь</span><i style="width:23%"></i><b>5,3%</b></div><div class="hb"><span>Промышленность</span><i style="width:17%"></i><b>4,0%</b></div><div class="hb"><span>Сельское хозяйство</span><i style="width:5%"></i><b>1,1%</b></div><p class="small muted">Источник всех трёх блоков: <a href="https://halykfinance.kz/downloads/files/ac-materials/Atlas_11M2026.pdf" target="_blank" rel="noopener">Макроэкономический атлас Halyk Finance</a>, срез 23.12.2026.</p></div></template>
+<div class="card"><h2 class="sec">Отрасли, янв–ноя 2026</h2><div class="hb"><span>Строительство</span><i style="width:60%"></i><b>14,0%</b></div><div class="hb"><span>Транспорт</span><i style="width:30%"></i><b>7,1%</b></div><div class="hb"><span>Торговля</span><i style="width:27%"></i><b>6,3%</b></div><div class="hb"><span>Связь</span><i style="width:23%"></i><b>5,3%</b></div><div class="hb"><span>Промышленность</span><i style="width:17%"></i><b>4,0%</b></div><div class="hb"><span>Сельское хозяйство</span><i style="width:5%"></i><b>1,1%</b></div><p class="small muted">Источник всех трёх блоков: <a href="https://halykfinance.kz/downloads/files/ac-materials/Atlas_11M2026.pdf" target="_blank" rel="noopener">Макроэкономический атлас Halyk Finance</a>, срез 23.12.2026.</p></div><div class="card"><h2 class="sec">Свежие обзоры Halyk Finance</h2><ul><li>29.12 · <a href="https://halykfinance.kz/downloads/files/ac-materials/AC_29122026.pdf" target="_blank" rel="noopener">Конкуренция и производительность: обзор отчёта АБР</a></li><li>24.12 · <a href="https://halykfinance.kz/downloads/files/ac-materials/Atlas_11M2026.pdf" target="_blank" rel="noopener">Макроэкономический атлас, январь–ноябрь</a></li><li>23.12 · <a href="https://halykfinance.kz/downloads/files/ac-materials/IOK_11M26.pdf" target="_blank" rel="noopener">Инвестиции за 11 месяцев: упор на инфраструктуру</a></li><li>22.12 · <a href="https://halykfinance.kz/downloads/files/ac-materials/prom_11M2026.pdf" target="_blank" rel="noopener">Промышленность: обработка компенсировала спад добычи</a></li><li>21.12 · <a href="https://halykfinance.kz/downloads/files/ac-materials/build_11m2026.pdf" target="_blank" rel="noopener">Строительство: рост на инфраструктурных проектах</a></li><li>18.12 · <a href="https://halykfinance.kz/downloads/files/ac-materials/trade_10M2026.pdf" target="_blank" rel="noopener">Внешняя торговля: профицит выше среднегодового</a></li><li>17.12 · <a href="https://halykfinance.kz/downloads/files/ac-materials/KEI_11M2026.pdf" target="_blank" rel="noopener">ВВП и КЭИ: рост обеспечил несырьевой сектор</a></li><li>15.12 · <a href="https://halykfinance.kz/downloads/files/ac-materials/trade_112026.pdf" target="_blank" rel="noopener">Внутренняя торговля: замедление, продукты ускорились</a></li></ul><p class="small muted">Список на 30.12.2026. <a href="https://halykfinance.kz/analiticheskiy-tsentr/" target="_blank" rel="noopener">Все обзоры аналитического центра</a></p></div></template>
 <script>(function(){const x=document.getElementById('extra');if(!x)return;const d=document.createElement('div');d.id='atlas';d.append(document.getElementById('atlasT').content.cloneNode(true));x.after(d);})();</script>
+<style>.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:22px}
+.tools{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:10px 0}
+@media print{.tools,.tabs{display:none!important}}</style>
+<script>
+function buildDeck(P, D){
+const p=new P();p.layout='LAYOUT_WIDE';
+const G='068C6F',L='E2F7E4',F='Arial';
+const url='Макроэкономический атлас Halyk Finance, срез 23.12.2026';
+function slide(title,src){const s=p.addSlide();s.addShape('rect',{x:0,y:0,w:13.33,h:0.12,fill:{color:G}});
+s.addText(title,{x:0.4,y:0.3,w:12.5,h:0.6,fontSize:26,bold:true,color:G,fontFace:F});
+s.addText('Источники: '+src,{x:0.4,y:6.95,w:12.5,h:0.35,fontSize:10,color:'666666',fontFace:F});return s;}
+function table(s,rows,x,y,w){s.addTable(rows.map((r,i)=>r.map(c=>({text:c,options:{bold:i===0,color:i===0?'FFFFFF':'14241F',fill:{color:i===0?G:(i%2?L:'FFFFFF')}}}))),{x,y,w,fontSize:13,fontFace:F,rowH:0.34,border:{pt:0.5,color:'CFE3DC'}});}
+function chart(s,type,title,series,o){s.addText(title,{x:o.x,y:o.y-0.4,w:o.w,h:0.35,fontSize:15,bold:true,color:'2A3F39',fontFace:F});
+s.addChart(type,series,Object.assign({chartColors:series.length>1?[G,'F5C400']:[G],dataLabelFormatCode:'0.0',showLegend:series.length>1,legendPos:'b',catAxisLabelFontSize:10,valAxisLabelFontSize:10,dataLabelFontSize:10},o));}
+let s=slide('Ключевые показатели экономики Казахстана',url+'; KPI сайта');
+(D.kpis||[]).slice(0,4).forEach((k,i)=>{const x=0.4+i*3.17;s.addShape('rect',{x,y:1.1,w:3.0,h:1.3,fill:{color:L},line:{color:G}});
+s.addText(k.value,{x,y:1.15,w:3.0,h:0.7,fontSize:28,bold:true,color:G,align:'center',fontFace:F});
+s.addText(k.label,{x,y:1.85,w:3.0,h:0.5,fontSize:11,align:'center',color:'14241F',fontFace:F});});
+table(s,[['Показатель','2025','2026'],['ВВП, янв–ноя','6,4%','4,7%'],['Инфляция, ноябрь г/г','12,4%','9,2%'],['Базовая ставка, декабрь','18,00%','15,75%'],['Резервы НБРК, конец ноября, млрд $','61,8','62,0'],['Безработица, III кв.','4,6%','4,5%'],['Экспорт, янв–окт, млрд $','65,0','76,5'],['Курс USD/KZT, 1 декабря','512,53','456,94']],0.4,2.8,12.5);
+const t=D.trends||{},inf=t.inflation||[],br=t.base_rate||[];
+s=slide('Дашборд: инфляция, ставка и отрасли','данные сайта (НБРК, БНС); '+url);
+const lab=inf.map(a=>a.date.slice(5,7)+'.'+a.date.slice(2,4));
+const rate=inf.map(a=>{const r=br.filter(b=>b.date.slice(0,7)<=a.date.slice(0,7)).pop()||br[0];return r?r.value:0;});
+if(inf.length&&br.length)chart(s,'line','Инфляция и базовая ставка, %',[{name:'Инфляция г/г',labels:lab,values:inf.map(a=>a.value)},{name:'Базовая ставка',labels:lab,values:rate}],{x:0.4,y:1.5,w:6.4,h:5.0});
+chart(s,'bar','Рост отраслей, янв–ноя 2026, %',[{name:'2026',labels:['Сельское хоз-во','Промышленность','Связь','Торговля','Транспорт','Строительство'],values:[1.1,4.0,5.3,6.3,7.1,14.0]}],{x:7.1,y:1.5,w:5.8,h:5.0,barDir:'bar',showValue:true});
+s=slide('Банковский сектор и прогнозы','Ranking.kz, 01.11.2026; прогнозы: '+url);
+chart(s,'bar','Активы крупнейших банков, трлн ₸',[{name:'01.11.2026',labels:['Halyk','Kaspi','БЦК','Отбасы','Freedom'],values:[22.4,11.1,9.8,6.2,3.2]}],{x:0.4,y:1.5,w:6.4,h:4.2,showValue:true});
+s.addText('Реальная ставка в ноябре: 6,55 п.п.',{x:0.4,y:5.9,w:6.4,h:0.5,fontSize:18,bold:true,color:G,fontFace:F});
+table(s,[['Прогноз Halyk Finance','2026','2027'],['Реальный ВВП, %','4,8–5,0','4,8'],['Инфляция на конец года, %','9,5','8,0–9,0'],['Базовая ставка, %','15,75','14']],7.1,1.5,5.8);
+return p;}
+(function(){const view=document.getElementById('v-obzor');const bar=document.createElement('div');bar.className='wrap tools';
+bar.innerHTML='<button class="btn" type="button" id="expPptx">Экспорт в PowerPoint</button><button class="btn ghost" type="button" id="expPdf">Печать / PDF</button>';
+document.querySelector('main').before(bar);
+document.getElementById('expPdf').onclick=()=>window.print();
+const b=document.getElementById('expPptx');
+b.onclick=()=>{const fail=()=>{b.disabled=false;b.textContent='Не получилось, повторить';};
+const run=()=>{try{buildDeck(window.PptxGenJS,DATA).writeFile({fileName:'Region-analyst_'+(DATA.snapshot_date||'')+'.pptx'}).then(()=>{b.disabled=false;b.textContent='Экспорт в PowerPoint';},fail);}catch(e){fail();}};
+b.disabled=true;b.textContent='Формирую…';if(window.PptxGenJS)return run();
+const t=document.createElement('script');t.src='https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js';t.onload=run;t.onerror=()=>{t.remove();fail();};document.head.append(t);};
+})();
+</script>
+<style>body .btn:not(.ghost){color:#fff!important}.tabs{border-bottom:0!important}.brand{line-height:1.25}</style>
 </body>
 </html>
 
