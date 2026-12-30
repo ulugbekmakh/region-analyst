@@ -5014,8 +5014,26 @@ function slide(title,src){const s=p.addSlide();s.addShape('rect',{x:0,y:0,w:13.3
 s.addText(title,{x:0.4,y:0.3,w:12.5,h:0.6,fontSize:26,bold:true,color:G,fontFace:F});
 s.addText('Источники: '+src,{x:0.4,y:6.95,w:12.5,h:0.35,fontSize:10,color:'666666',fontFace:F});return s;}
 function table(s,rows,x,y,w){s.addTable(rows.map((r,i)=>r.map(c=>({text:c,options:{bold:i===0,color:i===0?'FFFFFF':'14241F',fill:{color:i===0?G:(i%2?L:'FFFFFF')}}}))),{x,y,w,fontSize:13,fontFace:F,rowH:0.34,border:{pt:0.5,color:'CFE3DC'}});}
-function chart(s,type,title,series,o){s.addText(title,{x:o.x,y:o.y-0.4,w:o.w,h:0.35,fontSize:15,bold:true,color:'2A3F39',fontFace:F});
-s.addChart(type,series,Object.assign({chartColors:series.length>1?[G,'F5C400']:[G],dataLabelFormatCode:'0.0',showLegend:series.length>1,legendPos:'b',catAxisLabelFontSize:10,valAxisLabelFontSize:10,dataLabelFontSize:10},o));}
+function chart(s,type,title,series,o){
+const T=(t,x,y,w,h,opt)=>s.addText(String(t),Object.assign({x,y,w,h,fontSize:10,color:'14241F',fontFace:F,align:'center',margin:0},opt||{}));
+const num=v=>String(v).replace('.',',');
+T(title,o.x,o.y-0.4,o.w,0.35,{fontSize:15,bold:true,color:'2A3F39',align:'left'});
+const labels=series[0].labels,n=labels.length,max=Math.max(...series.flatMap(a=>a.values))*1.12;
+if(type==='line'){const bx=o.x,bw=o.w,by=o.y+0.2,bh=o.h-0.9,step=bw/n;
+const X=i=>bx+step*(i+0.5),Y=v=>by+bh-v/max*bh;
+series.forEach((a,k)=>{const col=k?'D9A400':G;a.values.forEach((v,i)=>{
+if(i){const p0=Y(a.values[i-1]),p1=Y(v);s.addShape('line',{x:X(i-1),y:Math.min(p0,p1),w:step,h:Math.abs(p1-p0),flipV:p1<p0,line:{color:col,width:2.5}});}
+s.addShape('ellipse',{x:X(i)-0.04,y:Y(v)-0.04,w:0.08,h:0.08,fill:{color:col},line:{color:col}});
+if(i===0||i===n-1)T(num(v),X(i)-0.35,Y(v)-0.32,0.7,0.22,{bold:true,color:col});});
+T(a.name,bx+k*2.4,by+bh+0.45,2.3,0.25,{color:col,bold:true,align:'left'});});
+labels.forEach((l,i)=>{if(i%2===0)T(l,X(i)-0.3,by+bh+0.08,0.6,0.22,{fontSize:9});});return;}
+const vals=series[0].values;
+if(o.barDir==='bar'){const row=o.h/n,lw=1.7;labels.forEach((l,i)=>{const y=o.y+(n-1-i)*row,w=vals[i]/max*(o.w-lw-0.6);
+T(l,o.x,y,lw-0.1,row,{align:'right'});s.addShape('rect',{x:o.x+lw,y:y+row*0.2,w,h:row*0.6,fill:{color:G},line:{color:G}});
+T(num(vals[i]),o.x+lw+w+0.08,y,0.5,row,{align:'left',bold:true});});return;}
+const step=o.w/n,bh=o.h-0.6,base=o.y+0.25+bh;labels.forEach((l,i)=>{const h=vals[i]/max*bh,x=o.x+step*i;
+s.addShape('rect',{x:x+step*0.2,y:base-h,w:step*0.6,h,fill:{color:G},line:{color:G}});
+T(num(vals[i]),x,base-h-0.27,step,0.22,{bold:true});T(l,x,base+0.08,step,0.22);});}
 let s=slide('Ключевые показатели экономики Казахстана',url+'; KPI сайта');
 (D.kpis||[]).slice(0,4).forEach((k,i)=>{const x=0.4+i*3.17;s.addShape('rect',{x,y:1.1,w:3.0,h:1.3,fill:{color:L},line:{color:G}});
 s.addText(k.value,{x,y:1.15,w:3.0,h:0.7,fontSize:28,bold:true,color:G,align:'center',fontFace:F});
